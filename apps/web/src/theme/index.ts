@@ -1,4 +1,5 @@
 export { AppearancePicker } from './AppearancePicker'
+export { ForcedLightScope } from './ForcedLightScope'
 export { ThemeProvider, useTheme } from './ThemeProvider'
 export { applyDocumentTheme } from './apply-theme'
 export {

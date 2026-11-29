@@ -108,4 +108,19 @@ describe('appearance UI wiring', () => {
     expect(provider).not.toContain("'system'")
     expect(tokens).not.toContain("'system'")
   })
+
+  it('email viewer uses ForcedLightScope without mutating document theme API', () => {
+    const detail = readFileSync(join(here, '../views/MessageDetailView.tsx'), 'utf8')
+    const scope = readFileSync(join(here, 'ForcedLightScope.tsx'), 'utf8')
+    const vars = readFileSync(join(here, 'theme-vars.css'), 'utf8')
+    const apply = readFileSync(join(here, 'apply-theme.ts'), 'utf8')
+
+    expect(detail).toContain('ForcedLightScope')
+    expect(detail).toContain('email-viewer-light-scope')
+    expect(scope).toContain('data-theme="light"')
+    expect(scope).toContain('data-fo-theme-scope="light"')
+    expect(vars).toContain("[data-theme='light']")
+    expect(apply).toContain("root.setAttribute('data-theme', effective)")
+    expect(apply).not.toContain('ForcedLightScope')
+  })
 })

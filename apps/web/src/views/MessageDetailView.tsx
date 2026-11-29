@@ -27,6 +27,7 @@ import {
   getInflightThread,
   setCachedThread,
 } from '../message-thread-cache'
+import { ForcedLightScope } from '../theme'
 
 interface Props {
   workspaceId: string
@@ -1268,13 +1269,20 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
   )
 
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      height: isDesktop ? 'calc(100vh - 64px)' : undefined,
-      minHeight: 0,
-      maxHeight: isDesktop ? 'calc(100vh - 64px)' : undefined,
-    }}>
+    <ForcedLightScope
+      testId="email-viewer-light-scope"
+      className="fo-email-viewer-light-fill"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: isDesktop ? 'calc(100vh - 64px)' : undefined,
+        minHeight: 0,
+        maxHeight: isDesktop ? 'calc(100vh - 64px)' : undefined,
+        flex: 1,
+        boxSizing: 'border-box',
+        overflow: 'auto',
+      }}
+    >
       {/* Sticky thread header */}
       <div style={{
         position: 'sticky', top: 0, zIndex: 20, marginBottom: 10, flexShrink: 0,
@@ -1575,6 +1583,6 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
           }}
         />
       )}
-    </div>
+    </ForcedLightScope>
   )
 }

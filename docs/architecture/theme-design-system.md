@@ -34,6 +34,7 @@ Each tone provides `fg`, `bg`, and `border` that adapt to Light and Dark.
 
 ## Intentional exceptions
 
+- **Opened email viewer** (`MessageDetailView`): wrapped in `ForcedLightScope` (`data-theme="light"` + `data-fo-theme-scope="light"`). Re-applies the Light `--fo-*` palette locally so the reader stays Light while the rest of the app (sidebar, inbox list, etc.) keeps the global theme. Does **not** change `<html data-theme>` or stored preference. Remove the wrapper when a designed Dark email reader is ready.
 - **Email HTML / plain body**: rendered inside `.email-content-surface` (always light reading surface). Do not recolor third-party HTML or invert images.
 - **Solid accent badges** (e.g. Urgent priority): use `--fo-text-on-solid` on saturated fills.
 - **Chart series**: `--fo-chart-1`…`5` stay distinguishable; do not collapse to one hue.

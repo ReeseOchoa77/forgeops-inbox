@@ -63,6 +63,45 @@ html[data-theme='dark'] select:-webkit-autofill {
   transition: background-color 99999s ease-out;
 }
 
+/* Opened email viewer: fill .page-content so Dark canvas does not frame the Light island */
+.fo-email-viewer-light-fill {
+  margin: -16px -20px;
+  padding: 16px 20px;
+}
+@media (max-width: 768px) {
+  .fo-email-viewer-light-fill {
+    margin: -12px;
+    padding: 12px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .fo-email-viewer-light-fill {
+    margin: -14px -16px;
+    padding: 14px 16px;
+  }
+}
+
+/* Light islands (email viewer): override dark UA control rules with higher specificity */
+html[data-theme='dark'] [data-theme='light'] input,
+html[data-theme='dark'] [data-theme='light'] select,
+html[data-theme='dark'] [data-theme='light'] textarea {
+  color-scheme: light;
+  background-color: var(--fo-bg-input);
+  color: var(--fo-text-primary);
+  border-color: var(--fo-border);
+}
+html[data-theme='dark'] [data-theme='light'] option {
+  background-color: var(--fo-bg-elevated);
+  color: var(--fo-text-primary);
+}
+html[data-theme='dark'] [data-theme='light'] input:-webkit-autofill,
+html[data-theme='dark'] [data-theme='light'] textarea:-webkit-autofill,
+html[data-theme='dark'] [data-theme='light'] select:-webkit-autofill {
+  -webkit-text-fill-color: var(--fo-text-primary);
+  box-shadow: 0 0 0 1000px var(--fo-bg-input) inset;
+  transition: background-color 99999s ease-out;
+}
+
 .app-layout { display: flex; height: 100vh; overflow: hidden; }
 
 .sidebar {

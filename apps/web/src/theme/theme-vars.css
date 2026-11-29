@@ -1,11 +1,15 @@
 /**
  * ForgeOps unified design tokens (Light + Dark).
  * Applied via <html data-theme="light|dark">.
+ *
+ * Nested `[data-theme='light']` re-applies the Light palette for scoped
+ * islands (e.g. opened email viewer) without changing the document theme.
  * Components should consume these semantic variables — not raw hex.
  */
 
 :root,
-html[data-theme='light'] {
+html[data-theme='light'],
+[data-theme='light'] {
   color-scheme: light;
 
   /* Surfaces — Level 0–3 */
