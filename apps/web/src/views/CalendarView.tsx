@@ -291,7 +291,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                   onDoubleClick={() => cell.date && openCreateForDay(key)}
                   style={{
                     border: '1px solid var(--fo-bg-muted)',
-                    background: selected ? 'var(--fo-accent-soft)' : cell.inMonth ? 'var(--fo-text-on-solid)' : 'var(--fo-bg-subtle)',
+                    background: selected ? 'var(--fo-accent-soft)' : cell.inMonth ? 'var(--fo-bg-card)' : 'var(--fo-bg-subtle)',
                     textAlign: 'left',
                     padding: 6,
                     minHeight: 84,

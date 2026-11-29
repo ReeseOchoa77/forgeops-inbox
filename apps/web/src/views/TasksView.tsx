@@ -567,7 +567,7 @@ export function TasksView({
                   borderRadius: 6,
                   border: '1px solid var(--fo-btn-primary-bg)',
                   background: 'var(--fo-btn-primary-bg)',
-                  color: 'var(--fo-text-on-solid)',
+                  color: 'var(--fo-btn-primary-fg)',
                   cursor: 'pointer',
                 }}
               >
@@ -685,7 +685,7 @@ export function TasksView({
                   style={{
                     ...btnStyle(),
                     background: 'var(--fo-btn-primary-bg)',
-                    color: 'var(--fo-text-on-solid)',
+                    color: 'var(--fo-btn-primary-fg)',
                     borderColor: 'var(--fo-btn-primary-bg)',
                     fontWeight: 600,
                   }}
@@ -880,8 +880,8 @@ export function TasksView({
                     fontWeight: active ? 600 : 500,
                     border: 'none',
                     borderLeft: i === 0 ? 'none' : '1px solid var(--fo-border)',
-                    background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                    color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                    background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                    color: active ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                     cursor: 'pointer',
                     height: 32,
                   }}
@@ -935,7 +935,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: statusFilter !== 'OPEN' ? 600 : 500,
-              background: statusFilter !== 'OPEN' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+              background: statusFilter !== 'OPEN' ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
             }}
           >
             <option value="OPEN">Open</option>
@@ -950,7 +950,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: due !== 'ALL' ? 600 : 500,
-              background: due !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+              background: due !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
             }}
           >
             <option value="ALL">All dates</option>
@@ -968,7 +968,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: priority !== 'ALL' ? 600 : 500,
-              background: priority !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+              background: priority !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
             }}
           >
             <option value="ALL">All priorities</option>
@@ -985,7 +985,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: source !== 'ALL' ? 600 : 500,
-              background: source !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+              background: source !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
             }}
           >
             <option value="ALL">All sources</option>
@@ -1003,7 +1003,7 @@ export function TasksView({
               height: 32,
               fontWeight: pinnedOnly ? 600 : 500,
               border: pinnedOnly ? '1px solid var(--fo-warning)' : selectStyle.border,
-              background: pinnedOnly ? 'var(--fo-warning-bg)' : 'var(--fo-text-on-solid)',
+              background: pinnedOnly ? 'var(--fo-warning-bg)' : 'var(--fo-bg-card)',
               color: pinnedOnly ? 'var(--fo-warning)' : 'var(--fo-text-primary)',
               cursor: 'pointer',
             }}

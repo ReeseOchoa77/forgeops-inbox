@@ -827,8 +827,8 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   fontWeight: 500,
                   borderRadius: 12,
                   border: filter === id ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                  background: filter === id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                  color: filter === id ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)',
+                  background: filter === id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                  color: filter === id ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-secondary)',
                   cursor: 'pointer',
                 }}
               >

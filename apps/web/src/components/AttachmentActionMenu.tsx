@@ -63,7 +63,7 @@ export function AttachmentActionMenu({
           fontSize: 11,
           fontWeight: 600,
           color: canCopy ? 'var(--fo-info)' : 'var(--fo-text-muted)',
-          background: canCopy ? 'var(--fo-text-on-solid)' : 'transparent',
+          background: canCopy ? 'var(--fo-bg-card)' : 'transparent',
           border: canCopy ? '1px solid var(--fo-info-bg)' : '1px solid transparent',
           borderRadius: 4,
           cursor: canCopy ? 'pointer' : 'not-allowed',
@@ -87,7 +87,7 @@ export function AttachmentActionMenu({
             padding: '4px 8px',
             fontSize: 11,
             background: 'var(--fo-btn-primary-bg)',
-            color: 'var(--fo-text-on-solid)',
+            color: 'var(--fo-btn-primary-fg)',
             borderRadius: 4,
             boxShadow: 'var(--fo-shadow)',
           }}

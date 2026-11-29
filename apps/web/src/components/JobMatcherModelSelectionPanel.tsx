@@ -227,8 +227,8 @@ function ModeChip({
       onClick={onClick}
       style={{
         ...chipStyle,
-        background: active ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
-        color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+        background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+        color: active ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
         opacity: disabled ? 0.5 : 1,
       }}
     >
@@ -257,7 +257,7 @@ function SingleCard({
       style={{
         ...cardStyle,
         borderColor: selected ? 'var(--fo-text-primary)' : 'var(--fo-border)',
-        background: selected ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
+        background: selected ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
         textAlign: 'left',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
@@ -299,7 +299,7 @@ function CompareCard({
       style={{
         ...cardStyle,
         borderColor: checked ? 'var(--fo-text-primary)' : 'var(--fo-border)',
-        background: checked ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
+        background: checked ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
       }}

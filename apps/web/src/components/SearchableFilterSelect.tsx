@@ -94,7 +94,7 @@ export function SearchableFilterSelect({
           ...triggerStyle,
           maxWidth,
           border: isActive ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-          background: isActive ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+          background: isActive ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
           fontWeight: isActive ? 600 : 500,
         }}
       >
@@ -226,7 +226,7 @@ function optionStyle(selected: boolean): CSSProperties {
     fontSize: 12,
     border: 'none',
     borderBottom: '1px solid var(--fo-border-subtle)',
-    background: selected ? 'var(--fo-accent-soft)' : 'var(--fo-text-on-solid)',
+    background: selected ? 'var(--fo-accent-soft)' : 'var(--fo-bg-card)',
     color: 'var(--fo-text-primary)',
     cursor: 'pointer',
     fontWeight: selected ? 600 : 400,

@@ -83,8 +83,8 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
         style={{
           width: 'min(94vw, 1280px)',
           height: 'min(92vh, 960px)',
-          background: 'var(--fo-bg-app)',
-          color: 'var(--fo-bg-subtle)',
+          background: 'var(--fo-bg-sidebar)',
+          color: 'var(--fo-sidebar-text)',
           borderRadius: 12,
           display: 'flex',
           flexDirection: 'column',
@@ -97,8 +97,8 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           alignItems: 'center',
           gap: 10,
           padding: '10px 12px',
-          background: 'var(--fo-text-primary)',
-          borderBottom: '1px solid var(--fo-text-primary)',
+          background: 'var(--fo-bg-sidebar)',
+          borderBottom: '1px solid var(--fo-sidebar-border)',
           flexShrink: 0,
         }}>
           <span aria-hidden style={{ fontSize: 16 }}>{file.kind === 'pdf' ? 'PDF' : 'IMG'}</span>
@@ -120,7 +120,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           </button>
         </header>
 
-        <div style={{ flex: 1, minHeight: 0, position: 'relative', background: 'var(--fo-bg-app)' }}>
+        <div style={{ flex: 1, minHeight: 0, position: 'relative', background: 'var(--fo-bg-app)', color: 'var(--fo-text-primary)' }}>
           {!file.available && (
             <Status
               message={PREVIEW_NOT_STORED_MESSAGE}
@@ -142,7 +142,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           {file.available && phase === 'loading' && (
             <div style={{
               position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: 'var(--fo-border-strong)', fontSize: 14, pointerEvents: 'none',
+              color: 'var(--fo-sidebar-muted)', fontSize: 14, pointerEvents: 'none',
             }}>
               Opening {file.filename}…
             </div>
@@ -227,8 +227,8 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           alignItems: 'center',
           gap: 8,
           padding: '8px 12px',
-          background: 'var(--fo-text-primary)',
-          borderTop: '1px solid var(--fo-text-primary)',
+          background: 'var(--fo-bg-sidebar)',
+          borderTop: '1px solid var(--fo-sidebar-border)',
           flexShrink: 0,
           flexWrap: 'wrap',
         }}>
@@ -242,7 +242,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
               >
                 ←
               </button>
-              <span style={{ fontSize: 12, color: 'var(--fo-border-strong)', minWidth: 52, textAlign: 'center' }}>
+              <span style={{ fontSize: 12, color: 'var(--fo-sidebar-muted)', minWidth: 52, textAlign: 'center' }}>
                 {index + 1} of {files.length}
               </span>
               <button
@@ -255,7 +255,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
               </button>
             </div>
           )}
-          <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: 'var(--fo-text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: 'var(--fo-sidebar-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {meta}
           </div>
           {file.kind === 'image' && file.available && phase !== 'error' && (
@@ -263,7 +263,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
               <button type="button" onClick={() => { setFit(true); setZoom(1) }} style={headerButton}>Fit</button>
               <button type="button" onClick={() => { setFit(false); setZoom(1) }} style={headerButton}>100%</button>
               <button type="button" aria-label="Zoom out" onClick={() => { setFit(false); setZoom((z) => Math.max(0.25, z / 1.25)) }} style={headerButton}>−</button>
-              <span style={{ fontSize: 11, color: 'var(--fo-border-strong)', minWidth: 40, textAlign: 'center' }}>{zoomLabel}</span>
+              <span style={{ fontSize: 11, color: 'var(--fo-sidebar-muted)', minWidth: 40, textAlign: 'center' }}>{zoomLabel}</span>
               <button type="button" aria-label="Zoom in" onClick={() => { setFit(false); setZoom((z) => Math.min(6, z * 1.25)) }} style={headerButton}>+</button>
               <button type="button" aria-label="Rotate" onClick={() => setRotation((deg) => (deg + 90) % 360)} style={headerButton}>Rotate</button>
             </div>
@@ -286,7 +286,7 @@ function Status({ message, actions }: { message: string; actions?: ReactNode }) 
       gap: 12,
       padding: 24,
       textAlign: 'center',
-      color: 'var(--fo-border)',
+      color: 'var(--fo-sidebar-muted)',
       fontSize: 14,
     }}>
       <div>{message}</div>
@@ -297,8 +297,8 @@ function Status({ message, actions }: { message: string; actions?: ReactNode }) 
 
 const headerButton: CSSProperties = {
   background: 'transparent',
-  color: 'var(--fo-border)',
-  border: '1px solid var(--fo-text-secondary)',
+  color: 'var(--fo-sidebar-text)',
+  border: '1px solid var(--fo-sidebar-border)',
   borderRadius: 6,
   padding: '4px 8px',
   fontSize: 12,

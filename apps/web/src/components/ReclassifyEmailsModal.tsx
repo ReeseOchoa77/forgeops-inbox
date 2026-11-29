@@ -489,7 +489,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                             fontSize: 11,
                             padding: '4px 6px',
                             border: '1px solid var(--fo-border-subtle)',
-                            background: filters.jobId === j.id ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+                            background: filters.jobId === j.id ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
                             cursor: 'pointer',
                           }}
                         >
@@ -539,7 +539,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                       padding: '3px 8px',
                       borderRadius: 12,
                       border: '1px solid var(--fo-border-strong)',
-                      background: filters.priorities.includes(p) ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+                      background: filters.priorities.includes(p) ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
                       cursor: 'pointer',
                     }}
                   >
@@ -563,7 +563,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                         padding: '2px 6px',
                         borderRadius: 10,
                         border: '1px solid var(--fo-border)',
-                        background: filters.businessTypeKeys.includes(k) ? 'var(--fo-success-bg)' : 'var(--fo-text-on-solid)',
+                        background: filters.businessTypeKeys.includes(k) ? 'var(--fo-success-bg)' : 'var(--fo-bg-card)',
                         cursor: 'pointer',
                       }}
                     >

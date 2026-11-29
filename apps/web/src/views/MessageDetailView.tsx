@@ -1415,7 +1415,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
                     style={{
                       fontSize: 12, padding: '5px 10px', borderRadius: 6,
                       border: mobilePanel === 'thread' ? '1px solid var(--fo-info)' : '1px solid var(--fo-border)',
-                      background: mobilePanel === 'thread' ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+                      background: mobilePanel === 'thread' ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
                       color: mobilePanel === 'thread' ? 'var(--fo-info)' : 'var(--fo-text-secondary)',
                       fontWeight: 600, cursor: 'pointer', minHeight: 36,
                     }}
@@ -1430,7 +1430,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
                     style={{
                       fontSize: 12, padding: '5px 10px', borderRadius: 6,
                       border: mobilePanel === 'attachments' ? '1px solid var(--fo-info)' : '1px solid var(--fo-border)',
-                      background: mobilePanel === 'attachments' ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+                      background: mobilePanel === 'attachments' ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
                       color: mobilePanel === 'attachments' ? 'var(--fo-info)' : 'var(--fo-text-secondary)',
                       fontWeight: 600, cursor: 'pointer', minHeight: 36,
                     }}

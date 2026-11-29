@@ -26,10 +26,42 @@
 }
 
 body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: var(--fo-text-primary); background: var(--fo-bg-app); font-size: 14px; }
-button { font-family: inherit; cursor: pointer; }
+button { font-family: inherit; cursor: pointer; color: inherit; }
 a { color: var(--fo-text-link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 table { border-spacing: 0; }
+
+/* TipTap / contenteditable — inherit app surfaces (never browser-default white) */
+.ProseMirror {
+  color: var(--fo-text-primary);
+  background: transparent;
+  outline: none;
+  min-height: 120px;
+  padding: 10px 12px;
+}
+.ProseMirror p { margin: 0 0 0.65em; }
+.ProseMirror p:last-child { margin-bottom: 0; }
+
+/* Harden native controls against light UA defaults without blanket dark fills */
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  color-scheme: dark;
+  background-color: var(--fo-bg-input);
+  color: var(--fo-text-primary);
+  border-color: var(--fo-border);
+}
+html[data-theme='dark'] option {
+  background-color: var(--fo-bg-elevated);
+  color: var(--fo-text-primary);
+}
+html[data-theme='dark'] input:-webkit-autofill,
+html[data-theme='dark'] textarea:-webkit-autofill,
+html[data-theme='dark'] select:-webkit-autofill {
+  -webkit-text-fill-color: var(--fo-text-primary);
+  box-shadow: 0 0 0 1000px var(--fo-bg-input) inset;
+  transition: background-color 99999s ease-out;
+}
 
 .app-layout { display: flex; height: 100vh; overflow: hidden; }
 
@@ -198,7 +230,7 @@ table { border-spacing: 0; }
 .mailbox-import-progress-fill {
   height: 100%;
   border-radius: 3px;
-  background: var(--fo-text-primary);
+  background: var(--fo-accent);
   transition: width 0.35s ease;
 }
 

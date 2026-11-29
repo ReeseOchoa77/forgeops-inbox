@@ -115,7 +115,7 @@ function segmentBtn(selected: boolean): CSSProperties {
     fontWeight: selected ? 700 : 500,
     fontFamily: 'inherit',
     cursor: 'pointer',
-    background: selected ? fo.bgCard : 'transparent',
+    background: selected ? fo.bgElevated : 'transparent',
     color: selected ? fo.textPrimary : fo.textSecondary,
     boxShadow: selected ? fo.shadow : 'none',
     outline: 'none',

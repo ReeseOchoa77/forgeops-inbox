@@ -129,7 +129,7 @@ export function RecipientField({
       <label style={{ fontSize: 12, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>{label}</label>
       <div style={{
         display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center',
-        border: '1px solid var(--fo-border)', borderRadius: 6, padding: '6px 8px', background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
+        border: '1px solid var(--fo-border)', borderRadius: 6, padding: '6px 8px', background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
         position: 'relative', minHeight: 38,
       }}>
         {emails.map((email, i) => (
@@ -178,7 +178,7 @@ export function RecipientField({
                 style={{
                   display: 'block', width: '100%', textAlign: 'left',
                   padding: '8px 12px', border: 'none', cursor: 'pointer',
-                  background: i === activeIndex ? 'var(--fo-accent-soft)' : 'var(--fo-text-on-solid)', fontSize: 13,
+                  background: i === activeIndex ? 'var(--fo-accent-soft)' : 'var(--fo-bg-card)', fontSize: 13,
                 }}
               >
                 <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{s.name || s.email}</div>

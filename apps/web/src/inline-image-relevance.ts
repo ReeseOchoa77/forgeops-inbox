@@ -106,5 +106,5 @@ export function imageCardBorder(info: InlineImageRelevanceInfo | null | undefine
 export function imageCardBackground(info: InlineImageRelevanceInfo | null | undefined): string {
   if (info?.relevance === 'NOISE') return 'var(--fo-danger-bg)'
   if (info?.relevance === 'UNCERTAIN') return 'var(--fo-bg-subtle)'
-  return 'var(--fo-text-on-solid)'
+  return 'var(--fo-bg-card)'
 }

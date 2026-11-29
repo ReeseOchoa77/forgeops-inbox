@@ -128,7 +128,7 @@ export function TaskListRow({
         borderBottom: '1px solid var(--fo-bg-muted)',
         borderLeft: isPinned ? '3px solid var(--fo-warning)' : 'none',
         alignItems: 'flex-start',
-        background: isPinned ? 'var(--fo-warning-bg)' : 'var(--fo-text-on-solid)',
+        background: isPinned ? 'var(--fo-warning-bg)' : 'var(--fo-bg-card)',
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>

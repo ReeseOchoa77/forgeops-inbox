@@ -68,7 +68,7 @@ const btnStyle = (active: boolean): React.CSSProperties => ({
   padding: '4px 8px',
   border: active ? '1px solid var(--fo-border-strong)' : '1px solid var(--fo-border)',
   borderRadius: 3,
-  background: active ? 'var(--fo-border-subtle)' : 'var(--fo-text-on-solid)',
+  background: active ? 'var(--fo-border-subtle)' : 'var(--fo-bg-card)',
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: active ? 600 : 400,
@@ -348,7 +348,7 @@ export function ComposeEditor({
           ) : sendableMailboxes.length === 1 ? (
             <div style={{
               padding: '8px 10px', border: '1px solid var(--fo-border)', borderRadius: 6,
-              background: 'var(--fo-bg-subtle)', fontSize: 13, color: 'var(--fo-text-primary)',
+              background: 'var(--fo-bg-subtle)', fontSize: 13, color: 'var(--fo-btn-primary-bg)',
             }}>
               {selectedMailbox?.displayName
                 ? `${selectedMailbox.displayName} <${selectedMailbox.email}>`

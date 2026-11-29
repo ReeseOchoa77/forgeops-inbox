@@ -40,25 +40,25 @@ const uncertain: InlineImageRelevanceInfo = {
 describe('inline image relevance display', () => {
   it('keeps NOISE visible with muted-red treatment and reason badge', () => {
     expect(relevanceHeadline(noise)).toBe('Likely irrelevant · Logo')
-    expect(imageCardBorder(noise)).toContain('#f5b5b5')
-    expect(imageCardBackground(noise)).toBe('#fffafa')
+    expect(imageCardBorder(noise)).toContain('var(--fo-danger-bg)')
+    expect(imageCardBackground(noise)).toBe('var(--fo-danger-bg)')
   })
 
   it('keeps RELEVANT normal without heavy chrome', () => {
     expect(relevanceHeadline(relevant)).toBe('Relevant')
-    expect(imageCardBorder(relevant)).toBe('1px solid #e5e7eb')
-    expect(imageCardBackground(relevant)).toBe('#fff')
+    expect(imageCardBorder(relevant)).toBe('1px solid var(--fo-border)')
+    expect(imageCardBackground(relevant)).toBe('var(--fo-bg-card)')
   })
 
   it('gives UNCERTAIN a distinct neutral treatment', () => {
     expect(relevanceHeadline(uncertain)).toBe('Unsure')
-    expect(imageCardBorder(uncertain)).toContain('#d1d5db')
-    expect(imageCardBorder(uncertain)).not.toContain('#f5b5b5')
+    expect(imageCardBorder(uncertain)).toContain('var(--fo-border-strong)')
+    expect(imageCardBorder(uncertain)).not.toContain('var(--fo-danger-bg)')
   })
 
   it('renders NOT_ANALYZED without implying relevance', () => {
     expect(relevanceHeadline(null)).toBe('Not analyzed')
-    expect(imageCardBorder(null)).toBe('1px solid #e5e7eb')
+    expect(imageCardBorder(null)).toBe('1px solid var(--fo-border)')
   })
 
   it('formats confidence and method for details panel', () => {

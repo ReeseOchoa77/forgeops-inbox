@@ -296,8 +296,8 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
         padding: '6px 12px',
         borderRadius: 6,
         border: '1px solid var(--fo-border)',
-        background: sub === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-        color: sub === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+        background: sub === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+        color: sub === key ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -642,7 +642,7 @@ function Section({
             onClick={action.onClick}
             style={{
               padding: '6px 12px', fontSize: 12, fontWeight: 600, borderRadius: 6,
-              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer',
+              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', cursor: 'pointer',
             }}
           >
             {action.label}

@@ -321,7 +321,7 @@ const secondaryBtn: CSSProperties = {
 const primaryBtn: CSSProperties = {
   ...secondaryBtn,
   background: 'var(--fo-btn-primary-bg)',
-  color: 'var(--fo-text-on-solid)',
+  color: 'var(--fo-btn-primary-fg)',
   borderColor: 'var(--fo-btn-primary-bg)',
 }
 const inputStyle: CSSProperties = {

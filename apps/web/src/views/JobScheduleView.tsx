@@ -286,8 +286,8 @@ export function JobScheduleView({
         padding: '4px 10px',
         borderRadius: 12,
         border: '1px solid var(--fo-border)',
-        background: statusFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-        color: statusFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+        background: statusFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+        color: statusFilter === key ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -321,7 +321,7 @@ export function JobScheduleView({
             onClick={() => setAdding((v) => !v)}
             style={{
               padding: '6px 12px', fontSize: 12, fontWeight: 600, borderRadius: 6,
-              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer',
+              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', cursor: 'pointer',
             }}
           >
             {adding ? 'Cancel' : '+ Milestone'}
@@ -374,7 +374,7 @@ export function JobScheduleView({
               disabled={busy}
               onClick={() => void create()}
               style={{
-                padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)',
+                padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-bg-card)',
                 fontSize: 12, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer',
               }}
             >
@@ -656,7 +656,7 @@ function MilestoneRow({
               plannedDate: plannedDate || null,
               workPackageId: workPackageId || null,
             })}
-            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)', cursor: 'pointer' }}
+            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-bg-card)', cursor: 'pointer' }}
           >
             Save
           </button>

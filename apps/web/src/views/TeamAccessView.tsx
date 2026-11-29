@@ -162,7 +162,7 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
                       value={entry.role}
                       disabled={updatingRole === entry.id}
                       onChange={e => handleRoleChange(entry.id, e.target.value)}
-                      style={{ padding: '2px 6px', fontSize: 12, borderRadius: 3, border: '1px solid var(--fo-border-strong)', background: updatingRole === entry.id ? 'var(--fo-border-subtle)' : 'var(--fo-text-on-solid)', cursor: 'pointer' }}
+                      style={{ padding: '2px 6px', fontSize: 12, borderRadius: 3, border: '1px solid var(--fo-border-strong)', background: updatingRole === entry.id ? 'var(--fo-border-subtle)' : 'var(--fo-bg-card)', cursor: 'pointer' }}
                     >
                       {allowedRoles.map(r => <option key={r} value={r}>{r}</option>)}
                     </select>

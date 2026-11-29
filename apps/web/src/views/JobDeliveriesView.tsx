@@ -308,7 +308,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
         padding: '6px 12px',
         borderRadius: 6,
         border: '1px solid var(--fo-border)',
-        background: sub === key ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+        background: sub === key ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
         color: sub === key ? 'var(--fo-info)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}

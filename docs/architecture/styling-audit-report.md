@@ -192,6 +192,20 @@ No backend / Prisma / matcher logic changes.
 
 ---
 
+## 14a. Dark-mode white surface enforcement (follow-up)
+
+**Root cause:** prior hex→token migration mapped inactive control backgrounds `#fff` to `--fo-text-on-solid` (always `#ffffff`), and some selected chips used `--fo-text-primary` as a fill (near-white in Dark).
+
+**Corrections:**
+- All application-owned `background: … var(--fo-text-on-solid)` → `var(--fo-bg-card)`
+- Selected fills using `var(--fo-text-primary)` → `var(--fo-btn-primary-bg)` (+ `btn-primary-fg` for label)
+- `imageCardBackground` default → `var(--fo-bg-card)`
+- File preview chrome → always-dark `--fo-bg-sidebar` / sidebar text tokens
+- TipTap `.ProseMirror`, dark autofill, and `option` native control hardening in `index.css`
+- Appearance selected segment → `--fo-bg-elevated`
+
+**Intentional white:** `.email-html-body` / `--fo-bg-email-surface` only.
+
 ## 14. Remaining visual inconsistencies (known)
 
 - Some one-off `rgba` shadows may remain outside the mapped set

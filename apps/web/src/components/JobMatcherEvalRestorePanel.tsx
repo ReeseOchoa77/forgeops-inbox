@@ -254,7 +254,7 @@ export function JobMatcherEvalRestorePanel(props: {
                     data-testid="job-matcher-restore-confirm-yes"
                     disabled={busy}
                     onClick={() => void runRestore()}
-                    style={{ ...btn, background: 'var(--fo-warning)', color: 'var(--fo-text-on-solid)', borderColor: 'var(--fo-warning)' }}
+                    style={{ ...btn, background: 'var(--fo-warning)', color: 'var(--fo-bg-card)', borderColor: 'var(--fo-warning)' }}
                   >
                     Confirm restore
                   </button>

@@ -365,7 +365,7 @@ export function EmailJobAssignmentDialog({
             {currentJob && (
               <div style={{
                 fontSize: 12, marginBottom: 10, padding: '8px 10px', borderRadius: 6,
-                background: 'var(--fo-bg-subtle)', border: '1px solid var(--fo-border)', color: 'var(--fo-text-primary)',
+                background: 'var(--fo-bg-subtle)', border: '1px solid var(--fo-border)', color: 'var(--fo-btn-primary-bg)',
               }}>
                 Currently assigned to <strong>{currentJob.name}</strong>
                 {currentJob.jobNumber ? ` (#${currentJob.jobNumber})` : ''}
@@ -601,7 +601,7 @@ export function EmailJobAssignmentDialog({
 
 function primaryButton(busy: boolean): CSSProperties {
   return {
-    padding: '8px 12px', borderRadius: 6, border: 'none', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)',
+    padding: '8px 12px', borderRadius: 6, border: 'none', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)',
     fontSize: 13, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.6 : 1,
   }
 }

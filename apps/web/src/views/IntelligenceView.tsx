@@ -718,7 +718,7 @@ function JobMatcherSection({
                 padding: 12,
                 border: '1px solid var(--fo-border)',
                 borderRadius: 8,
-                background: row.productionDefault ? 'var(--fo-success-bg)' : 'var(--fo-text-on-solid)',
+                background: row.productionDefault ? 'var(--fo-success-bg)' : 'var(--fo-bg-card)',
               }}
             >
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -1463,7 +1463,7 @@ const primaryBtn: CSSProperties = {
   border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
   background: 'var(--fo-btn-primary-bg)',
-  color: 'var(--fo-text-on-solid)',
+  color: 'var(--fo-btn-primary-fg)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',

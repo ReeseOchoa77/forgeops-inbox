@@ -1591,7 +1591,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               style={{
                 padding: '5px 10px', fontSize: 14, fontWeight: 600, borderRadius: 5, lineHeight: 1,
                 border: massDeleteMode ? '1px solid var(--fo-danger)' : '1px solid var(--fo-border)',
-                background: massDeleteMode ? 'var(--fo-danger-bg)' : 'var(--fo-text-on-solid)',
+                background: massDeleteMode ? 'var(--fo-danger-bg)' : 'var(--fo-bg-card)',
                 color: massDeleteMode ? 'var(--fo-danger)' : 'var(--fo-text-muted)',
                 cursor: 'pointer', whiteSpace: 'nowrap',
               }}
@@ -1625,8 +1625,8 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 letterSpacing: '0.01em',
                 borderRadius: 6,
                 border: 'none',
-                background: 'var(--fo-text-primary)',
-                color: 'var(--fo-text-on-solid)',
+                background: 'var(--fo-btn-primary-bg)',
+                color: 'var(--fo-btn-primary-fg)',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
                 boxShadow: 'var(--fo-shadow)',

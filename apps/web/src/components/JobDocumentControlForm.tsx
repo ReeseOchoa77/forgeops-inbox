@@ -218,7 +218,7 @@ export function JobDocumentControlForm({
             type="button"
             disabled={busy}
             onClick={() => void save()}
-            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)', cursor: 'pointer', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-bg-card)', cursor: 'pointer', fontWeight: 600 }}
           >
             Save
           </button>

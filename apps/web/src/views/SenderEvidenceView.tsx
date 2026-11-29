@@ -223,8 +223,8 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
             style={{
               padding: '3px 10px', fontSize: 11, borderRadius: 12,
               border: selectedStatuses.size === 0 ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-              background: selectedStatuses.size === 0 ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-              color: selectedStatuses.size === 0 ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)', cursor: 'pointer'
+              background: selectedStatuses.size === 0 ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+              color: selectedStatuses.size === 0 ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-secondary)', cursor: 'pointer'
             }}
           >All</button>
           {STATUS_TAGS.map(s => {
@@ -238,8 +238,8 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
                 style={{
                   padding: '3px 10px', fontSize: 11, borderRadius: 12,
                   border: active ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                  background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                  color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)', cursor: 'pointer'
+                  background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                  color: active ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-secondary)', cursor: 'pointer'
                 }}
               >{s.replace(/_/g, ' ')}</button>
             )
@@ -259,7 +259,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
             aria-label="Sort senders"
             style={{
               padding: '4px 8px', fontSize: 12, borderRadius: 5,
-              border: '1px solid var(--fo-border)', background: 'var(--fo-bg-card)', color: 'var(--fo-text-primary)', cursor: 'pointer',
+              border: '1px solid var(--fo-border)', background: 'var(--fo-bg-card)', color: 'var(--fo-btn-primary-bg)', cursor: 'pointer',
             }}
           >
             {SORT_OPTIONS.map(o => (

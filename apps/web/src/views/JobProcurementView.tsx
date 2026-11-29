@@ -294,7 +294,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         padding: '6px 12px',
         borderRadius: 6,
         border: '1px solid var(--fo-border)',
-        background: sub === key ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+        background: sub === key ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
         color: sub === key ? 'var(--fo-info)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
@@ -313,7 +313,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         padding: '4px 8px',
         borderRadius: 4,
         border: '1px solid var(--fo-border)',
-        background: filter === key ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+        background: filter === key ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
         fontWeight: filter === key ? 700 : 500,
         cursor: 'pointer',
       }}

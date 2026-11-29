@@ -840,8 +840,8 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
     fontWeight: 600 as const,
     borderRadius: 6,
     border: active ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-    background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-    color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)',
+    background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+    color: active ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-secondary)',
     cursor: 'pointer' as const,
   })
 

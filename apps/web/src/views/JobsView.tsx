@@ -830,7 +830,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           onClick={() => handleRowActivate(job)}
           style={{
             padding: 14, border: '1px solid var(--fo-border)', borderRadius: 8,
-            background: editMode ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
+            background: editMode ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
             cursor: editMode ? 'default' : 'pointer',
             minHeight: 44,
             width: '100%', boxSizing: 'border-box'
@@ -1006,8 +1006,8 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
               onClick={() => { void toggleEditMode() }}
               style={{
                 padding: '8px 16px',
-                background: editMode ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                color: editMode ? 'var(--fo-text-on-solid)' : 'var(--fo-btn-primary-bg)',
+                background: editMode ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                color: editMode ? 'var(--fo-btn-primary-fg)' : 'var(--fo-btn-primary-bg)',
                 border: '1px solid var(--fo-btn-primary-bg)',
                 borderRadius: 6,
                 fontSize: 13,
@@ -1038,7 +1038,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
             <button
               onClick={() => { setShowCreateModal(true); setCreateError('') }}
               style={{
-                padding: '8px 16px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none',
+                padding: '8px 16px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', border: 'none',
                 borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer',
                 width: isPhone ? '100%' : undefined,
                 minHeight: isPhone ? 44 : undefined
@@ -1076,7 +1076,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           overflow: 'auto',
           border: jobs.length > 0 ? '1px solid var(--fo-border)' : undefined,
           borderRadius: jobs.length > 0 ? 8 : undefined,
-          background: jobs.length > 0 ? 'var(--fo-text-on-solid)' : undefined,
+          background: jobs.length > 0 ? 'var(--fo-bg-card)' : undefined,
         }}
       >
         {loading && jobs.length === 0 && (
@@ -1206,7 +1206,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
                 Cancel
               </button>
               <button onClick={handleCreateJob} disabled={creating}
-                style={{ padding: '8px 20px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: creating ? 0.6 : 1, minHeight: isPhone ? 44 : undefined }}>
+                style={{ padding: '8px 20px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: creating ? 0.6 : 1, minHeight: isPhone ? 44 : undefined }}>
                 {creating ? 'Creating...' : 'Create Job'}
               </button>
             </div>

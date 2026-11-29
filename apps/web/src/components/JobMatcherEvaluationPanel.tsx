@@ -1432,8 +1432,8 @@ export function JobMatcherEvaluationPanel({
                     onClick={() => selectResultTab('comparison')}
                     style={{
                       ...chipBtn,
-                      background: resultTab === 'comparison' ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
-                      color: resultTab === 'comparison' ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                      background: resultTab === 'comparison' ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                      color: resultTab === 'comparison' ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                     }}
                   >
                     Comparison
@@ -1693,8 +1693,8 @@ export function JobMatcherEvaluationPanel({
                 onClick={() => setEmailCompareFilter(key)}
                 style={{
                   ...chipBtn,
-                  background: emailCompareFilter === key ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
-                  color: emailCompareFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                  background: emailCompareFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                  color: emailCompareFilter === key ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                 }}
               >
                 {label}
@@ -2071,7 +2071,7 @@ function ConfirmCorrectDialog(props: {
             data-testid="job-matcher-mark-correct-confirm"
             onClick={props.onConfirm}
             disabled={props.busy}
-            style={{ ...chipBtn, background: 'var(--fo-success)', color: 'var(--fo-text-on-solid)', borderColor: 'var(--fo-success)' }}
+            style={{ ...chipBtn, background: 'var(--fo-success)', color: 'var(--fo-bg-card)', borderColor: 'var(--fo-success)' }}
           >
             Confirm Correct
           </button>
@@ -2195,8 +2195,8 @@ function ResultsPane(props: {
                   style={{
                     ...chipBtn,
                     flexShrink: 0,
-                    background: active ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
-                    color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                    background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                    color: active ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -2257,8 +2257,8 @@ function ResultsPane(props: {
                 style={{
                   ...chipBtn,
                   flexShrink: 0,
-                  background: props.outcomeFilter === value ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                  color: props.outcomeFilter === value ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                  background: props.outcomeFilter === value ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                  color: props.outcomeFilter === value ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                 }}
               >
                 {label}
@@ -3737,8 +3737,8 @@ function ComparisonPanel({
           onClick={() => onTransitionFilter('ALL')}
           style={{
             ...chipBtn,
-            background: transitionFilter === 'ALL' ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
-            color: transitionFilter === 'ALL' ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+            background: transitionFilter === 'ALL' ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+            color: transitionFilter === 'ALL' ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
           }}
         >
           All
@@ -3750,8 +3750,8 @@ function ComparisonPanel({
             onClick={() => onTransitionFilter(key)}
             style={{
               ...chipBtn,
-              background: transitionFilter === key ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
-              color: transitionFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+              background: transitionFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+              color: transitionFilter === key ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
             }}
           >
             {key.replace(/_TO_/g, ' → ')} ({n})
@@ -3924,8 +3924,8 @@ function Segmented<T extends string>({
             fontSize: 11,
             border: 'none',
             cursor: 'pointer',
-            background: value === o.value ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-            color: value === o.value ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+            background: value === o.value ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+            color: value === o.value ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
           }}
         >
           {o.label}
@@ -4140,7 +4140,7 @@ const primaryBtn: CSSProperties = {
   border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
   background: 'var(--fo-btn-primary-bg)',
-  color: 'var(--fo-text-on-solid)',
+  color: 'var(--fo-btn-primary-fg)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',

@@ -561,7 +561,7 @@ const primaryBtn: CSSProperties = {
   border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
   background: 'var(--fo-btn-primary-bg)',
-  color: 'var(--fo-text-on-solid)',
+  color: 'var(--fo-btn-primary-fg)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',

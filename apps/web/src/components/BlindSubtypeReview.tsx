@@ -139,8 +139,8 @@ export function BlindSubtypeReview({
                     borderRadius: 4,
                     cursor: 'pointer',
                     border: choice === key ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                    background: choice === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                    color: choice === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                    background: choice === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                    color: choice === key ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                   }}
                 >
                   {label}
@@ -151,7 +151,7 @@ export function BlindSubtypeReview({
               type="button"
               disabled={busy || !choice || Boolean(reveal)}
               onClick={() => onSubmitSubtype(choice)}
-              style={{ fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer' }}
+              style={{ fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', cursor: 'pointer' }}
             >
               Save label
             </button>

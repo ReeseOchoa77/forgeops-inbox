@@ -166,7 +166,7 @@ export function CustomerSelectOrCreate({
             borderRadius: 6,
             fontSize: 13,
             boxSizing: 'border-box',
-            background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
+            background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
           }}
         />
         {allowClear && (value.customerId || query) && !disabled && (

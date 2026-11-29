@@ -216,7 +216,7 @@ export function AddMonitoredMailboxModal({
                       padding: '8px 10px',
                       borderRadius: 6,
                       border: selectedRow ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                      background: selectedRow ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
+                      background: selectedRow ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
                       cursor: 'pointer',
                     }}
                   >
@@ -255,8 +255,8 @@ export function AddMonitoredMailboxModal({
                       fontSize: 12,
                       borderRadius: 6,
                       border: provider === p.id ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                      background: provider === p.id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                      color: provider === p.id ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
+                      background: provider === p.id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                      color: provider === p.id ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-primary)',
                       cursor: 'pointer',
                     }}
                   >

@@ -299,7 +299,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
             style={{
               padding: '6px 12px',
               background: 'var(--fo-btn-primary-bg)',
-              color: 'var(--fo-text-on-solid)',
+              color: 'var(--fo-btn-primary-fg)',
               border: 'none',
               borderRadius: 6,
               fontSize: 12,
@@ -415,7 +415,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
                         padding: '4px 8px',
                         border: '1px solid var(--fo-border)',
                         borderRadius: 4,
-                        background: checked ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+                        background: checked ? 'var(--fo-info-bg)' : 'var(--fo-bg-card)',
                       }}
                     >
                       <input
@@ -472,7 +472,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               style={{
                 padding: '7px 14px',
                 background: 'var(--fo-btn-primary-bg)',
-                color: 'var(--fo-text-on-solid)',
+                color: 'var(--fo-btn-primary-fg)',
                 border: 'none',
                 borderRadius: 6,
                 fontSize: 12,

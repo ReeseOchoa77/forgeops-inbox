@@ -544,7 +544,7 @@ export function JobScopeView({
             onClick={() => setAddingPackage((v) => !v)}
             style={{
               padding: '6px 12px', fontSize: 12, fontWeight: 600, borderRadius: 6,
-              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer',
+              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', cursor: 'pointer',
             }}
           >
             {addingPackage ? 'Cancel' : '+ Work Package'}
@@ -582,7 +582,7 @@ export function JobScopeView({
               disabled={busy || !packageName.trim()}
               onClick={() => void createPackage()}
               style={{
-                padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)',
+                padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-bg-card)',
                 fontSize: 12, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer',
               }}
             >
@@ -715,7 +715,7 @@ function ItemDraft({
         placeholder="Hrs/pc"
         style={{ width: 72, padding: '5px 8px', fontSize: 12, border: '1px solid var(--fo-border-strong)', borderRadius: 4 }}
       />
-      <button type="button" disabled={busy} onClick={onSave} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)', cursor: 'pointer' }}>
+      <button type="button" disabled={busy} onClick={onSave} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-bg-card)', cursor: 'pointer' }}>
         Add
       </button>
       <button type="button" onClick={onCancel} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}>

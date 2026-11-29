@@ -1574,7 +1574,7 @@ export function JobDetailView({
                 </select>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                   <button onClick={() => setShowMoveModal(null)} style={{ padding: '6px 14px', border: '1px solid var(--fo-border-strong)', borderRadius: 5, background: 'var(--fo-bg-card)', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
-                  <button onClick={() => handleMoveEmail(showMoveModal)} disabled={!moveJobId} style={{ padding: '6px 14px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 5, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: moveJobId ? 1 : 0.5 }}>Move</button>
+                  <button onClick={() => handleMoveEmail(showMoveModal)} disabled={!moveJobId} style={{ padding: '6px 14px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', border: 'none', borderRadius: 5, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: moveJobId ? 1 : 0.5 }}>Move</button>
                 </div>
               </div>
             </div>
@@ -1762,7 +1762,7 @@ export function JobDetailView({
                   onClick={() => fileInputRef.current?.click()}
                   style={{
                     padding: '6px 12px', borderRadius: 6, border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)',
-                    color: 'var(--fo-text-on-solid)', fontSize: 12, fontWeight: 600, cursor: fileBusy ? 'not-allowed' : 'pointer',
+                    color: 'var(--fo-btn-primary-fg)', fontSize: 12, fontWeight: 600, cursor: fileBusy ? 'not-allowed' : 'pointer',
                   }}
                 >
                   Upload
@@ -1799,7 +1799,7 @@ export function JobDetailView({
                 disabled={fileBusy || !newFolderName.trim()}
                 onClick={() => void handleCreateFolder()}
                 style={{
-                  padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)',
+                  padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-bg-card)',
                   fontSize: 12, fontWeight: 600, cursor: fileBusy || !newFolderName.trim() ? 'not-allowed' : 'pointer',
                 }}
               >
@@ -1978,8 +1978,8 @@ export function JobDetailView({
                         style={{
                           padding: '3px 10px', fontSize: 11, fontWeight: 500, borderRadius: 12,
                           border: fileTypeFilter === key ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                          background: fileTypeFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                          color: fileTypeFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)', cursor: 'pointer',
+                          background: fileTypeFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                          color: fileTypeFilter === key ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-secondary)', cursor: 'pointer',
                         }}
                       >
                         {label}
@@ -2024,8 +2024,8 @@ export function JobDetailView({
                       style={{
                         padding: '3px 10px', fontSize: 11, fontWeight: 600, borderRadius: 6,
                         border: imageReviewMode ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
-                        background: imageReviewMode ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
-                        color: imageReviewMode ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)', cursor: 'pointer',
+                        background: imageReviewMode ? 'var(--fo-btn-primary-bg)' : 'var(--fo-bg-card)',
+                        color: imageReviewMode ? 'var(--fo-btn-primary-fg)' : 'var(--fo-text-secondary)', cursor: 'pointer',
                       }}
                     >
                       {imageReviewMode ? 'Review on' : 'Review images'}
@@ -2059,7 +2059,7 @@ export function JobDetailView({
                           style={{
                             padding: '2px 8px', fontSize: 11, fontWeight: 500, borderRadius: 10,
                             border: imageRelevanceFilter === key ? '1px solid var(--fo-text-muted)' : '1px solid var(--fo-border)',
-                            background: imageRelevanceFilter === key ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
+                            background: imageRelevanceFilter === key ? 'var(--fo-bg-muted)' : 'var(--fo-bg-card)',
                             color: 'var(--fo-text-secondary)', cursor: 'pointer',
                           }}
                         >
@@ -2130,7 +2130,7 @@ export function JobDetailView({
                               display: 'flex',
                               flexDirection: 'column',
                               gap: 8,
-                              background: showRelevanceChrome ? imageCardBackground(relevance) : 'var(--fo-text-on-solid)',
+                              background: showRelevanceChrome ? imageCardBackground(relevance) : 'var(--fo-bg-card)',
                             }}
                           >
                             {thumbUrl ? (
@@ -2531,7 +2531,7 @@ export function JobDetailView({
               {canEdit && (
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                   <button onClick={handleSave} disabled={saving}
-                    style={{ padding: '8px 20px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.6 : 1 }}>
+                    style={{ padding: '8px 20px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.6 : 1 }}>
                     {saving ? 'Saving...' : 'Save Changes'}
                   </button>
                   {saveError && <span style={{ fontSize: 12, color: 'var(--fo-danger)' }}>{saveError}</span>}
@@ -2558,7 +2558,7 @@ export function JobDetailView({
                   style={{ flex: 1, padding: '6px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }}
                   onKeyDown={e => e.key === 'Enter' && handleAddAlias()} />
                 <button onClick={handleAddAlias}
-                  style={{ padding: '6px 14px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ padding: '6px 14px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-bg-card)', border: 'none', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                   Add
                 </button>
               </div>
@@ -2610,7 +2610,7 @@ export function JobDetailView({
                     <button type="button" onClick={handleArchive}
                       style={{
                         padding: '8px 16px', border: '1px solid var(--fo-danger)', borderRadius: 6,
-                        background: job.archivedAt ? 'var(--fo-text-on-solid)' : 'var(--fo-danger-bg)', color: 'var(--fo-danger)',
+                        background: job.archivedAt ? 'var(--fo-bg-card)' : 'var(--fo-danger-bg)', color: 'var(--fo-danger)',
                         fontSize: 13, fontWeight: 600, cursor: 'pointer'
                       }}>
                       {job.archivedAt ? 'Restore Job' : 'Archive Job'}
@@ -2635,7 +2635,7 @@ export function JobDetailView({
                       onClick={handleDeleteJob}
                       style={{
                         padding: '8px 16px', border: '1px solid var(--fo-danger)', borderRadius: 6,
-                        background: 'var(--fo-danger)', color: 'var(--fo-text-on-solid)',
+                        background: 'var(--fo-danger)', color: 'var(--fo-bg-card)',
                         fontSize: 13, fontWeight: 600, cursor: 'pointer'
                       }}
                     >
