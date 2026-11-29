@@ -83,7 +83,7 @@ export function CustomerDetailView({
     return (
       <div>
         <button type="button" onClick={onBack} style={linkBtn}>← Customers</button>
-        <div style={{ color: '#b42318', fontSize: 13, marginTop: 12 }}>{error ?? 'Not found'}</div>
+        <div style={{ color: 'var(--fo-danger)', fontSize: 13, marginTop: 12 }}>{error ?? 'Not found'}</div>
       </div>
     )
   }
@@ -100,7 +100,7 @@ export function CustomerDetailView({
         )}
       </div>
       {error && (
-        <div role="alert" style={{ color: '#b42318', fontSize: 13, marginBottom: 10 }}>{error}</div>
+        <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 10 }}>{error}</div>
       )}
 
       <Section title="Overview">
@@ -181,7 +181,7 @@ export function CustomerDetailView({
                   style={{ cursor: onOpenJob ? 'pointer' : 'default' }}
                 >
                   <td style={td}>{j.jobNumber || '—'}</td>
-                  <td style={{ ...td, fontWeight: 500, color: onOpenJob ? '#1d4ed8' : undefined }}>{j.name}</td>
+                  <td style={{ ...td, fontWeight: 500, color: onOpenJob ? 'var(--fo-info)' : undefined }}>{j.name}</td>
                   <td style={td}>{j.status}{j.archivedAt ? ' (archived)' : ''}</td>
                   <td style={td}>{formatUtcDate(j.startDate)}</td>
                 </tr>
@@ -212,7 +212,7 @@ export function CustomerDetailView({
                   onClick={() => onOpenBid?.(b.id)}
                   style={{ cursor: onOpenBid ? 'pointer' : 'default' }}
                 >
-                  <td style={{ ...td, fontWeight: 500, color: onOpenBid ? '#1d4ed8' : undefined }}>
+                  <td style={{ ...td, fontWeight: 500, color: onOpenBid ? 'var(--fo-info)' : undefined }}>
                     {b.projectName || '—'}
                   </td>
                   <td style={td}>{lifecycleLabel(b.lifecycle as never)}</td>
@@ -304,14 +304,14 @@ function formatUtcDate(iso: string | null): string {
 const linkBtn: CSSProperties = {
   border: 'none',
   background: 'none',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   cursor: 'pointer',
   fontSize: 13,
   padding: 0,
 }
 const secondaryBtn: CSSProperties = {
   padding: '6px 12px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   background: 'var(--fo-bg-card)',
   fontSize: 12,
@@ -320,14 +320,14 @@ const secondaryBtn: CSSProperties = {
 }
 const primaryBtn: CSSProperties = {
   ...secondaryBtn,
-  background: '#1a1a2e',
-  color: '#fff',
-  borderColor: '#1a1a2e',
+  background: 'var(--fo-btn-primary-bg)',
+  color: 'var(--fo-text-on-solid)',
+  borderColor: 'var(--fo-btn-primary-bg)',
 }
 const inputStyle: CSSProperties = {
   width: '100%',
   padding: '8px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   boxSizing: 'border-box',
@@ -337,7 +337,7 @@ const tableStyle: CSSProperties = {
   borderCollapse: 'collapse',
   fontSize: 13,
   background: 'var(--fo-bg-card)',
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 8,
   overflow: 'hidden',
 }
@@ -345,13 +345,13 @@ const th: CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
   background: 'var(--fo-bg-subtle)',
-  borderBottom: '1px solid #e5e7eb',
+  borderBottom: '1px solid var(--fo-border)',
   color: 'var(--fo-text-secondary)',
   fontWeight: 600,
   fontSize: 12,
 }
 const td: CSSProperties = {
   padding: '8px 10px',
-  borderBottom: '1px solid #f3f4f6',
+  borderBottom: '1px solid var(--fo-bg-nested)',
   color: 'var(--fo-text-primary)',
 }

@@ -100,7 +100,7 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
       </div>
 
       {actionState.type === 'error' && (
-        <div style={{ padding: '6px 12px', background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4, marginBottom: 8, fontSize: 12, display: 'flex', justifyContent: 'space-between' }}>
+        <div style={{ padding: '6px 12px', background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4, marginBottom: 8, fontSize: 12, display: 'flex', justifyContent: 'space-between' }}>
           <span>{actionState.message}</span>
           <button onClick={() => setActionState({ type: 'idle' })} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>&times;</button>
         </div>
@@ -178,7 +178,7 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
 
       {visibleConnections.length === 0 && (
         <div className="empty-state" style={{ padding: 28 }}>
-          <div className="empty-icon">&#128233;</div>
+          <div className="empty-icon">&var(--fo-success);</div>
           <h3>No inboxes connected</h3>
           <p>Connect a Gmail or Outlook account below.</p>
         </div>
@@ -196,9 +196,9 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
                 setActionState({ type: 'error', connectionId: '', message: e instanceof Error ? e.message : 'Failed' })
               }
             }}
-            className="card" style={{ flex: '1 1 240px', cursor: 'pointer', border: '1px dashed #ccc', textAlign: 'left', padding: '12px 14px' }}
+            className="card" style={{ flex: '1 1 240px', cursor: 'pointer', border: '1px dashed var(--fo-border-strong)', textAlign: 'left', padding: '12px 14px' }}
             onMouseOver={e => (e.currentTarget.style.borderColor = 'var(--fo-text-muted)')}
-            onMouseOut={e => (e.currentTarget.style.borderColor = '#ccc')}>
+            onMouseOut={e => (e.currentTarget.style.borderColor = 'var(--fo-border-strong)')}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
               <span style={{ fontSize: 20 }}>&#x1F4E7;</span>
               <span style={{ fontWeight: 600, fontSize: 14 }}>Connect Gmail</span>
@@ -215,9 +215,9 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
                 setActionState({ type: 'error', connectionId: '', message: e instanceof Error ? e.message : 'Failed' })
               }
             }}
-            className="card" style={{ flex: '1 1 240px', cursor: 'pointer', border: '1px dashed #ccc', textAlign: 'left', padding: '12px 14px' }}
+            className="card" style={{ flex: '1 1 240px', cursor: 'pointer', border: '1px dashed var(--fo-border-strong)', textAlign: 'left', padding: '12px 14px' }}
             onMouseOver={e => (e.currentTarget.style.borderColor = 'var(--fo-text-muted)')}
-            onMouseOut={e => (e.currentTarget.style.borderColor = '#ccc')}>
+            onMouseOut={e => (e.currentTarget.style.borderColor = 'var(--fo-border-strong)')}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
               <span style={{ fontSize: 20 }}>&#x1F4EC;</span>
               <span style={{ fontWeight: 600, fontSize: 14 }}>Connect Outlook</span>

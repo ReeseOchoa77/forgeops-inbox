@@ -281,7 +281,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
   const emptyState = (symbol: string, text: string) => (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px', textAlign: 'center' }}>
       <div style={{ fontSize: 28, opacity: 0.2, marginBottom: 6 }}>{symbol}</div>
-      <p style={{ color: '#bbb', fontSize: 12, margin: 0 }}>{text}</p>
+      <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, margin: 0 }}>{text}</p>
     </div>
   )
 
@@ -293,14 +293,14 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
           <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 10, background: countBg, color: countColor }}>{count}</span>
         )}
       </div>
-      <button onClick={() => onNavigate(nav)} style={{ background: 'none', border: 'none', fontSize: 11, color: '#1565c0', cursor: 'pointer', fontWeight: 600 }}>{linkLabel}</button>
+      <button onClick={() => onNavigate(nav)} style={{ background: 'none', border: 'none', fontSize: 11, color: 'var(--fo-info)', cursor: 'pointer', fontWeight: 600 }}>{linkLabel}</button>
     </div>
   )
 
   const taskRow = ({ task, sourceMessage }: TaskListItem, opts?: { hidePriority?: boolean; subtitle?: string }) => (
     <div key={task.id} style={{
       display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px',
-      borderBottom: '1px solid #f5f5f5', cursor: 'pointer',
+      borderBottom: `1px solid ${fo.borderSubtle}`, cursor: 'pointer',
       transition: 'background 0.15s',
     }}
       onClick={() => onNavigate('tasks')}
@@ -309,23 +309,23 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
     >
       <div style={{
         width: 3, height: 28, borderRadius: 2, flexShrink: 0,
-        background: task.isPinned ? '#f5a623' : isOverdue(task.dueAt, task.status) ? '#c62828' : task.priority === 'HIGH' || task.priority === 'URGENT' ? '#e65100' : '#1565c0'
+        background: task.isPinned ? fo.warning : isOverdue(task.dueAt, task.status) ? fo.danger : task.priority === 'HIGH' || task.priority === 'URGENT' ? fo.warning : fo.info
       }} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 13, fontWeight: 600, color: task.status === 'DONE' ? '#4caf50' : 'var(--fo-text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {task.isPinned && <span style={{ color: '#e09400', marginRight: 4, fontSize: 9 }}>●</span>}
+        <div style={{ fontSize: 13, fontWeight: 600, color: task.status === 'DONE' ? fo.success : fo.textPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {task.isPinned && <span style={{ color: 'var(--fo-warning)', marginRight: 4, fontSize: 9 }}>●</span>}
           {task.status === 'DONE' && <span style={{ marginRight: 4 }}>✓</span>}
           {task.title}
         </div>
         <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {opts?.subtitle ?? sourceMessage?.senderEmail ?? '—'}
           {task.dueAt && (
-            <span style={{ marginLeft: 8, color: isOverdue(task.dueAt, task.status) ? '#c62828' : 'var(--fo-text-muted)', fontWeight: isOverdue(task.dueAt, task.status) ? 600 : 400 }}>
+            <span style={{ marginLeft: 8, color: isOverdue(task.dueAt, task.status) ? 'var(--fo-danger)' : 'var(--fo-text-muted)', fontWeight: isOverdue(task.dueAt, task.status) ? 600 : 400 }}>
               Due {formatDate(task.dueAt)}
             </span>
           )}
           {!task.dueAt && (
-            <span style={{ marginLeft: 8, color: '#ccc' }}>{timeAgo(task.createdAt)}</span>
+            <span style={{ marginLeft: 8, color: 'var(--fo-border-strong)' }}>{timeAgo(task.createdAt)}</span>
           )}
         </div>
       </div>
@@ -338,11 +338,11 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
   )
 
   const metrics = [
-    { label: 'Open Tasks', value: openCount, color: '#1565c0', bg: '#e3f2fd', nav: 'tasks' as const },
-    { label: 'Overdue', value: overdueCount, color: '#c62828', bg: '#ffebee', nav: 'tasks' as const },
-    { label: 'Unread Business', value: unreadBusinessCount, color: '#6a1b9a', bg: '#f3e5f5', nav: 'inbox' as const },
-    { label: 'Requests', value: openRequestsCount, color: '#00695c', bg: '#e0f2f1', nav: 'tasks' as const },
-    { label: 'Due Today', value: dueTodayCount, color: '#e65100', bg: '#fff3e0', nav: 'tasks' as const },
+    { label: 'Open Tasks', value: openCount, color: 'var(--fo-info)', bg: 'var(--fo-info-bg)', nav: 'tasks' as const },
+    { label: 'Overdue', value: overdueCount, color: 'var(--fo-danger)', bg: 'var(--fo-danger-bg)', nav: 'tasks' as const },
+    { label: 'Unread Business', value: unreadBusinessCount, color: 'var(--fo-accent)', bg: 'var(--fo-accent-soft)', nav: 'inbox' as const },
+    { label: 'Requests', value: openRequestsCount, color: 'var(--fo-success)', bg: 'var(--fo-success-bg)', nav: 'tasks' as const },
+    { label: 'Due Today', value: dueTodayCount, color: 'var(--fo-warning)', bg: 'var(--fo-warning-bg)', nav: 'tasks' as const },
   ]
 
   const phoneCard = isPhone ? { ...card, maxHeight: 280 } : card
@@ -383,10 +383,10 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
             boxShadow: fo.shadow,
             transition: 'transform 0.15s, box-shadow 0.15s',
           }}
-            onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)' }}
+            onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = 'var(--fo-shadow-lg)' }}
             onMouseOut={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = 'var(--fo-shadow)' }}
           >
-            <div style={{ fontSize: isPhone ? 24 : 28, fontWeight: 800, color: stat.value > 0 ? stat.color : '#d0d0d0', lineHeight: 1 }}>{stat.value}</div>
+            <div style={{ fontSize: isPhone ? 24 : 28, fontWeight: 800, color: stat.value > 0 ? stat.color : fo.textDisabled, lineHeight: 1 }}>{stat.value}</div>
             <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 6, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.6 }}>{stat.label}</div>
           </div>
         ))}
@@ -403,25 +403,25 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
       }}>
         {/* Priority Tasks */}
         <div style={phoneCard}>
-          {sectionHeader('Priority Tasks', priorityTotal, '#fff', '#c62828', 'tasks')}
+          {sectionHeader('Priority Tasks', priorityTotal, 'var(--fo-text-on-solid)', 'var(--fo-danger)', 'tasks')}
 
           {priorityTotal === 0 ? emptyState('✓', 'No priority tasks right now') : (
             <div style={cardBody}>
               {pinnedTasks.length > 0 && (
                 <>
-                  {subHeader('Pinned', '#e09400', '#fffde7')}
+                  {subHeader('Pinned', 'var(--fo-warning)', 'var(--fo-warning-bg)')}
                   {pinnedTasks.map(t => taskRow(t))}
                 </>
               )}
               {overdueTasks.filter(t => !t.task.isPinned).length > 0 && (
                 <>
-                  {subHeader('Overdue', '#c62828', '#ffebee')}
+                  {subHeader('Overdue', 'var(--fo-danger)', 'var(--fo-danger-bg)')}
                   {overdueTasks.filter(t => !t.task.isPinned).map(t => taskRow(t))}
                 </>
               )}
               {highPriorityTasks.length > 0 && (
                 <>
-                  {subHeader('High Priority', '#e65100', '#fff3e0')}
+                  {subHeader('High Priority', 'var(--fo-warning)', 'var(--fo-warning-bg)')}
                   {highPriorityTasks.map(t => taskRow(t))}
                 </>
               )}
@@ -431,7 +431,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
 
         {/* New Tasks */}
         <div style={phoneCard}>
-          {sectionHeader('New Tasks', newTasks.length, '#1565c0', '#e3f2fd', 'tasks')}
+          {sectionHeader('New Tasks', newTasks.length, 'var(--fo-info)', 'var(--fo-info-bg)', 'tasks')}
 
           {newTasks.length === 0 ? emptyState('📋', 'No new open tasks') : (
             <div style={cardBody}>
@@ -444,7 +444,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
 
         {/* Requests — tasks you created for someone else */}
         <div style={phoneCard}>
-          {sectionHeader('Requests', openRequests.length, '#00695c', '#e0f2f1', 'tasks')}
+          {sectionHeader('Requests', openRequests.length, 'var(--fo-success)', 'var(--fo-success-bg)', 'tasks')}
           <p style={{ fontSize: 11, color: 'var(--fo-text-muted)', margin: '6px 16px 0', flexShrink: 0 }}>
             Tasks you requested from other people (not self-assigned).
           </p>
@@ -465,14 +465,14 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
 
         {/* Recent Business Emails */}
         <div style={phoneCard}>
-          {sectionHeader('Recent Business Emails', inboxBusinessEmails.length, '#1565c0', '#e3f2fd', 'inbox')}
+          {sectionHeader('Recent Business Emails', inboxBusinessEmails.length, 'var(--fo-info)', 'var(--fo-info-bg)', 'inbox')}
 
           {inboxBusinessEmails.length === 0 ? emptyState('✉', 'No recent business emails') : (
             <div style={cardBody}>
               {inboxBusinessEmails.map(message => (
                 <div key={message.id} style={{
                   display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px',
-                  borderBottom: '1px solid #f5f5f5', cursor: 'pointer',
+                  borderBottom: '1px solid var(--fo-border-subtle)', cursor: 'pointer',
                   transition: 'background 0.15s',
                   background: message.isRead ? undefined : 'var(--fo-accent-soft)',
                   fontWeight: message.isRead ? 400 : 600,
@@ -483,7 +483,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
                 >
                   <div style={{
                     width: 3, height: 28, borderRadius: 2, flexShrink: 0,
-                    background: message.isRead ? '#c5cae9' : '#1565c0'
+                    background: message.isRead ? 'var(--fo-border-strong)' : 'var(--fo-info)'
                   }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: message.isRead ? 500 : 700, color: 'var(--fo-text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -491,7 +491,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
                     </div>
                     <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2, fontWeight: 400 }}>
                       {message.senderName ?? message.senderEmail}
-                      <span style={{ marginLeft: 8, color: '#ccc' }}>{timeAgo(message.receivedAt ?? message.sentAt)}</span>
+                      <span style={{ marginLeft: 8, color: 'var(--fo-border-strong)' }}>{timeAgo(message.receivedAt ?? message.sentAt)}</span>
                     </div>
                   </div>
                   {message.classification && (

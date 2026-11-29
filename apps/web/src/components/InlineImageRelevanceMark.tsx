@@ -25,12 +25,12 @@ function badgeStyle(info: InlineImageRelevanceInfo | null | undefined): CSSPrope
     return { ...badgeBase, background: 'var(--fo-bg-muted)', color: 'var(--fo-text-secondary)' }
   }
   if (info.relevance === 'NOISE') {
-    return { ...badgeBase, background: '#fce8e8', color: '#b91c1c' }
+    return { ...badgeBase, background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)' }
   }
   if (info.relevance === 'UNCERTAIN') {
     return { ...badgeBase, background: 'var(--fo-bg-muted)', color: 'var(--fo-text-secondary)' }
   }
-  return { ...badgeBase, background: 'var(--fo-accent-soft)', color: '#4338ca' }
+  return { ...badgeBase, background: 'var(--fo-accent-soft)', color: 'var(--fo-accent)' }
 }
 
 export function InlineImageRelevanceBadge({
@@ -60,7 +60,7 @@ export function InlineImageRelevanceDetails({
   }
   return (
     <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', lineHeight: 1.55 }}>
-      <div style={{ fontWeight: 700, color: '#111', marginBottom: 4 }}>
+      <div style={{ fontWeight: 700, color: 'var(--fo-text-primary)', marginBottom: 4 }}>
         {info.relevance === 'NOISE'
           ? 'Likely irrelevant'
           : info.relevance === 'UNCERTAIN'
@@ -142,7 +142,7 @@ export function InlineImageRelevanceActions({
 
   const btn: CSSProperties = {
     background: 'var(--fo-bg-card)',
-    border: '1px solid #d0d5dd',
+    border: '1px solid var(--fo-border-strong)',
     borderRadius: 4,
     fontSize: 11,
     fontWeight: 600,
@@ -189,9 +189,9 @@ export function InlineImageRelevanceActions({
             marginTop: 4,
             minWidth: 180,
             background: 'var(--fo-bg-card)',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--fo-border)',
             borderRadius: 8,
-            boxShadow: '0 8px 24px rgba(15,23,42,0.12)',
+            boxShadow: 'var(--fo-shadow-lg)',
             padding: 6,
           }}
         >

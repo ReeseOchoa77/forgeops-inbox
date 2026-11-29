@@ -307,9 +307,9 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
         fontWeight: sub === key ? 700 : 500,
         padding: '6px 12px',
         borderRadius: 6,
-        border: '1px solid #e5e7eb',
-        background: sub === key ? '#eff6ff' : '#fff',
-        color: sub === key ? '#1d4ed8' : 'var(--fo-text-primary)',
+        border: '1px solid var(--fo-border)',
+        background: sub === key ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+        color: sub === key ? 'var(--fo-info)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -331,14 +331,14 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
         )}
       </div>
 
-      {error && <div style={{ color: '#b91c1c', fontSize: 13, marginBottom: 10 }}>{error}</div>}
+      {error && <div style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 10 }}>{error}</div>}
 
       {sub === 'deliveries' && (
         deliveries.length === 0 ? (
           <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No deliveries yet.</div>
         ) : (
           deliveries.map((d) => (
-            <div key={d.id} style={{ borderBottom: '1px solid #f3f4f6', padding: '10px 0' }}>
+            <div key={d.id} style={{ borderBottom: '1px solid var(--fo-bg-nested)', padding: '10px 0' }}>
               <Row isPhone={isPhone}>
                 <div>
                   <button
@@ -346,7 +346,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
                     onClick={() => setExpandedId(expandedId === d.id ? null : d.id)}
                     style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
                   >
-                    <strong style={{ color: d.risk.atRisk ? '#b91c1c' : undefined }}>{d.deliveryNumber}</strong>
+                    <strong style={{ color: d.risk.atRisk ? 'var(--fo-danger)' : undefined }}>{d.deliveryNumber}</strong>
                   </button>
                   <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     {d.status.replace(/_/g, ' ')}
@@ -387,7 +387,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
                     <div style={{ color: 'var(--fo-text-muted)' }}>No contents yet.</div>
                   ) : (
                     d.items.map((item) => (
-                      <div key={item.id} style={{ padding: '4px 0', borderTop: '1px solid #f9fafb' }}>
+                      <div key={item.id} style={{ padding: '4px 0', borderTop: '1px solid var(--fo-bg-nested)' }}>
                         {item.workPackage?.name ? `${item.workPackage.name} · ` : ''}
                         {item.description}
                         {item.quantity != null ? ` · ${item.quantity}${item.unit ? ` ${item.unit}` : ''}` : ''}
@@ -661,7 +661,7 @@ function Btn({ children, onClick, disabled }: { children: ReactNode; onClick: ()
       type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
     >
       {children}
     </button>
@@ -682,7 +682,7 @@ export function DeliveryOverviewSummary({
     !summary.nextDelivery
   )
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Deliveries
@@ -692,7 +692,7 @@ export function DeliveryOverviewSummary({
           <button
             type="button"
             onClick={onViewDeliveries}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer', color: 'var(--fo-info)', fontWeight: 600 }}
           >
             View Deliveries
           </button>
@@ -709,7 +709,7 @@ export function DeliveryOverviewSummary({
             <div>{summary!.inTransitCount} in transit</div>
           )}
           {summary!.lateCount > 0 && (
-            <div style={{ color: '#b91c1c', fontWeight: 600 }}>{summary!.lateCount} late</div>
+            <div style={{ color: 'var(--fo-danger)', fontWeight: 600 }}>{summary!.lateCount} late</div>
           )}
           {summary!.nextDelivery && (
             <div>

@@ -57,11 +57,11 @@ export function IntelligencePipelineView({
         <div key={row.node.id}>
           {i > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '2px 0' }}>
-              <div style={{ width: 2, height: 14, background: '#d1d5db' }} />
+              <div style={{ width: 2, height: 14, background: 'var(--fo-border-strong)' }} />
               {row.edgeLabel ? (
                 <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)', margin: '2px 0' }}>{row.edgeLabel}</span>
               ) : null}
-              <div style={{ width: 2, height: 14, background: '#d1d5db' }} />
+              <div style={{ width: 2, height: 14, background: 'var(--fo-border-strong)' }} />
             </div>
           )}
           <div style={nodeCard(row.node.kind)}>
@@ -82,16 +82,16 @@ export function IntelligencePipelineView({
 function nodeCard(kind: string): CSSProperties {
   const accent =
     kind === 'MODEL'
-      ? '#dbeafe'
+      ? 'var(--fo-info-bg)'
       : kind === 'MARKER' || kind === 'RULE'
-        ? '#ecfdf5'
+        ? 'var(--fo-success-bg)'
         : kind === 'DECISION'
-          ? '#fef3c7'
+          ? 'var(--fo-warning-bg)'
           : kind === 'PERSISTENCE'
-            ? '#f3e8ff'
+            ? 'var(--fo-accent-soft)'
             : 'var(--fo-bg-subtle)'
   return {
-    border: '1px solid #e5e7eb',
+    border: '1px solid var(--fo-border)',
     borderRadius: 8,
     padding: '10px 12px',
     background: accent,

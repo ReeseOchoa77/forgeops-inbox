@@ -198,12 +198,12 @@ export function WorkspaceView({
         Monitored mailboxes, team access, and workspace settings.
       </p>
 
-      <div style={{ display: 'flex', gap: 0, marginBottom: 12, borderBottom: '2px solid #e5e5e5', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 0, marginBottom: 12, borderBottom: '2px solid var(--fo-border)', flexWrap: 'wrap' }}>
         {tabs.map(t => (
           <button key={t.id} type="button" onClick={() => setWsTab(t.id)} style={{
             padding: '7px 18px', fontSize: 13, fontWeight: wsTab === t.id ? 600 : 400,
-            color: wsTab === t.id ? '#1a1a2e' : 'var(--fo-text-muted)', background: 'none', border: 'none',
-            borderBottom: wsTab === t.id ? '2px solid #1a1a2e' : '2px solid transparent',
+            color: wsTab === t.id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-muted)', background: 'none', border: 'none',
+            borderBottom: wsTab === t.id ? '2px solid var(--fo-btn-primary-bg)' : '2px solid transparent',
             marginBottom: -2, cursor: 'pointer',
           }}>{t.label}</button>
         ))}
@@ -217,11 +217,11 @@ export function WorkspaceView({
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10, marginBottom: 16 }}>
             <div className="card" style={{ textAlign: 'center', padding: 14 }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: '#1565c0' }}>{members.filter(m => m.status === 'ACTIVE').length}</div>
+              <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--fo-info)' }}>{members.filter(m => m.status === 'ACTIVE').length}</div>
               <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Active Members</div>
             </div>
             <div className="card" style={{ textAlign: 'center', padding: 14 }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: '#2e7d32' }}>{activeConnections.filter(c => c.status === 'ACTIVE').length}</div>
+              <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--fo-success)' }}>{activeConnections.filter(c => c.status === 'ACTIVE').length}</div>
               <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Connected Inboxes</div>
             </div>
             <div className="card" style={{ textAlign: 'center', padding: 14 }}>
@@ -244,7 +244,7 @@ export function WorkspaceView({
               )}
             </div>
             {needsAuthCount > 0 && (
-              <p style={{ fontSize: 12, color: '#f57f17', margin: '0 0 10px', lineHeight: 1.45 }}>
+              <p style={{ fontSize: 12, color: 'var(--fo-warning)', margin: '0 0 10px', lineHeight: 1.45 }}>
                 {needsAuthCount === 1
                   ? '1 mailbox needs Microsoft authorization for direct provider access and attachment ingestion.'
                   : `${needsAuthCount} mailboxes need Microsoft authorization for direct provider access and attachment ingestion.`}
@@ -253,7 +253,7 @@ export function WorkspaceView({
             {authAction.type === 'error' && (
               <div style={{
                 padding: '6px 10px', marginBottom: 10, fontSize: 12,
-                background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4,
+                background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4,
                 display: 'flex', justifyContent: 'space-between', gap: 8,
               }}>
                 <span>{authAction.message}</span>

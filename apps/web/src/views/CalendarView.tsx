@@ -35,12 +35,12 @@ function dayKey(iso: string): string {
 
 function typeColor(type: string): string {
   switch (type) {
-    case 'TASK': return '#4338ca'
-    case 'BID_DUE': return '#b91c1c'
-    case 'MEETING': return '#0f766e'
-    case 'DEADLINE': return '#b91c1c'
-    case 'NOTE': return '#a16207'
-    default: return '#334155'
+    case 'TASK': return 'var(--fo-accent)'
+    case 'BID_DUE': return 'var(--fo-danger)'
+    case 'MEETING': return 'var(--fo-success)'
+    case 'DEADLINE': return 'var(--fo-danger)'
+    case 'NOTE': return 'var(--fo-warning)'
+    default: return 'var(--fo-text-secondary)'
   }
 }
 
@@ -239,7 +239,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
               style={{
                 padding: '6px 8px',
                 fontSize: 12,
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 6,
                 background: 'var(--fo-bg-card)',
                 maxWidth: 220,
@@ -265,14 +265,14 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
       </div>
 
       {error && (
-        <div style={{ padding: '8px 12px', background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4, fontSize: 13 }}>
+        <div style={{ padding: '8px 12px', background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4, fontSize: 13 }}>
           {error}
         </div>
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: 12, minHeight: 0, flex: 1 }}>
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, background: 'var(--fo-bg-card)', overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid #eee', background: 'var(--fo-bg-subtle)' }}>
+        <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, background: 'var(--fo-bg-card)', overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid var(--fo-border-subtle)', background: 'var(--fo-bg-subtle)' }}>
             {WEEKDAYS.map((d) => (
               <div key={d} style={{ padding: '8px 6px', fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', textAlign: 'center' }}>{d}</div>
             ))}
@@ -290,8 +290,8 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                   onClick={() => cell.date && setSelectedDay(key)}
                   onDoubleClick={() => cell.date && openCreateForDay(key)}
                   style={{
-                    border: '1px solid #f0f0f0',
-                    background: selected ? 'var(--fo-accent-soft)' : cell.inMonth ? '#fff' : 'var(--fo-bg-subtle)',
+                    border: '1px solid var(--fo-bg-muted)',
+                    background: selected ? 'var(--fo-accent-soft)' : cell.inMonth ? 'var(--fo-text-on-solid)' : 'var(--fo-bg-subtle)',
                     textAlign: 'left',
                     padding: 6,
                     minHeight: 84,
@@ -311,7 +311,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                               style={{
                                 fontSize: 10,
                                 lineHeight: 1.2,
-                                color: '#fff',
+                                color: 'var(--fo-text-on-solid)',
                                 background: typeColor(item.type),
                                 borderRadius: 3,
                                 padding: '1px 4px',
@@ -339,11 +339,11 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
             })}
           </div>
           {loading && (
-            <div style={{ padding: 8, fontSize: 12, color: 'var(--fo-text-muted)', borderTop: '1px solid #eee' }}>Loading…</div>
+            <div style={{ padding: 8, fontSize: 12, color: 'var(--fo-text-muted)', borderTop: '1px solid var(--fo-border-subtle)' }}>Loading…</div>
           )}
         </div>
 
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, background: 'var(--fo-bg-card)', padding: 12, overflow: 'auto', minHeight: 0 }}>
+        <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, background: 'var(--fo-bg-card)', padding: 12, overflow: 'auto', minHeight: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <h3 style={{ margin: 0, fontSize: 14 }}>{selectedDay ?? 'Select a day'}</h3>
             {!isViewer && selectedDay && (
@@ -354,25 +354,25 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
           </div>
 
           {(creating || editing) && !isViewer && (
-            <div style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid #eee' }}>
+            <div style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid var(--fo-border-subtle)' }}>
               <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>{editing ? 'Edit event' : 'New event'}</div>
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Title"
-                style={{ width: '100%', marginBottom: 8, padding: '6px 8px', border: '1px solid #ddd', borderRadius: 4, fontSize: 13 }}
+                style={{ width: '100%', marginBottom: 8, padding: '6px 8px', border: '1px solid var(--fo-border)', borderRadius: 4, fontSize: 13 }}
               />
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Notes"
                 rows={3}
-                style={{ width: '100%', marginBottom: 8, padding: '6px 8px', border: '1px solid #ddd', borderRadius: 4, fontSize: 13, resize: 'vertical' }}
+                style={{ width: '100%', marginBottom: 8, padding: '6px 8px', border: '1px solid var(--fo-border)', borderRadius: 4, fontSize: 13, resize: 'vertical' }}
               />
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as typeof type)}
-                style={{ width: '100%', marginBottom: 8, padding: '6px 8px', border: '1px solid #ddd', borderRadius: 4, fontSize: 13 }}
+                style={{ width: '100%', marginBottom: 8, padding: '6px 8px', border: '1px solid var(--fo-border)', borderRadius: 4, fontSize: 13 }}
               >
                 <option value="EVENT">Event</option>
                 <option value="MEETING">Meeting</option>
@@ -391,7 +391,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                   Cancel
                 </button>
                 {editing && (
-                  <button type="button" className="btn btn-sm" style={{ color: '#b91c1c' }} onClick={() => void remove()}>
+                  <button type="button" className="btn btn-sm" style={{ color: 'var(--fo-danger)' }} onClick={() => void remove()}>
                     Delete
                   </button>
                 )}
@@ -410,7 +410,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                 <div
                   key={`${item.kind}-${item.id}`}
                   style={{
-                    border: '1px solid #eee',
+                    border: '1px solid var(--fo-border-subtle)',
                     borderRadius: 6,
                     padding: 8,
                     borderLeft: `3px solid ${typeColor(item.type)}`,
@@ -436,7 +436,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                       onClick={() => onOpenJob?.(item.linkedJob!.id)}
                       style={{
                         marginTop: 6,
-                        border: '1px solid #ddd',
+                        border: '1px solid var(--fo-border)',
                         background: 'var(--fo-bg-subtle)',
                         borderRadius: 4,
                         fontSize: 11,

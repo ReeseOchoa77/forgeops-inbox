@@ -98,7 +98,7 @@ export function JobRfqsView({
       </div>
 
       {error && (
-        <div style={{ padding: '8px 12px', background: '#fce4ec', borderRadius: 6, fontSize: 13, marginBottom: 12 }}>
+        <div style={{ padding: '8px 12px', background: 'var(--fo-danger-bg)', borderRadius: 6, fontSize: 13, marginBottom: 12 }}>
           {error}
         </div>
       )}
@@ -113,7 +113,7 @@ export function JobRfqsView({
               flex: 1,
               minWidth: isPhone ? '100%' : 220,
               padding: '8px 10px',
-              border: '1px solid #d0d5dd',
+              border: '1px solid var(--fo-border-strong)',
               borderRadius: 6,
               fontSize: 13,
             }}
@@ -132,7 +132,7 @@ export function JobRfqsView({
       {loading ? (
         <p style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>Loading…</p>
       ) : rfqs.length === 0 ? (
-        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 20 }}>
           <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-secondary)' }}>
             No RFQs yet. Track supplier, galvanizing, erection, or specialty quotes here.
           </p>
@@ -144,7 +144,7 @@ export function JobRfqsView({
               key={rfq.id}
               style={{
                 background: 'var(--fo-bg-card)',
-                border: '1px solid #e5e7eb',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 8,
                 padding: 12,
               }}
@@ -163,7 +163,7 @@ export function JobRfqsView({
                     <select
                       value={rfq.status}
                       onChange={(e) => void setStatus(rfq, e.target.value as (typeof STATUSES)[number])}
-                      style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid #d0d5dd' }}
+                      style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--fo-border-strong)' }}
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>
@@ -207,13 +207,13 @@ export function RfqOverviewSummary({
 }) {
   if (!summary || summary.totalCount === 0) {
     return (
-      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginBottom: 12 }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
           RFQs
         </div>
         <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-muted)' }}>No RFQs yet.</p>
         {onViewRfqs && (
-          <button type="button" onClick={onViewRfqs} style={{ marginTop: 8, fontSize: 12, background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', padding: 0 }}>
+          <button type="button" onClick={onViewRfqs} style={{ marginTop: 8, fontSize: 12, background: 'none', border: 'none', color: 'var(--fo-info)', cursor: 'pointer', padding: 0 }}>
             Open RFQs →
           </button>
         )}
@@ -221,13 +221,13 @@ export function RfqOverviewSummary({
     )
   }
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginBottom: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           RFQs
         </div>
         {onViewRfqs && (
-          <button type="button" onClick={onViewRfqs} style={{ fontSize: 12, background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', padding: 0 }}>
+          <button type="button" onClick={onViewRfqs} style={{ fontSize: 12, background: 'none', border: 'none', color: 'var(--fo-info)', cursor: 'pointer', padding: 0 }}>
             View all →
           </button>
         )}

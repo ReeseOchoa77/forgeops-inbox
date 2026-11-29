@@ -147,7 +147,7 @@ function ClearEmailsDialog({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0,0,0,0.35)',
+        background: 'var(--fo-bg-overlay)',
         zIndex: 1000,
         display: 'flex',
         alignItems: 'center',
@@ -167,7 +167,7 @@ function ClearEmailsDialog({
           maxHeight: '90vh',
           overflow: 'auto',
           padding: 20,
-          boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
+          boxShadow: 'var(--fo-shadow-lg)',
         }}
       >
         <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--fo-text-brand)' }}>Clear emails</div>
@@ -187,9 +187,9 @@ function ClearEmailsDialog({
                   borderRadius: 6,
                   border: active
                     ? option.danger
-                      ? '1px solid #9b1c1c'
-                      : '1px solid #1a1a2e'
-                    : '1px solid #e5e5e5',
+                      ? '1px solid var(--fo-danger)'
+                      : '1px solid var(--fo-btn-primary-bg)'
+                    : '1px solid var(--fo-border)',
                   cursor: busy ? 'default' : 'pointer',
                 }}
               >
@@ -213,7 +213,7 @@ function ClearEmailsDialog({
                       display: 'block',
                       fontSize: 13,
                       fontWeight: 700,
-                      color: option.danger ? '#9b1c1c' : '#1a1a2e',
+                      color: option.danger ? 'var(--fo-danger)' : 'var(--fo-btn-primary-bg)',
                     }}
                   >
                     {option.title}
@@ -242,7 +242,7 @@ function ClearEmailsDialog({
                 marginTop: 14,
                 padding: 10,
                 borderRadius: 6,
-                border: includeBidCandidates ? '1px solid #9b1c1c' : '1px solid #e5e5e5',
+                border: includeBidCandidates ? '1px solid var(--fo-danger)' : '1px solid var(--fo-border)',
                 cursor: busy ? 'default' : 'pointer',
               }}
             >
@@ -255,7 +255,7 @@ function ClearEmailsDialog({
                 data-testid="clear-include-bid-candidates"
               />
               <span>
-                <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#9b1c1c' }}>
+                <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: 'var(--fo-danger)' }}>
                   Include Bid Candidates
                 </span>
                 <span style={{ display: 'block', fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.45 }}>
@@ -275,10 +275,10 @@ function ClearEmailsDialog({
                   marginTop: 10,
                   padding: 10,
                   borderRadius: 6,
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
+                  background: 'var(--fo-danger-bg)',
+                  border: '1px solid var(--fo-danger-bg)',
                   fontSize: 12,
-                  color: '#7f1d1d',
+                  color: 'var(--fo-danger)',
                   lineHeight: 1.45,
                 }}
               >
@@ -287,7 +287,7 @@ function ClearEmailsDialog({
                 be removed. Existing Jobs will not be deleted.
               </div>
             )}
-            <label style={{ display: 'block', marginTop: 14, fontSize: 12, color: '#7f1d1d' }}>
+            <label style={{ display: 'block', marginTop: 14, fontSize: 12, color: 'var(--fo-danger)' }}>
               Type "{CLEAR_ALL_EMAILS_PHRASE}" to continue.
               <input
                 value={phrase}
@@ -313,8 +313,8 @@ function ClearEmailsDialog({
               })
             }
             style={{
-              background: selected?.danger ? '#9b1c1c' : '#1a1a2e',
-              color: '#fff',
+              background: selected?.danger ? 'var(--fo-danger)' : 'var(--fo-btn-primary-bg)',
+              color: 'var(--fo-text-on-solid)',
               border: 'none',
               borderRadius: 6,
               padding: '6px 12px',
@@ -625,7 +625,7 @@ export function MonitoredMailboxesPanel({
             <div
               key={c.id}
               style={{
-                border: '1px solid #eee',
+                border: '1px solid var(--fo-border-subtle)',
                 borderRadius: 6,
                 padding: '12px 14px',
                 background: 'var(--fo-bg-subtle)',
@@ -778,7 +778,7 @@ export function MonitoredMailboxesPanel({
                   style={{
                     marginTop: 12,
                     paddingTop: 12,
-                    borderTop: '1px solid #eee',
+                    borderTop: '1px solid var(--fo-border-subtle)',
                     display: 'flex',
                     justifyContent: 'space-between',
                     gap: 12,
@@ -910,7 +910,7 @@ export function MonitoredMailboxesPanel({
                 </div>
                 {c.lastSyncError && (
                   <div style={{ gridColumn: '1 / -1' }}>
-                    <div style={{ color: '#c62828', fontSize: 11 }}>{c.lastSyncError}</div>
+                    <div style={{ color: 'var(--fo-danger)', fontSize: 11 }}>{c.lastSyncError}</div>
                   </div>
                 )}
               </div>
@@ -924,7 +924,7 @@ export function MonitoredMailboxesPanel({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0,0,0,0.35)',
+            background: 'var(--fo-bg-overlay)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1012,7 +1012,7 @@ export function MonitoredMailboxesPanel({
                 </label>
                 <div
                   style={{
-                    borderTop: '1px solid #eee',
+                    borderTop: '1px solid var(--fo-border-subtle)',
                     paddingTop: 10,
                     marginTop: 2,
                     display: 'flex',
@@ -1067,7 +1067,7 @@ export function MonitoredMailboxesPanel({
               </div>
             ) : null}
             {settingsError && (
-              <p style={{ color: '#c62828', fontSize: 12 }}>{settingsError}</p>
+              <p style={{ color: 'var(--fo-danger)', fontSize: 12 }}>{settingsError}</p>
             )}
             <div style={{ marginTop: 14, textAlign: 'right' }}>
               <button type="button" className="btn btn-sm" onClick={() => setSettingsOpenFor(null)}>
@@ -1083,7 +1083,7 @@ export function MonitoredMailboxesPanel({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0,0,0,0.35)',
+            background: 'var(--fo-bg-overlay)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1171,7 +1171,7 @@ export function MonitoredMailboxesPanel({
                   </p>
                 )}
               {importError && (
-                <p style={{ color: '#c62828', fontSize: 12 }}>{importError}</p>
+                <p style={{ color: 'var(--fo-danger)', fontSize: 12 }}>{importError}</p>
               )}
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                 <button

@@ -143,7 +143,7 @@ function ScopeDetailBlock({
         </div>
       ) : null}
       {!detail?.detailedComplete && items.length === 0 ? (
-        <div style={{ color: '#b45309', fontSize: 12, marginBottom: 6 }}>
+        <div style={{ color: 'var(--fo-warning)', fontSize: 12, marginBottom: 6 }}>
           Scope needs review — specific items were not identified in the available evidence.
         </div>
       ) : null}
@@ -981,8 +981,8 @@ export function BiddingFolderAnalysisView({
           style={{
             padding: '8px 12px',
             marginBottom: 10,
-            background: '#fce4ec',
-            border: '1px solid #e8a09a',
+            background: 'var(--fo-danger-bg)',
+            border: '1px solid var(--fo-danger-bg)',
             borderRadius: 4,
             fontSize: 13,
             display: 'flex',
@@ -1027,7 +1027,7 @@ export function BiddingFolderAnalysisView({
                 padding: '6px 8px',
                 fontSize: 13,
                 borderRadius: 6,
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
               }}
             >
               <option value="">Select Outlook mailbox…</option>
@@ -1062,7 +1062,7 @@ export function BiddingFolderAnalysisView({
                 padding: '6px 8px',
                 fontSize: 13,
                 borderRadius: 6,
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
               }}
             >
               {RANGE_OPTIONS.map((o) => (
@@ -1093,7 +1093,7 @@ export function BiddingFolderAnalysisView({
                   padding: '6px 8px',
                   fontSize: 13,
                   borderRadius: 6,
-                  border: '1px solid #ddd',
+                  border: '1px solid var(--fo-border)',
                 }}
               />
             </label>
@@ -1122,10 +1122,10 @@ export function BiddingFolderAnalysisView({
             style={{
               marginTop: 12,
               padding: '8px 10px',
-              background: '#e8f5e9',
+              background: 'var(--fo-success-bg)',
               borderRadius: 6,
               fontSize: 13,
-              color: '#1b5e20',
+              color: 'var(--fo-success)',
             }}
           >
             <strong>Analysis Complete</strong>
@@ -1141,7 +1141,7 @@ export function BiddingFolderAnalysisView({
               SCAN QUOTES
               {runStatus ? ` · ${runStatus}` : ''}
               {progress?.currentPhase ? (
-                <span style={{ fontWeight: 400, color: '#1565c0', marginLeft: 8 }}>
+                <span style={{ fontWeight: 400, color: 'var(--fo-info)', marginLeft: 8 }}>
                   {biddingPhaseUserLabel(progress.currentPhase)}
                 </span>
               ) : null}
@@ -1152,7 +1152,7 @@ export function BiddingFolderAnalysisView({
               )}
             </div>
             {progress?.warning && (
-              <p style={{ margin: '0 0 6px', color: '#b71c1c' }}>{progress.warning}</p>
+              <p style={{ margin: '0 0 6px', color: 'var(--fo-danger)' }}>{progress.warning}</p>
             )}
             <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               {BIDDING_PIPELINE_STAGES.map((stage) => {
@@ -1165,9 +1165,9 @@ export function BiddingFolderAnalysisView({
                   state === 'done' ? '✓' : state === 'active' ? '●' : '○'
                 const color =
                   state === 'done'
-                    ? '#2e7d32'
+                    ? 'var(--fo-success)'
                     : state === 'active'
-                      ? '#1565c0'
+                      ? 'var(--fo-info)'
                       : 'var(--fo-text-muted)'
                 return (
                   <li
@@ -1292,7 +1292,7 @@ export function BiddingFolderAnalysisView({
             <div
               style={{
                 padding: '10px 12px',
-                borderBottom: '1px solid #eee',
+                borderBottom: '1px solid var(--fo-border-subtle)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -1320,7 +1320,7 @@ export function BiddingFolderAnalysisView({
             </div>
             <div
               style={{
-                borderTop: '1px solid #eee',
+                borderTop: '1px solid var(--fo-border-subtle)',
                 overflow: 'auto',
                 maxHeight: 560,
               }}
@@ -1371,8 +1371,8 @@ export function BiddingFolderAnalysisView({
                       <tr
                         key={c.id}
                         style={{
-                          background: active ? '#e3f2fd' : undefined,
-                          borderTop: '1px solid #f0f0f0',
+                          background: active ? 'var(--fo-info-bg)' : undefined,
+                          borderTop: '1px solid var(--fo-bg-muted)',
                           opacity: c.status === 'REJECTED' ? 0.55 : 1,
                         }}
                       >
@@ -1408,7 +1408,7 @@ export function BiddingFolderAnalysisView({
                         <td style={{ padding: '8px 10px', fontSize: 12 }}>
                           {bidEmailTableCell(c)}
                           {c.originalBidSource === 'NONE' ? (
-                            <div style={{ color: '#b71c1c', fontSize: 11 }}>
+                            <div style={{ color: 'var(--fo-danger)', fontSize: 11 }}>
                               Needs Review
                             </div>
                           ) : null}
@@ -1641,7 +1641,7 @@ export function BiddingFolderAnalysisView({
                       <dd style={{ margin: 0 }}>
                         {originalBidSourceLabel(detail.originalBidSource)}
                         {detail.originalBidSource === 'NONE' ? (
-                          <span style={{ color: '#b71c1c', marginLeft: 6 }}>
+                          <span style={{ color: 'var(--fo-danger)', marginLeft: 6 }}>
                             Needs Review
                           </span>
                         ) : null}
@@ -1728,7 +1728,7 @@ export function BiddingFolderAnalysisView({
                       {existingJobMatchLabel(detail.existingJobMatchStatus)}
                     </div>
                     {detail.proposedExistingJob && (
-                      <div style={{ marginBottom: 8, color: '#444' }}>
+                      <div style={{ marginBottom: 8, color: 'var(--fo-text-secondary)' }}>
                         {detail.proposedExistingJob.jobNumber
                           ? `${detail.proposedExistingJob.jobNumber} — `
                           : ''}
@@ -1805,7 +1805,7 @@ export function BiddingFolderAnalysisView({
                           style={{
                             fontSize: 12,
                             padding: '4px 0',
-                            borderTop: '1px solid #f0f0f0',
+                            borderTop: '1px solid var(--fo-bg-muted)',
                           }}
                         >
                           <span style={{ color: 'var(--fo-text-muted)' }}>{link.role}</span>{' '}
@@ -1842,7 +1842,7 @@ export function BiddingFolderAnalysisView({
           <div
             style={{
               padding: '10px 12px',
-              borderBottom: '1px solid #eee',
+              borderBottom: '1px solid var(--fo-border-subtle)',
               display: 'flex',
               justifyContent: 'space-between',
             }}
@@ -1856,7 +1856,7 @@ export function BiddingFolderAnalysisView({
             <div
               style={{
                 padding: 12,
-                borderBottom: '1px solid #eee',
+                borderBottom: '1px solid var(--fo-border-subtle)',
                 background: 'var(--fo-bg-subtle)',
                 display: 'grid',
                 gap: 8,
@@ -1963,7 +1963,7 @@ export function BiddingFolderAnalysisView({
                   </tr>
                 )}
                 {quotes.map((q) => (
-                  <tr key={q.id} style={{ borderTop: '1px solid #f0f0f0' }}>
+                  <tr key={q.id} style={{ borderTop: '1px solid var(--fo-bg-muted)' }}>
                     <td style={{ padding: '8px 10px' }}>
                       {q.displayName || q.sourceSubject || '—'}
                       {q.displayName && q.sourceSubject && q.displayName !== q.sourceSubject ? (
@@ -2181,7 +2181,7 @@ export function BiddingFolderAnalysisView({
                 key={item.discoveryId}
                 style={{
                   padding: '8px 0',
-                  borderBottom: '1px solid #f0f0f0',
+                  borderBottom: '1px solid var(--fo-bg-muted)',
                   display: 'flex',
                   justifyContent: 'space-between',
                   gap: 8,
@@ -2247,7 +2247,7 @@ export function BiddingFolderAnalysisView({
           justifyContent: 'space-between',
         }}
       >
-        <div style={{ fontSize: 13, color: '#444' }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
           <strong>{readyCount}</strong> ready ·{' '}
           <strong>{needsReviewCount}</strong> needs review ·{' '}
           <strong>{selectedIds.size}</strong> selected

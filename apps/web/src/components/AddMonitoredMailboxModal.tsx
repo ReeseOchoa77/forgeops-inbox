@@ -143,7 +143,7 @@ export function AddMonitoredMailboxModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0,0,0,0.35)',
+        background: 'var(--fo-bg-overlay)',
         zIndex: 1000,
         display: 'flex',
         alignItems: 'center',
@@ -163,7 +163,7 @@ export function AddMonitoredMailboxModal({
           maxHeight: '90vh',
           overflow: 'auto',
           padding: 20,
-          boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
+          boxShadow: 'var(--fo-shadow-lg)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
@@ -184,7 +184,7 @@ export function AddMonitoredMailboxModal({
         {error && (
           <div style={{
             padding: '8px 10px', marginBottom: 12, fontSize: 12,
-            background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4,
+            background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4,
           }}>
             {error}
           </div>
@@ -215,8 +215,8 @@ export function AddMonitoredMailboxModal({
                       textAlign: 'left',
                       padding: '8px 10px',
                       borderRadius: 6,
-                      border: selectedRow ? '1px solid #1a1a2e' : '1px solid #e5e5e5',
-                      background: selectedRow ? '#f4f6fb' : '#fff',
+                      border: selectedRow ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                      background: selectedRow ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
                       cursor: 'pointer',
                     }}
                   >
@@ -254,9 +254,9 @@ export function AddMonitoredMailboxModal({
                       padding: '8px 10px',
                       fontSize: 12,
                       borderRadius: 6,
-                      border: provider === p.id ? '1px solid #1a1a2e' : '1px solid #ddd',
-                      background: provider === p.id ? '#1a1a2e' : '#fff',
-                      color: provider === p.id ? '#fff' : 'var(--fo-text-primary)',
+                      border: provider === p.id ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                      background: provider === p.id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                      color: provider === p.id ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                       cursor: 'pointer',
                     }}
                   >
@@ -267,7 +267,7 @@ export function AddMonitoredMailboxModal({
             </div>
 
             {existingSameProvider && (
-              <p style={{ fontSize: 12, color: '#f57f17', margin: '0 0 12px', lineHeight: 1.4 }}>
+              <p style={{ fontSize: 12, color: 'var(--fo-warning)', margin: '0 0 12px', lineHeight: 1.4 }}>
                 {existingSameProvider.authorizationStatus === 'CONNECTED' &&
                 !mailboxUsesReconnectFlow({
                   status: existingSameProvider.status,

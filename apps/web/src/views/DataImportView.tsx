@@ -142,7 +142,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
       </div>
 
       {error && (
-        <div style={{ padding: '8px 12px', background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4, marginBottom: 10, fontSize: 13 }}>
+        <div style={{ padding: '8px 12px', background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4, marginBottom: 10, fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -151,7 +151,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
       {step === 'upload' && (
         isViewer ? (
           <div className="empty-state" style={{ padding: 32 }}>
-            <div className="empty-icon">&#128274;</div>
+            <div className="empty-icon">&var(--fo-success);</div>
             <h3>View Only</h3>
             <p>You don't have permission to import data. Contact an admin for access.</p>
           </div>
@@ -180,7 +180,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
       {/* Step 2: Extracting */}
       {step === 'extracting' && (
         <div className="card" style={{ textAlign: 'center', padding: 32 }}>
-          <div style={{ fontSize: 24, marginBottom: 8 }}>&#129504;</div>
+          <div style={{ fontSize: 24, marginBottom: 8 }}>&var(--fo-success);</div>
           <div style={{ fontSize: 14, color: 'var(--fo-text-secondary)' }}>Analyzing <strong>{fileName}</strong>...</div>
           <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginTop: 4 }}>AI is extracting records from your document. This may take a few seconds.</div>
         </div>
@@ -200,7 +200,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                 <label style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Import as:</label>
                 <select value={target} onChange={e => setTarget(e.target.value as ImportTarget)}
-                  style={{ padding: '3px 6px', border: '1px solid #ddd', borderRadius: 3, fontSize: 12 }}>
+                  style={{ padding: '3px 6px', border: '1px solid var(--fo-border)', borderRadius: 3, fontSize: 12 }}>
                   {(Object.keys(TARGET_LABELS) as ImportTarget[]).map(t => (
                     <option key={t} value={t}>{TARGET_LABELS[t]}</option>
                   ))}
@@ -208,10 +208,10 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
               </div>
             </div>
 
-            <div style={{ overflowX: 'auto', border: '1px solid #e5e5e5', borderRadius: 4, WebkitOverflowScrolling: 'touch' as never }}>
+            <div style={{ overflowX: 'auto', border: '1px solid var(--fo-border)', borderRadius: 4, WebkitOverflowScrolling: 'touch' as never }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 500 }}>
                 <thead>
-                  <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
+                  <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid var(--fo-border)', textAlign: 'left' }}>
                     <th style={{ padding: '6px 8px', width: 30 }}>
                       <input type="checkbox" checked={selectedRows.size === extraction.records.length} onChange={toggleAll} />
                     </th>
@@ -225,7 +225,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
                 </thead>
                 <tbody>
                   {extraction.records.map((r, i) => (
-                    <tr key={i} style={{ borderBottom: '1px solid #f0f0f0', opacity: selectedRows.has(i) ? 1 : 0.4 }}>
+                    <tr key={i} style={{ borderBottom: '1px solid var(--fo-bg-muted)', opacity: selectedRows.has(i) ? 1 : 0.4 }}>
                       <td style={{ padding: '5px 8px' }}>
                         <input type="checkbox" checked={selectedRows.has(i)} onChange={() => toggleRow(i)} />
                       </td>
@@ -260,15 +260,15 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
 
       {/* Step 5: Done */}
       {step === 'done' && result && (
-        <div className="card" style={{ borderLeft: '3px solid #4caf50' }}>
+        <div className="card" style={{ borderLeft: '3px solid var(--fo-success)' }}>
           <h3 style={{ fontSize: 14, margin: '0 0 10px', fontWeight: 600 }}>Import Complete</h3>
           <div style={{ display: 'flex', gap: 20, fontSize: 13 }}>
-            <div><span style={{ fontWeight: 700, color: '#2e7d32' }}>{result.created}</span> created</div>
-            <div><span style={{ fontWeight: 700, color: '#1565c0' }}>{result.updated}</span> updated</div>
+            <div><span style={{ fontWeight: 700, color: 'var(--fo-success)' }}>{result.created}</span> created</div>
+            <div><span style={{ fontWeight: 700, color: 'var(--fo-info)' }}>{result.updated}</span> updated</div>
             <div><span style={{ fontWeight: 700, color: 'var(--fo-text-muted)' }}>{result.skipped}</span> skipped</div>
           </div>
           {result.errors.length > 0 && (
-            <div style={{ marginTop: 8, fontSize: 11, color: '#e65100' }}>
+            <div style={{ marginTop: 8, fontSize: 11, color: 'var(--fo-warning)' }}>
               {result.errors.length} errors: {result.errors.map(e => `Row ${e.row}: ${e.error}`).join('; ')}
             </div>
           )}

@@ -277,7 +277,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
       </section>
 
       {error && (
-        <div role="alert" style={{ color: '#b42318', fontSize: 13 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -289,7 +289,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
             Phase: {run.progress.phase}
             {run.progress.message ? ` — ${run.progress.message}` : ''}
             {run.errorMessage ? (
-              <div style={{ color: '#b42318', marginTop: 6 }}>{run.errorMessage}</div>
+              <div style={{ color: 'var(--fo-danger)', marginTop: 6 }}>{run.errorMessage}</div>
             ) : null}
           </div>
           {run.summary && <SummaryStrip summary={run.summary} />}
@@ -305,7 +305,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
                   onClick={() => setSelectedRecId(rec.id)}
                   style={{
                     ...cardBtn,
-                    borderColor: selectedRecId === rec.id ? '#1d4ed8' : 'var(--fo-border)',
+                    borderColor: selectedRecId === rec.id ? 'var(--fo-info)' : 'var(--fo-border)',
                   }}
                 >
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -393,7 +393,7 @@ function SummaryStrip({ summary }: { summary: NonNullable<SubtypeDiscoveryRunDto
           style={{
             padding: '8px 10px',
             background: 'var(--fo-bg-subtle)',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--fo-border)',
             borderRadius: 8,
             fontSize: 12,
           }}
@@ -426,7 +426,7 @@ function RecommendationDetail({
   onDecisionChange: () => void
 }) {
   return (
-    <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid #e5e7eb' }}>
+    <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--fo-border)' }}>
       <h4 style={h4}>Detailed review</h4>
       <KV label="Kind" value={rec.kind} />
       <KV label="Parent type" value={rec.recommendedParentType ?? '—'} />
@@ -450,7 +450,7 @@ function RecommendationDetail({
             key={ex.emailMessageId}
             style={{
               padding: 10,
-              border: '1px solid #e5e7eb',
+              border: '1px solid var(--fo-border)',
               borderRadius: 8,
               marginBottom: 8,
               fontSize: 12,
@@ -480,10 +480,10 @@ function RecommendationDetail({
 
 function KindBadge({ kind }: { kind: string }) {
   const colors: Record<string, [string, string]> = {
-    NEW_SUBTYPE: ['#dcfce7', '#166534'],
-    EXISTING_MATCH: ['#e0e7ff', '#3730a3'],
-    REFINEMENT: ['#fef3c7', '#92400e'],
-    MERGE_CANDIDATE: ['#fce7f3', '#9d174d'],
+    NEW_SUBTYPE: ['var(--fo-success-bg)', 'var(--fo-success)'],
+    EXISTING_MATCH: ['var(--fo-accent-soft)', 'var(--fo-accent)'],
+    REFINEMENT: ['var(--fo-warning-bg)', 'var(--fo-warning)'],
+    MERGE_CANDIDATE: ['var(--fo-danger-bg)', 'var(--fo-danger)'],
     UNCLEAR: ['var(--fo-bg-muted)', 'var(--fo-text-secondary)'],
   }
   const [bg, fg] = colors[kind] ?? ['var(--fo-bg-muted)', 'var(--fo-text-primary)']
@@ -519,14 +519,14 @@ const muted: CSSProperties = { fontSize: 13, color: 'var(--fo-text-secondary)', 
 const label: CSSProperties = { display: 'grid', gap: 4, fontSize: 12, fontWeight: 600, color: 'var(--fo-text-primary)' }
 const input: CSSProperties = {
   padding: '7px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   fontWeight: 400,
 }
 const card: CSSProperties = {
   padding: 14,
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 10,
   background: 'var(--fo-bg-card)',
 }
@@ -535,24 +535,24 @@ const cardBtn: CSSProperties = {
   width: '100%',
   textAlign: 'left',
   padding: 12,
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 8,
   background: 'var(--fo-bg-card)',
   cursor: 'pointer',
 }
 const primaryBtn: CSSProperties = {
   padding: '8px 14px',
-  border: '1px solid #1a1a2e',
+  border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
-  background: '#1a1a2e',
-  color: '#fff',
+  background: 'var(--fo-btn-primary-bg)',
+  color: 'var(--fo-text-on-solid)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',
 }
 const secondaryBtn: CSSProperties = {
   padding: '8px 14px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   background: 'var(--fo-bg-card)',
   color: 'var(--fo-text-primary)',
@@ -563,7 +563,7 @@ const secondaryBtn: CSSProperties = {
 const linkBtn: CSSProperties = {
   border: 'none',
   background: 'none',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   cursor: 'pointer',
   fontSize: 13,
   padding: 0,

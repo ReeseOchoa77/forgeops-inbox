@@ -30,7 +30,7 @@ function isOverdue(dueAt: string | null, status: string): boolean {
 const selectStyle: CSSProperties = {
   padding: '6px 8px',
   fontSize: 12,
-  border: '1px solid #ddd',
+  border: '1px solid var(--fo-border)',
   borderRadius: 6,
   background: 'var(--fo-bg-card)',
   color: 'var(--fo-text-primary)',
@@ -66,7 +66,7 @@ export function TaskProvenanceLine({
           padding: 0,
           border: 'none',
           background: 'none',
-          color: '#1565c0',
+          color: 'var(--fo-info)',
           fontSize: 12,
           fontWeight: 500,
           cursor: onOpenEmail ? 'pointer' : 'default',
@@ -125,10 +125,10 @@ export function TaskListRow({
         display: 'flex',
         gap: 12,
         padding: '12px 14px',
-        borderBottom: '1px solid #f0f0f0',
-        borderLeft: isPinned ? '3px solid #f5a623' : 'none',
+        borderBottom: '1px solid var(--fo-bg-muted)',
+        borderLeft: isPinned ? '3px solid var(--fo-warning)' : 'none',
         alignItems: 'flex-start',
-        background: isPinned ? '#fffde7' : '#fff',
+        background: isPinned ? 'var(--fo-warning-bg)' : 'var(--fo-text-on-solid)',
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -138,7 +138,7 @@ export function TaskListRow({
         </div>
         <TaskProvenanceLine sourceEmail={sourceEmail} onOpenEmail={onOpenEmail} />
         {ownershipBits.length > 0 ? (
-          <div style={{ fontSize: 11, color: '#777', marginTop: 3 }}>
+          <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 3 }}>
             {ownershipBits.join(' · ')}
           </div>
         ) : null}
@@ -153,7 +153,7 @@ export function TaskListRow({
             alignItems: 'center',
           }}
         >
-          <span style={{ color: overdue ? '#c62828' : 'var(--fo-text-secondary)', fontWeight: overdue ? 600 : 400 }}>
+          <span style={{ color: overdue ? 'var(--fo-danger)' : 'var(--fo-text-secondary)', fontWeight: overdue ? 600 : 400 }}>
             Due {formatDate(dueAt)}
           </span>
           <PriorityBadge priority={priority} />

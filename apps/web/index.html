@@ -8,11 +8,11 @@
       (function () {
         try {
           var pref = localStorage.getItem('forgeops_theme_pref_last') || 'light';
-          var systemDark =
-            window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var effective =
-            pref === 'dark' || (pref === 'system' && systemDark) ? 'dark' : 'light';
+          // Legacy "system" → light
+          var effective = pref === 'dark' ? 'dark' : 'light';
+          if (pref === 'system') {
+            localStorage.setItem('forgeops_theme_pref_last', 'light');
+          }
           document.documentElement.setAttribute('data-theme', effective);
           document.documentElement.style.colorScheme = effective;
         } catch (e) {

@@ -93,8 +93,8 @@ export function SearchableFilterSelect({
         style={{
           ...triggerStyle,
           maxWidth,
-          border: isActive ? '1px solid #1a1a2e' : '1px solid #ddd',
-          background: isActive ? 'var(--fo-bg-muted)' : '#fff',
+          border: isActive ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+          background: isActive ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
           fontWeight: isActive ? 600 : 500,
         }}
       >
@@ -118,7 +118,7 @@ export function SearchableFilterSelect({
           style={menuStyle}
           onClick={(e) => e.stopPropagation()}
         >
-          <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
+          <div style={{ padding: 8, borderBottom: '1px solid var(--fo-bg-muted)' }}>
             <input
               ref={inputRef}
               value={query}
@@ -197,9 +197,9 @@ const menuStyle: CSSProperties = {
   zIndex: 50,
   marginTop: 4,
   background: 'var(--fo-bg-card)',
-  border: '1px solid #ddd',
+  border: '1px solid var(--fo-border)',
   borderRadius: 6,
-  boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+  boxShadow: 'var(--fo-shadow-lg)',
   width: 280,
   maxHeight: 320,
   display: 'flex',
@@ -212,7 +212,7 @@ const searchInputStyle: CSSProperties = {
   boxSizing: 'border-box',
   padding: '6px 8px',
   fontSize: 12,
-  border: '1px solid #ddd',
+  border: '1px solid var(--fo-border)',
   borderRadius: 4,
   height: 30,
 }
@@ -225,8 +225,8 @@ function optionStyle(selected: boolean): CSSProperties {
     padding: '8px 10px',
     fontSize: 12,
     border: 'none',
-    borderBottom: '1px solid #f5f5f5',
-    background: selected ? 'var(--fo-accent-soft)' : '#fff',
+    borderBottom: '1px solid var(--fo-border-subtle)',
+    background: selected ? 'var(--fo-accent-soft)' : 'var(--fo-text-on-solid)',
     color: 'var(--fo-text-primary)',
     cursor: 'pointer',
     fontWeight: selected ? 600 : 400,

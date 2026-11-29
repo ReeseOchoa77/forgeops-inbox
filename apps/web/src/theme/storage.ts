@@ -1,7 +1,7 @@
 import {
   DEFAULT_THEME_PREFERENCE,
   THEME_LAST_PREF_KEY,
-  isThemePreference,
+  normalizeThemePreference,
   themeUserStorageKey,
   type ThemePreference,
 } from './tokens'
@@ -11,10 +11,24 @@ export function readThemePreference(userId?: string | null): ThemePreference {
   try {
     if (userId) {
       const scoped = localStorage.getItem(themeUserStorageKey(userId))
-      if (isThemePreference(scoped)) return scoped
+      if (scoped != null) {
+        const normalized = normalizeThemePreference(scoped)
+        // Persist migration away from legacy "system".
+        if (scoped !== normalized) {
+          localStorage.setItem(themeUserStorageKey(userId), normalized)
+          localStorage.setItem(THEME_LAST_PREF_KEY, normalized)
+        }
+        return normalized
+      }
     }
     const last = localStorage.getItem(THEME_LAST_PREF_KEY)
-    if (isThemePreference(last)) return last
+    if (last != null) {
+      const normalized = normalizeThemePreference(last)
+      if (last !== normalized) {
+        localStorage.setItem(THEME_LAST_PREF_KEY, normalized)
+      }
+      return normalized
+    }
   } catch {
     /* ignore */
   }
@@ -26,10 +40,11 @@ export function writeThemePreference(
   userId?: string | null
 ): void {
   if (typeof localStorage === 'undefined') return
+  const normalized = normalizeThemePreference(preference)
   try {
-    localStorage.setItem(THEME_LAST_PREF_KEY, preference)
+    localStorage.setItem(THEME_LAST_PREF_KEY, normalized)
     if (userId) {
-      localStorage.setItem(themeUserStorageKey(userId), preference)
+      localStorage.setItem(themeUserStorageKey(userId), normalized)
     }
   } catch {
     /* ignore */

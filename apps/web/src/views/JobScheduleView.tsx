@@ -285,9 +285,9 @@ export function JobScheduleView({
         fontWeight: statusFilter === key ? 700 : 500,
         padding: '4px 10px',
         borderRadius: 12,
-        border: '1px solid #e5e7eb',
-        background: statusFilter === key ? '#1a1a2e' : '#fff',
-        color: statusFilter === key ? '#fff' : 'var(--fo-text-primary)',
+        border: '1px solid var(--fo-border)',
+        background: statusFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+        color: statusFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -305,7 +305,7 @@ export function JobScheduleView({
         <select
           value={packageFilter}
           onChange={(e) => setPackageFilter(e.target.value)}
-          style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid #d0d5dd' }}
+          style={{ fontSize: 12, padding: '4px 8px', borderRadius: 6, border: '1px solid var(--fo-border-strong)' }}
         >
           <option value="">All packages</option>
           <option value="__job__">Job-level only</option>
@@ -321,7 +321,7 @@ export function JobScheduleView({
             onClick={() => setAdding((v) => !v)}
             style={{
               padding: '6px 12px', fontSize: 12, fontWeight: 600, borderRadius: 6,
-              border: '1px solid #1a1a2e', background: '#1a1a2e', color: '#fff', cursor: 'pointer',
+              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer',
             }}
           >
             {adding ? 'Cancel' : '+ Milestone'}
@@ -330,18 +330,18 @@ export function JobScheduleView({
       </div>
 
       {error && (
-        <div style={{ marginBottom: 10, padding: '8px 12px', borderRadius: 6, background: '#fce4ec', color: '#c62828', fontSize: 13 }}>
+        <div style={{ marginBottom: 10, padding: '8px 12px', borderRadius: 6, background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', fontSize: 13 }}>
           {error}
         </div>
       )}
 
       {adding && (
-        <div style={{ marginBottom: 12, padding: 12, border: '1px solid #e5e7eb', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
+        <div style={{ marginBottom: 12, padding: 12, border: '1px solid var(--fo-border)', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <select
               value={draftType}
               onChange={(e) => setDraftType(e.target.value as JobMilestoneType)}
-              style={{ padding: '7px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 12 }}
+              style={{ padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 12 }}
             >
               {TYPE_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
@@ -351,18 +351,18 @@ export function JobScheduleView({
               value={draftName}
               onChange={(e) => setDraftName(e.target.value)}
               placeholder="Name (optional for typed milestones)"
-              style={{ flex: 1, minWidth: 140, padding: '7px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }}
+              style={{ flex: 1, minWidth: 140, padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }}
             />
             <input
               type="date"
               value={draftDate}
               onChange={(e) => setDraftDate(e.target.value)}
-              style={{ padding: '7px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 12 }}
+              style={{ padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 12 }}
             />
             <select
               value={draftPackageId}
               onChange={(e) => setDraftPackageId(e.target.value)}
-              style={{ padding: '7px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 12 }}
+              style={{ padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 12 }}
             >
               <option value="">Job-level</option>
               {packages.map((p) => (
@@ -374,7 +374,7 @@ export function JobScheduleView({
               disabled={busy}
               onClick={() => void create()}
               style={{
-                padding: '7px 14px', borderRadius: 6, border: 'none', background: '#1565c0', color: '#fff',
+                padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)',
                 fontSize: 12, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer',
               }}
             >
@@ -385,13 +385,13 @@ export function JobScheduleView({
       )}
 
       {milestones.length === 0 && (
-        <div style={{ padding: 28, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13, border: '1px dashed #e5e7eb', borderRadius: 8 }}>
+        <div style={{ padding: 28, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13, border: '1px dashed var(--fo-border)', borderRadius: 8 }}>
           No milestones yet. Add shop drawings, field measure, fabrication, delivery, and install dates here.
         </div>
       )}
 
       {overdue.length > 0 && (
-        <Section title="Overdue" accent="#b91c1c">
+        <Section title="Overdue" accent="var(--fo-danger)">
           {overdue.map((m) => (
             <MilestoneRow
               key={m.id}
@@ -572,7 +572,7 @@ function Section({
       }}>
         {title}
       </div>
-      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: '4px 12px' }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: '4px 12px' }}>
         {children}
       </div>
     </div>
@@ -625,23 +625,23 @@ function MilestoneRow({
 
   if (editing) {
     return (
-      <div style={{ padding: '10px 0', borderBottom: '1px solid #f3f4f6' }}>
+      <div style={{ padding: '10px 0', borderBottom: '1px solid var(--fo-bg-nested)' }}>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            style={{ flex: 1, minWidth: 120, padding: '5px 8px', border: '1px solid #d0d5dd', borderRadius: 4, fontSize: 12 }}
+            style={{ flex: 1, minWidth: 120, padding: '5px 8px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 12 }}
           />
           <input
             type="date"
             value={plannedDate}
             onChange={(e) => setPlannedDate(e.target.value)}
-            style={{ padding: '5px 8px', border: '1px solid #d0d5dd', borderRadius: 4, fontSize: 12 }}
+            style={{ padding: '5px 8px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 12 }}
           />
           <select
             value={workPackageId}
             onChange={(e) => setWorkPackageId(e.target.value)}
-            style={{ padding: '5px 8px', border: '1px solid #d0d5dd', borderRadius: 4, fontSize: 12 }}
+            style={{ padding: '5px 8px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 12 }}
           >
             <option value="">Job-level</option>
             {packages.map((p) => (
@@ -656,14 +656,14 @@ function MilestoneRow({
               plannedDate: plannedDate || null,
               workPackageId: workPackageId || null,
             })}
-            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: 'none', background: '#1565c0', color: '#fff', cursor: 'pointer' }}
+            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)', cursor: 'pointer' }}
           >
             Save
           </button>
           <button
             type="button"
             onClick={onCancelEdit}
-            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
           >
             Cancel
           </button>
@@ -690,13 +690,13 @@ function MilestoneRow({
       gridTemplateColumns: isPhone ? '1fr' : '100px 1fr auto',
       gap: isPhone ? 4 : 12,
       padding: '10px 0',
-      borderBottom: '1px solid #f3f4f6',
+      borderBottom: '1px solid var(--fo-bg-nested)',
       alignItems: 'center',
       fontSize: 13,
     }}>
       <div style={{
         fontWeight: 700,
-        color: m.overdue ? '#b91c1c' : '#111',
+        color: m.overdue ? 'var(--fo-danger)' : 'var(--fo-text-primary)',
         fontSize: 12,
       }}>
         {dateLabel}
@@ -706,7 +706,7 @@ function MilestoneRow({
           </div>
         )}
         {m.overdue && m.daysOverdue != null && (
-          <div style={{ fontWeight: 600, color: '#b91c1c', fontSize: 10 }}>
+          <div style={{ fontWeight: 600, color: 'var(--fo-danger)', fontSize: 10 }}>
             {m.daysOverdue}d overdue
           </div>
         )}
@@ -719,7 +719,7 @@ function MilestoneRow({
         <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
           {m.typeLabel}
           {' · '}
-          <span style={{ color: m.overdue ? '#b91c1c' : undefined, fontWeight: m.overdue ? 600 : 400 }}>
+          <span style={{ color: m.overdue ? 'var(--fo-danger)' : undefined, fontWeight: m.overdue ? 600 : 400 }}>
             {statusLabel[m.status]}
           </span>
         </div>
@@ -736,7 +736,7 @@ function MilestoneRow({
             <button type="button" disabled={busy} onClick={onCancel} style={btnStyle}>Cancel</button>
           )}
           <button type="button" disabled={busy} onClick={onEdit} style={btnStyle}>Edit</button>
-          <button type="button" disabled={busy} onClick={onDelete} style={{ ...btnStyle, color: '#b91c1c' }}>Delete</button>
+          <button type="button" disabled={busy} onClick={onDelete} style={{ ...btnStyle, color: 'var(--fo-danger)' }}>Delete</button>
         </div>
       )}
     </div>
@@ -747,7 +747,7 @@ const btnStyle: CSSProperties = {
   fontSize: 11,
   padding: '3px 8px',
   borderRadius: 4,
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   background: 'var(--fo-bg-card)',
   cursor: 'pointer',
 }
@@ -761,7 +761,7 @@ export function ScheduleOverviewSummary({
 }) {
   const empty = !summary || (summary.upcomingCount === 0 && summary.overdueCount === 0 && summary.undatedOpenCount === 0)
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Schedule
@@ -771,7 +771,7 @@ export function ScheduleOverviewSummary({
           <button
             type="button"
             onClick={onViewSchedule}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer', color: 'var(--fo-info)', fontWeight: 600 }}
           >
             View schedule
           </button>
@@ -783,10 +783,10 @@ export function ScheduleOverviewSummary({
         <>
           {summary!.overdue.length > 0 && (
             <div style={{ marginBottom: 8 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#b91c1c', marginBottom: 4 }}>Overdue</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--fo-danger)', marginBottom: 4 }}>Overdue</div>
               {summary!.overdue.map((row) => (
                 <div key={row.id} style={{ fontSize: 12, color: 'var(--fo-text-primary)', lineHeight: 1.5 }}>
-                  <strong style={{ color: '#b91c1c' }}>
+                  <strong style={{ color: 'var(--fo-danger)' }}>
                     {row.workPackageName ? `${row.workPackageName} · ` : ''}{row.name}
                   </strong>
                   <span style={{ color: 'var(--fo-text-secondary)' }}> — {row.daysOverdue}d overdue</span>

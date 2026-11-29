@@ -97,14 +97,14 @@ export function confidencePercent(confidence: number): string {
 
 /** Card chrome for Job Documents — never hides or replaces the image. */
 export function imageCardBorder(info: InlineImageRelevanceInfo | null | undefined): string {
-  if (!info) return '1px solid #e5e7eb'
-  if (info.relevance === 'NOISE') return '2px solid #f5b5b5'
-  if (info.relevance === 'UNCERTAIN') return '2px solid #d1d5db'
-  return '1px solid #e5e7eb'
+  if (!info) return '1px solid var(--fo-border)'
+  if (info.relevance === 'NOISE') return '2px solid var(--fo-danger-bg)'
+  if (info.relevance === 'UNCERTAIN') return '2px solid var(--fo-border-strong)'
+  return '1px solid var(--fo-border)'
 }
 
 export function imageCardBackground(info: InlineImageRelevanceInfo | null | undefined): string {
-  if (info?.relevance === 'NOISE') return '#fffafa'
+  if (info?.relevance === 'NOISE') return 'var(--fo-danger-bg)'
   if (info?.relevance === 'UNCERTAIN') return 'var(--fo-bg-subtle)'
-  return '#fff'
+  return 'var(--fo-text-on-solid)'
 }

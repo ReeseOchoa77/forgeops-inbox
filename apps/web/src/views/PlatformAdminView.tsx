@@ -187,8 +187,8 @@ export function PlatformAdminView() {
           style={{
             padding: '8px 12px',
             marginBottom: 12,
-            background: '#fce4ec',
-            border: '1px solid #e8a09a',
+            background: 'var(--fo-danger-bg)',
+            border: '1px solid var(--fo-danger-bg)',
             borderRadius: 4,
             fontSize: 13,
             display: 'flex',
@@ -215,7 +215,7 @@ export function PlatformAdminView() {
             placeholder="Client Name"
             style={{
               padding: '5px 8px',
-              border: '1px solid #ddd',
+              border: '1px solid var(--fo-border)',
               borderRadius: 4,
               fontSize: 13,
               width: 180,
@@ -230,7 +230,7 @@ export function PlatformAdminView() {
             placeholder="client-name"
             style={{
               padding: '5px 8px',
-              border: '1px solid #ddd',
+              border: '1px solid var(--fo-border)',
               borderRadius: 4,
               fontSize: 13,
               width: 160,
@@ -251,7 +251,7 @@ export function PlatformAdminView() {
         style={{
           marginBottom: 16,
           padding: 12,
-          border: '1px solid #e5e5e5',
+          border: '1px solid var(--fo-border)',
           borderRadius: 6,
         }}
       >
@@ -268,7 +268,7 @@ export function PlatformAdminView() {
               onChange={(e) => setIngestWorkspaceId(e.target.value)}
               style={{
                 padding: '5px 8px',
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 4,
                 fontSize: 13,
                 minWidth: 200,
@@ -292,7 +292,7 @@ export function PlatformAdminView() {
               placeholder="estimating@company.com"
               style={{
                 padding: '5px 8px',
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 4,
                 fontSize: 13,
                 width: 240,
@@ -306,11 +306,11 @@ export function PlatformAdminView() {
               disabled
               style={{
                 padding: '5px 8px',
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 4,
                 fontSize: 13,
                 width: 100,
-                background: '#f7f7f7',
+                background: 'var(--fo-bg-subtle)',
               }}
             />
           </div>
@@ -327,7 +327,7 @@ export function PlatformAdminView() {
 
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
         <thead>
-          <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
+          <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid var(--fo-border)', textAlign: 'left' }}>
             <th style={{ padding: '8px 12px' }}>Workspace</th>
             <th style={{ padding: '8px 12px' }}>Slug</th>
             <th style={{ padding: '8px 12px' }}>Members</th>
@@ -339,7 +339,7 @@ export function PlatformAdminView() {
         </thead>
         <tbody>
           {workspaces.map((w) => (
-            <tr key={w.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
+            <tr key={w.id} style={{ borderBottom: '1px solid var(--fo-bg-muted)' }}>
               <td style={{ padding: '7px 12px', fontWeight: 500 }}>{w.name}</td>
               <td
                 style={{
@@ -358,7 +358,7 @@ export function PlatformAdminView() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#06c',
+                    color: 'var(--fo-text-link)',
                     cursor: 'pointer',
                     fontSize: 13,
                   }}
@@ -373,7 +373,7 @@ export function PlatformAdminView() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#06c',
+                    color: 'var(--fo-text-link)',
                     cursor: 'pointer',
                     fontSize: 13,
                   }}
@@ -420,7 +420,7 @@ export function PlatformAdminView() {
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #eee', textAlign: 'left' }}>
+              <tr style={{ borderBottom: '1px solid var(--fo-border-subtle)', textAlign: 'left' }}>
                 <th style={{ padding: '6px 8px' }}>Email</th>
                 <th style={{ padding: '6px 8px' }}>Name</th>
                 <th style={{ padding: '6px 8px' }}>Role</th>
@@ -430,7 +430,7 @@ export function PlatformAdminView() {
             </thead>
             <tbody>
               {members.list.map((m) => (
-                <tr key={m.membershipId} style={{ borderBottom: '1px solid #f5f5f5' }}>
+                <tr key={m.membershipId} style={{ borderBottom: '1px solid var(--fo-border-subtle)' }}>
                   <td style={{ padding: '5px 8px' }}>{m.email}</td>
                   <td style={{ padding: '5px 8px', color: 'var(--fo-text-muted)' }}>{m.name ?? '—'}</td>
                   <td style={{ padding: '5px 8px' }}>{m.role}</td>
@@ -466,7 +466,7 @@ export function PlatformAdminView() {
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ borderBottom: '1px solid #eee', textAlign: 'left' }}>
+                <tr style={{ borderBottom: '1px solid var(--fo-border-subtle)', textAlign: 'left' }}>
                   <th style={{ padding: '6px 8px' }}>Mailbox</th>
                   <th style={{ padding: '6px 8px' }}>Provider</th>
                   <th style={{ padding: '6px 8px' }}>Status</th>
@@ -479,7 +479,7 @@ export function PlatformAdminView() {
               </thead>
               <tbody>
                 {connections.list.map((c) => (
-                  <tr key={c.id} style={{ borderBottom: '1px solid #f5f5f5' }}>
+                  <tr key={c.id} style={{ borderBottom: '1px solid var(--fo-border-subtle)' }}>
                     <td style={{ padding: '5px 8px', fontWeight: 500 }}>{c.email}</td>
                     <td style={{ padding: '5px 8px' }}>{providerLabel(c.provider)}</td>
                     <td style={{ padding: '5px 8px' }}>{c.status}</td>

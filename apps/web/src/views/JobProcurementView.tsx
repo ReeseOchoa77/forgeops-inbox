@@ -293,9 +293,9 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         fontWeight: sub === key ? 700 : 500,
         padding: '6px 12px',
         borderRadius: 6,
-        border: '1px solid #e5e7eb',
-        background: sub === key ? '#eff6ff' : '#fff',
-        color: sub === key ? '#1d4ed8' : 'var(--fo-text-primary)',
+        border: '1px solid var(--fo-border)',
+        background: sub === key ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
+        color: sub === key ? 'var(--fo-info)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -312,8 +312,8 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         fontSize: 11,
         padding: '4px 8px',
         borderRadius: 4,
-        border: '1px solid #e5e7eb',
-        background: filter === key ? 'var(--fo-bg-muted)' : '#fff',
+        border: '1px solid var(--fo-border)',
+        background: filter === key ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
         fontWeight: filter === key ? 700 : 500,
         cursor: 'pointer',
       }}
@@ -336,7 +336,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         )}
       </div>
 
-      {error && <div style={{ color: '#b91c1c', fontSize: 13, marginBottom: 10 }}>{error}</div>}
+      {error && <div style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 10 }}>{error}</div>}
 
       {sub === 'items' && (
         <>
@@ -353,7 +353,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
             filtered.map((item) => (
               <Row key={item.id} isPhone={isPhone}>
                 <div>
-                  <strong style={{ color: item.risk.atRisk ? '#b91c1c' : undefined }}>{item.description}</strong>
+                  <strong style={{ color: item.risk.atRisk ? 'var(--fo-danger)' : undefined }}>{item.description}</strong>
                   <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     {item.category.replace(/_/g, ' ')}
                     {item.workPackage ? ` · ${item.workPackage.name}` : ' · Job-level'}
@@ -553,7 +553,7 @@ function Row({ children, isPhone }: { children: ReactNode; isPhone: boolean }) {
       gridTemplateColumns: isPhone ? '1fr' : '1.2fr 1fr auto',
       gap: 8,
       padding: '10px 0',
-      borderBottom: '1px solid #f3f4f6',
+      borderBottom: '1px solid var(--fo-bg-nested)',
       alignItems: 'center',
       fontSize: 13,
     }}>
@@ -568,7 +568,7 @@ function Btn({ children, onClick, disabled }: { children: ReactNode; onClick: ()
       type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
     >
       {children}
     </button>
@@ -588,7 +588,7 @@ export function ProcurementOverviewSummary({
     summary.pastExpectedCount === 0
   )
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Procurement
@@ -598,7 +598,7 @@ export function ProcurementOverviewSummary({
           <button
             type="button"
             onClick={onViewProcurement}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer', color: 'var(--fo-info)', fontWeight: 600 }}
           >
             View Procurement
           </button>
@@ -612,7 +612,7 @@ export function ProcurementOverviewSummary({
             <div>{summary!.needsOrderingCount} item{summary!.needsOrderingCount === 1 ? '' : 's'} need ordering</div>
           )}
           {summary!.atRiskCount > 0 && (
-            <div style={{ color: '#b91c1c', fontWeight: 600 }}>{summary!.atRiskCount} at risk</div>
+            <div style={{ color: 'var(--fo-danger)', fontWeight: 600 }}>{summary!.atRiskCount} at risk</div>
           )}
           {summary!.pastExpectedCount > 0 && (
             <div>{summary!.pastExpectedCount} past expected</div>

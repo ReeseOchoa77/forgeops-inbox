@@ -11,7 +11,6 @@ import { applyDocumentTheme } from './apply-theme'
 import { readThemePreference, writeThemePreference } from './storage'
 import {
   DEFAULT_THEME_PREFERENCE,
-  readSystemPrefersDark,
   resolveEffectiveTheme,
   type EffectiveTheme,
   type ThemePreference,
@@ -35,38 +34,27 @@ export function ThemeProvider({
   const [preference, setPreferenceState] = useState<ThemePreference>(() =>
     readThemePreference(userId)
   )
-  const [systemDark, setSystemDark] = useState(() => readSystemPrefersDark())
 
   // When auth user changes, load that user's preference (default light if none).
   useEffect(() => {
     const next = readThemePreference(userId)
     setPreferenceState(next)
-    applyDocumentTheme(next, readSystemPrefersDark())
+    applyDocumentTheme(next)
   }, [userId])
 
   useEffect(() => {
-    applyDocumentTheme(preference, systemDark)
+    applyDocumentTheme(preference)
     writeThemePreference(preference, userId)
-  }, [preference, systemDark, userId])
-
-  useEffect(() => {
-    if (preference !== 'system') return
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => setSystemDark(mq.matches)
-    onChange()
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [preference])
+  }, [preference, userId])
 
   const setPreference = useCallback((next: ThemePreference) => {
     setPreferenceState(next)
-    applyDocumentTheme(next, readSystemPrefersDark())
-    setSystemDark(readSystemPrefersDark())
+    applyDocumentTheme(next)
   }, [])
 
   const effective = useMemo(
-    () => resolveEffectiveTheme(preference, systemDark),
-    [preference, systemDark]
+    () => resolveEffectiveTheme(preference),
+    [preference]
   )
 
   const value = useMemo(

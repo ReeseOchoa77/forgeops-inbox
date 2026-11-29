@@ -21,13 +21,13 @@ export function mailboxAuthorizationTone(input: {
 }): { bg: string; color: string } {
   switch (input.authorizationStatus) {
     case 'REQUIRED':
-      return { bg: '#fff8e1', color: '#f57f17' }
+      return { bg: 'var(--fo-warning-bg)', color: 'var(--fo-warning)' }
     case 'REAUTHORIZATION_REQUIRED':
-      return { bg: '#fce4ec', color: '#c62828' }
+      return { bg: 'var(--fo-danger-bg)', color: 'var(--fo-danger)' }
     case 'CONNECTED':
       return input.emailSending
-        ? { bg: '#e6f4ea', color: '#2e7d32' }
-        : { bg: '#e3f2fd', color: '#1565c0' }
+        ? { bg: 'var(--fo-success-bg)', color: 'var(--fo-success)' }
+        : { bg: 'var(--fo-info-bg)', color: 'var(--fo-info)' }
   }
 }
 

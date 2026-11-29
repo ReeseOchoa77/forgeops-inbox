@@ -65,14 +65,14 @@ export function BlindSubtypeReview({
     <aside style={{
       width: 520,
       maxWidth: '100%',
-      borderLeft: '1px solid #e5e5e5',
+      borderLeft: '1px solid var(--fo-border)',
       background: 'var(--fo-bg-card)',
       display: 'flex',
       flexDirection: 'column',
       minHeight: 0,
       flexShrink: 0,
     }}>
-      <div style={{ padding: '12px 14px', borderBottom: '1px solid #eee', display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+      <div style={{ padding: '12px 14px', borderBottom: '1px solid var(--fo-border-subtle)', display: 'flex', justifyContent: 'space-between', gap: 8 }}>
         <div>
           <div style={{ fontSize: 14, fontWeight: 700 }}>Blind subtype validation</div>
           <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2 }}>
@@ -117,7 +117,7 @@ export function BlindSubtypeReview({
                   <div style={{ color: 'var(--fo-text-muted)' }}>None</div>
                 ) : (
                   packet.thread.map((row) => (
-                    <div key={`${row.senderEmail}-${row.subject}-${row.snippet}`} style={{ color: '#444', marginTop: 4 }}>
+                    <div key={`${row.senderEmail}-${row.subject}-${row.snippet}`} style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                       {row.senderEmail} · {row.subject} · {row.snippet}
                     </div>
                   ))
@@ -138,9 +138,9 @@ export function BlindSubtypeReview({
                     padding: '5px 8px',
                     borderRadius: 4,
                     cursor: 'pointer',
-                    border: choice === key ? '1px solid #1a1a2e' : '1px solid #ddd',
-                    background: choice === key ? '#1a1a2e' : '#fff',
-                    color: choice === key ? '#fff' : 'var(--fo-text-primary)',
+                    border: choice === key ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                    background: choice === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                    color: choice === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                   }}
                 >
                   {label}
@@ -151,12 +151,12 @@ export function BlindSubtypeReview({
               type="button"
               disabled={busy || !choice || Boolean(reveal)}
               onClick={() => onSubmitSubtype(choice)}
-              style={{ fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid #1a1a2e', background: '#1a1a2e', color: '#fff', cursor: 'pointer' }}
+              style={{ fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer' }}
             >
               Save label
             </button>
 
-            <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid #eee' }}>
+            <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--fo-border-subtle)' }}>
               <div style={{ fontWeight: 700, marginBottom: 6 }}>{BLIND_REVIEW_CONTRACT.ambiguousLabel}</div>
               <select
                 value={ambiguity}
@@ -174,14 +174,14 @@ export function BlindSubtypeReview({
                 type="button"
                 disabled={busy || !ambiguity || Boolean(reveal)}
                 onClick={() => onSubmitAmbiguous(ambiguity)}
-                style={{ fontSize: 12, padding: '6px 10px', borderRadius: 4, border: '1px solid #ddd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+                style={{ fontSize: 12, padding: '6px 10px', borderRadius: 4, border: '1px solid var(--fo-border)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
               >
                 Save ambiguous
               </button>
             </div>
 
             {reveal && (
-              <div style={{ marginTop: 16, padding: 10, background: '#f7f7f8', borderRadius: 6 }} data-testid="subtype-comparison">
+              <div style={{ marginTop: 16, padding: 10, background: 'var(--fo-bg-app)', borderRadius: 6 }} data-testid="subtype-comparison">
                 <div><strong>Human label:</strong> {reveal.ambiguous ? `Ambiguous (${reveal.ambiguityReason})` : reveal.humanLabel}</div>
                 <div><strong>Existing production subtype:</strong> {reveal.productionSubtype ?? '—'}</div>
                 <div>
@@ -201,7 +201,7 @@ export function BlindSubtypeReview({
                 <button
                   type="button"
                   onClick={onNext}
-                  style={{ marginTop: 10, fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid #1a1a2e', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+                  style={{ marginTop: 10, fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                 >
                   Next (N)
                 </button>

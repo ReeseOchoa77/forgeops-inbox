@@ -5,7 +5,7 @@ const rowStyle: React.CSSProperties = {
   gridTemplateColumns: '1fr 1.4fr auto',
   gap: 8,
   padding: '8px 0',
-  borderBottom: '1px solid #f0f0f0',
+  borderBottom: '1px solid var(--fo-bg-muted)',
   fontSize: 12,
   alignItems: 'center',
 }
@@ -17,7 +17,7 @@ type Props = {
 
 export function JobEmailContacts({ contacts, isPhone }: Props) {
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 }}>
         Email Contacts
       </div>
@@ -26,7 +26,7 @@ export function JobEmailContacts({ contacts, isPhone }: Props) {
       ) : (
         <div>
           {!isPhone && (
-            <div style={{ ...rowStyle, color: 'var(--fo-text-muted)', fontWeight: 600, borderBottom: '1px solid #e5e7eb' }}>
+            <div style={{ ...rowStyle, color: 'var(--fo-text-muted)', fontWeight: 600, borderBottom: '1px solid var(--fo-border)' }}>
               <div>Name</div>
               <div>Email</div>
               <div />

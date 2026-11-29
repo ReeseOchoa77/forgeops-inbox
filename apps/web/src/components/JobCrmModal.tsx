@@ -56,7 +56,7 @@ export function JobCrmModal({ title, open, onClose, children, footer, wide }: Pr
           maxWidth: wide ? 640 : 480,
           background: 'var(--fo-bg-card)',
           borderRadius: 10,
-          border: '1px solid #e5e7eb',
+          border: '1px solid var(--fo-border)',
           boxShadow: '0 16px 48px rgba(0,0,0,0.18)',
           maxHeight: '80vh',
           display: 'flex',
@@ -66,7 +66,7 @@ export function JobCrmModal({ title, open, onClose, children, footer, wide }: Pr
         <div
           style={{
             padding: '14px 16px',
-            borderBottom: '1px solid #f0f0f0',
+            borderBottom: '1px solid var(--fo-bg-muted)',
             display: 'flex',
             alignItems: 'center',
             gap: 8,
@@ -95,7 +95,7 @@ export function JobCrmModal({ title, open, onClose, children, footer, wide }: Pr
           <div
             style={{
               padding: '12px 16px',
-              borderTop: '1px solid #f0f0f0',
+              borderTop: '1px solid var(--fo-bg-muted)',
               display: 'flex',
               gap: 8,
               justifyContent: 'flex-end',
@@ -124,7 +124,7 @@ export function JobCrmField({
     <div style={{ marginBottom: 12 }}>
       <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>
         {label}
-        {required ? <span style={{ color: '#b91c1c' }}> *</span> : null}
+        {required ? <span style={{ color: 'var(--fo-danger)' }}> *</span> : null}
       </label>
       {children}
       {hint && <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.4 }}>{hint}</div>}
@@ -135,7 +135,7 @@ export function JobCrmField({
 export const jobCrmInputStyle: CSSProperties = {
   width: '100%',
   padding: '8px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   background: 'var(--fo-bg-card)',
@@ -159,8 +159,8 @@ export function JobCrmPrimaryButton({
       disabled={disabled}
       style={{
         padding: '8px 14px',
-        background: danger ? '#b91c1c' : '#1a1a2e',
-        color: '#fff',
+        background: danger ? 'var(--fo-danger)' : 'var(--fo-btn-primary-bg)',
+        color: 'var(--fo-text-on-solid)',
         border: 'none',
         borderRadius: 6,
         fontSize: 13,
@@ -192,7 +192,7 @@ export function JobCrmSecondaryButton({
         padding: '8px 14px',
         background: 'var(--fo-bg-card)',
         color: 'var(--fo-text-primary)',
-        border: '1px solid #d0d5dd',
+        border: '1px solid var(--fo-border-strong)',
         borderRadius: 6,
         fontSize: 13,
         fontWeight: 500,

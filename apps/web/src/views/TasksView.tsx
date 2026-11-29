@@ -519,9 +519,9 @@ export function TasksView({
     padding: '4px 8px',
     fontSize: 11,
     borderRadius: 4,
-    border: `1px solid ${danger ? '#ef9a9a' : 'var(--fo-border)'}`,
+    border: `1px solid ${danger ? 'var(--fo-danger-bg)' : 'var(--fo-border)'}`,
     background: 'var(--fo-bg-card)',
-    color: danger ? '#c62828' : 'var(--fo-text-secondary)',
+    color: danger ? 'var(--fo-danger)' : 'var(--fo-text-secondary)',
     cursor: 'pointer',
   })
 
@@ -565,9 +565,9 @@ export function TasksView({
                   fontSize: 12,
                   fontWeight: 600,
                   borderRadius: 6,
-                  border: '1px solid #1a1a2e',
-                  background: '#1a1a2e',
-                  color: '#fff',
+                  border: '1px solid var(--fo-btn-primary-bg)',
+                  background: 'var(--fo-btn-primary-bg)',
+                  color: 'var(--fo-text-on-solid)',
                   cursor: 'pointer',
                 }}
               >
@@ -587,9 +587,9 @@ export function TasksView({
                   fontSize: 12,
                   fontWeight: 600,
                   borderRadius: 6,
-                  border: '1px solid #ef9a9a',
+                  border: '1px solid var(--fo-danger-bg)',
                   background: 'var(--fo-bg-card)',
-                  color: '#c62828',
+                  color: 'var(--fo-danger)',
                   cursor: 'pointer',
                 }}
               >
@@ -604,7 +604,7 @@ export function TasksView({
             style={{
               marginBottom: 12,
               padding: 14,
-              border: '1px solid #ddd',
+              border: '1px solid var(--fo-border)',
               borderRadius: 8,
               background: 'var(--fo-bg-subtle)',
             }}
@@ -675,7 +675,7 @@ export function TasksView({
                 </select>
               </div>
               {createError && (
-                <div style={{ fontSize: 12, color: '#c62828' }}>{createError}</div>
+                <div style={{ fontSize: 12, color: 'var(--fo-danger)' }}>{createError}</div>
               )}
               <div style={{ display: 'flex', gap: 8 }}>
                 <button
@@ -684,9 +684,9 @@ export function TasksView({
                   onClick={() => void submitCreate()}
                   style={{
                     ...btnStyle(),
-                    background: '#1a1a2e',
-                    color: '#fff',
-                    borderColor: '#1a1a2e',
+                    background: 'var(--fo-btn-primary-bg)',
+                    color: 'var(--fo-text-on-solid)',
+                    borderColor: 'var(--fo-btn-primary-bg)',
                     fontWeight: 600,
                   }}
                 >
@@ -709,12 +709,12 @@ export function TasksView({
             style={{
               marginBottom: 12,
               padding: 14,
-              border: '1px solid #ffcdd2',
+              border: '1px solid var(--fo-danger-bg)',
               borderRadius: 8,
-              background: '#fff8f8',
+              background: 'var(--fo-danger-bg)',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6, color: '#b71c1c' }}>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6, color: 'var(--fo-danger)' }}>
               Delete tasks before a cutoff date
             </div>
             <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', margin: '0 0 10px' }}>
@@ -730,7 +730,7 @@ export function TasksView({
                   setBulkPreview(null)
                   setBulkError(null)
                 }}
-                style={{ padding: '6px 8px', fontSize: 13, border: '1px solid #ddd', borderRadius: 6 }}
+                style={{ padding: '6px 8px', fontSize: 13, border: '1px solid var(--fo-border)', borderRadius: 6 }}
               />
               <button type="button" disabled={!bulkBefore || bulkBusy} onClick={() => void runBulkPreview()}>
                 Preview count
@@ -747,7 +747,7 @@ export function TasksView({
               </button>
             </div>
             {bulkError && (
-              <div style={{ marginTop: 8, fontSize: 12, color: '#c62828' }}>{bulkError}</div>
+              <div style={{ marginTop: 8, fontSize: 12, color: 'var(--fo-danger)' }}>{bulkError}</div>
             )}
             {bulkPreview && (
               <div style={{ marginTop: 12 }}>
@@ -808,7 +808,7 @@ export function TasksView({
                 height: 36,
                 padding: '8px 12px 8px 32px',
                 fontSize: 13,
-                border: sender ? '1px solid #1a1a2e' : '1px solid #d0d5dd',
+                border: sender ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border-strong)',
                 borderRadius: 8,
                 background: 'var(--fo-bg-card)',
                 color: 'var(--fo-text-primary)',
@@ -851,7 +851,7 @@ export function TasksView({
             data-testid="tasks-requests-toggle"
             style={{
               display: 'inline-flex',
-              border: '1px solid #ddd',
+              border: '1px solid var(--fo-border)',
               borderRadius: 6,
               overflow: 'hidden',
               background: 'var(--fo-bg-card)',
@@ -879,9 +879,9 @@ export function TasksView({
                     fontSize: 12,
                     fontWeight: active ? 600 : 500,
                     border: 'none',
-                    borderLeft: i === 0 ? 'none' : '1px solid #ddd',
-                    background: active ? '#1a1a2e' : '#fff',
-                    color: active ? '#fff' : 'var(--fo-text-primary)',
+                    borderLeft: i === 0 ? 'none' : '1px solid var(--fo-border)',
+                    background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                    color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                     cursor: 'pointer',
                     height: 32,
                   }}
@@ -935,7 +935,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: statusFilter !== 'OPEN' ? 600 : 500,
-              background: statusFilter !== 'OPEN' ? 'var(--fo-bg-muted)' : '#fff',
+              background: statusFilter !== 'OPEN' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
             }}
           >
             <option value="OPEN">Open</option>
@@ -950,7 +950,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: due !== 'ALL' ? 600 : 500,
-              background: due !== 'ALL' ? 'var(--fo-bg-muted)' : '#fff',
+              background: due !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
             }}
           >
             <option value="ALL">All dates</option>
@@ -968,7 +968,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: priority !== 'ALL' ? 600 : 500,
-              background: priority !== 'ALL' ? 'var(--fo-bg-muted)' : '#fff',
+              background: priority !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
             }}
           >
             <option value="ALL">All priorities</option>
@@ -985,7 +985,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: source !== 'ALL' ? 600 : 500,
-              background: source !== 'ALL' ? 'var(--fo-bg-muted)' : '#fff',
+              background: source !== 'ALL' ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
             }}
           >
             <option value="ALL">All sources</option>
@@ -1002,9 +1002,9 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: pinnedOnly ? 600 : 500,
-              border: pinnedOnly ? '1px solid #e09400' : selectStyle.border,
-              background: pinnedOnly ? '#fff8e1' : '#fff',
-              color: pinnedOnly ? '#e09400' : 'var(--fo-text-primary)',
+              border: pinnedOnly ? '1px solid var(--fo-warning)' : selectStyle.border,
+              background: pinnedOnly ? 'var(--fo-warning-bg)' : 'var(--fo-text-on-solid)',
+              color: pinnedOnly ? 'var(--fo-warning)' : 'var(--fo-text-primary)',
               cursor: 'pointer',
             }}
           >
@@ -1030,9 +1030,9 @@ export function TasksView({
                 ...selectStyle,
                 height: 32,
                 cursor: 'pointer',
-                color: '#1d4ed8',
-                borderColor: '#bfdbfe',
-                background: '#eff6ff',
+                color: 'var(--fo-info)',
+                borderColor: 'var(--fo-info-bg)',
+                background: 'var(--fo-info-bg)',
                 fontWeight: 600,
               }}
             >
@@ -1042,13 +1042,13 @@ export function TasksView({
         </div>
       </div>
 
-      <div ref={scrollRef} style={{ flex: 1, overflow: 'auto', border: '1px solid #eee', borderRadius: 8 }}>
+      <div ref={scrollRef} style={{ flex: 1, overflow: 'auto', border: '1px solid var(--fo-border-subtle)', borderRadius: 8 }}>
         {loading && (
           <div style={{ padding: 48, textAlign: 'center', color: 'var(--fo-text-muted)' }}>Loading tasks…</div>
         )}
         {!loading && error && (
           <div style={{ padding: 48, textAlign: 'center' }}>
-            <div style={{ color: '#c62828', marginBottom: 12 }}>{error}</div>
+            <div style={{ color: 'var(--fo-danger)', marginBottom: 12 }}>{error}</div>
             <button type="button" onClick={() => reloadTasks()} style={btnStyle()}>
               Retry
             </button>

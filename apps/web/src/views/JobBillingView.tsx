@@ -41,11 +41,11 @@ function statusColor(status: JobInvoiceStatus): string {
     case 'DRAFT':
       return 'var(--fo-text-secondary)'
     case 'SUBMITTED':
-      return '#2563eb'
+      return 'var(--fo-info)'
     case 'APPROVED':
-      return '#15803d'
+      return 'var(--fo-success)'
     case 'REJECTED':
-      return '#b45309'
+      return 'var(--fo-warning)'
     case 'VOID':
       return 'var(--fo-text-muted)'
     default:
@@ -235,13 +235,13 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       {error && (
-        <div style={{ padding: '8px 12px', background: '#fef2f2', color: '#b91c1c', borderRadius: 6, fontSize: 13 }}>
+        <div style={{ padding: '8px 12px', background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', borderRadius: 6, fontSize: 13 }}>
           {error}
         </div>
       )}
 
       {snapshot && (
-        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16 }}>
           <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
             Billing summary
           </div>
@@ -264,7 +264,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
             </div>
             <div>
               <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>Remaining Unbilled</div>
-              <div style={{ fontWeight: 600, color: snapshot.billingExceedsKnownContract ? '#b91c1c' : undefined }}>
+              <div style={{ fontWeight: 600, color: snapshot.billingExceedsKnownContract ? 'var(--fo-danger)' : undefined }}>
                 {moneyLabel(snapshot.remainingToBill)}
                 {!snapshot.remainingToBillComplete && (
                   <span style={{ color: 'var(--fo-text-muted)', fontWeight: 400, fontStyle: 'italic' }}> (incomplete)</span>
@@ -278,7 +278,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
             </div>
           </div>
           {snapshot.billingExceedsKnownContract && (
-            <div style={{ marginTop: 8, fontSize: 12, color: '#b91c1c', fontWeight: 600 }}>
+            <div style={{ marginTop: 8, fontSize: 12, color: 'var(--fo-danger)', fontWeight: 600 }}>
               Billing exceeds known revised contract — check unrecorded COs or invoice amounts.
             </div>
           )}
@@ -298,8 +298,8 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
             disabled={busy}
             style={{
               padding: '6px 12px',
-              background: '#1a1a2e',
-              color: '#fff',
+              background: 'var(--fo-btn-primary-bg)',
+              color: 'var(--fo-text-on-solid)',
               border: 'none',
               borderRadius: 6,
               fontSize: 12,
@@ -313,7 +313,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       </div>
 
       {showForm && (
-        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16 }}>
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
             {editingId ? 'Edit Invoice' : 'New Invoice'}
           </div>
@@ -413,9 +413,9 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
                         alignItems: 'center',
                         gap: 4,
                         padding: '4px 8px',
-                        border: '1px solid #e5e7eb',
+                        border: '1px solid var(--fo-border)',
                         borderRadius: 4,
-                        background: checked ? '#eff6ff' : '#fff',
+                        background: checked ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
                       }}
                     >
                       <input
@@ -471,8 +471,8 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               disabled={busy || !form.invoiceNumber.trim() || !form.invoiceDate}
               style={{
                 padding: '7px 14px',
-                background: '#1a1a2e',
-                color: '#fff',
+                background: 'var(--fo-btn-primary-bg)',
+                color: 'var(--fo-text-on-solid)',
                 border: 'none',
                 borderRadius: 6,
                 fontSize: 12,
@@ -489,7 +489,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               style={{
                 padding: '7px 14px',
                 background: 'var(--fo-bg-card)',
-                border: '1px solid #d0d5dd',
+                border: '1px solid var(--fo-border-strong)',
                 borderRadius: 6,
                 fontSize: 12,
                 cursor: 'pointer',
@@ -502,11 +502,11 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       )}
 
       {invoices.length === 0 ? (
-        <div style={{ padding: 24, color: 'var(--fo-text-muted)', fontSize: 13, background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+        <div style={{ padding: 24, color: 'var(--fo-text-muted)', fontSize: 13, background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8 }}>
           No invoices yet. Create a billing record when you submit a monthly invoice or pay application.
         </div>
       ) : (
-        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
               <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left' }}>
@@ -524,7 +524,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               {invoices.map((inv) => (
                 <Fragment key={inv.id}>
                   <tr
-                    style={{ borderTop: '1px solid #f3f4f6', cursor: 'pointer' }}
+                    style={{ borderTop: '1px solid var(--fo-bg-nested)', cursor: 'pointer' }}
                     onClick={() => setExpandedId(expandedId === inv.id ? null : inv.id)}
                   >
                     <td style={td}>{inv.invoiceNumber}</td>
@@ -566,12 +566,12 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
                         </button>
                       )}
                       {canEdit && inv.status !== 'VOID' && (
-                        <button type="button" style={{ ...linkBtn, color: '#b91c1c' }} onClick={() => void setStatus(inv, 'VOID')}>
+                        <button type="button" style={{ ...linkBtn, color: 'var(--fo-danger)' }} onClick={() => void setStatus(inv, 'VOID')}>
                           Void
                         </button>
                       )}
                       {canEdit && inv.status === 'DRAFT' && (
-                        <button type="button" style={{ ...linkBtn, color: '#b91c1c' }} onClick={() => setDeleteTarget(inv)}>
+                        <button type="button" style={{ ...linkBtn, color: 'var(--fo-danger)' }} onClick={() => setDeleteTarget(inv)}>
                           Delete
                         </button>
                       )}
@@ -618,7 +618,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       )}
 
       {snapshot && snapshot.changeOrderBilled.length > 0 && (
-        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16 }}>
           <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
             Change Order billing
           </div>
@@ -666,7 +666,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 const inputStyle: CSSProperties = {
   width: '100%',
   padding: '7px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   background: 'var(--fo-bg-card)',
@@ -690,7 +690,7 @@ const td: CSSProperties = {
 const linkBtn: CSSProperties = {
   background: 'none',
   border: 'none',
-  color: '#1565c0',
+  color: 'var(--fo-info)',
   fontSize: 11,
   fontWeight: 600,
   cursor: 'pointer',
@@ -718,10 +718,10 @@ export function BillingOverviewSummary({
               fontSize: 11,
               padding: '2px 8px',
               borderRadius: 4,
-              border: '1px solid #d0d5dd',
+              border: '1px solid var(--fo-border-strong)',
               background: 'var(--fo-bg-card)',
               cursor: 'pointer',
-              color: '#1565c0',
+              color: 'var(--fo-info)',
               fontWeight: 600,
             }}
           >
@@ -744,7 +744,7 @@ export function BillingOverviewSummary({
           style={{
             fontVariantNumeric: 'tabular-nums',
             fontWeight: 600,
-            color: snapshot.billingExceedsKnownContract ? '#b91c1c' : undefined,
+            color: snapshot.billingExceedsKnownContract ? 'var(--fo-danger)' : undefined,
           }}
         >
           {moneyLabel(snapshot.remainingToBill)}

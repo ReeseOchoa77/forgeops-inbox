@@ -80,7 +80,7 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
   if (error) {
     return (
       <div className="empty-state">
-        <div className="empty-icon">&#128274;</div>
+        <div className="empty-icon">&var(--fo-success);</div>
         <h3>Cannot Load Team Access</h3>
         <p>{error}</p>
         <p style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>Admin or Owner role is required to manage team access.</p>
@@ -117,10 +117,10 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
               value={newEmail}
               onChange={e => setNewEmail(e.target.value)}
               required
-              style={{ flex: '1 1 200px', padding: '7px 10px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 14, minHeight: 44 }}
+              style={{ flex: '1 1 200px', padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 14, minHeight: 44 }}
             />
             <select value={newRole} onChange={e => setNewRole(e.target.value)}
-              style={{ padding: '7px 10px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 14 }}>
+              style={{ padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 14 }}>
               {userRole === 'OWNER' && <option value="ADMIN">Admin</option>}
               <option value="MEMBER">Member</option>
               <option value="VIEWER">Viewer</option>
@@ -134,7 +134,7 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
 
       {activeEntries.length === 0 && (
         <div className="empty-state">
-          <div className="empty-icon">&#128101;</div>
+          <div className="empty-icon">&var(--fo-success);</div>
           <h3>No team members yet</h3>
           <p>Add email addresses above to approve people for this workspace.</p>
         </div>
@@ -144,7 +144,7 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
         <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' as never }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, minWidth: 480 }}>
           <thead>
-            <tr style={{ borderBottom: '2px solid #e5e5e5', textAlign: 'left' }}>
+            <tr style={{ borderBottom: '2px solid var(--fo-border)', textAlign: 'left' }}>
               <th style={{ padding: '8px 10px' }}>Email</th>
               <th style={{ padding: '8px 10px' }}>Role</th>
               <th style={{ padding: '8px 10px' }}>Added by</th>
@@ -154,7 +154,7 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
           </thead>
           <tbody>
             {activeEntries.map(entry => (
-              <tr key={entry.id} style={{ borderBottom: '1px solid #eee' }}>
+              <tr key={entry.id} style={{ borderBottom: '1px solid var(--fo-border-subtle)' }}>
                 <td style={{ padding: '8px 10px', fontWeight: 500 }}>{entry.email}</td>
                 <td style={{ padding: '8px 10px' }}>
                   {canManage && !(userRole === 'ADMIN' && entry.role === 'OWNER') ? (
@@ -162,7 +162,7 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
                       value={entry.role}
                       disabled={updatingRole === entry.id}
                       onChange={e => handleRoleChange(entry.id, e.target.value)}
-                      style={{ padding: '2px 6px', fontSize: 12, borderRadius: 3, border: '1px solid #d0d0d0', background: updatingRole === entry.id ? 'var(--fo-border-subtle)' : '#fff', cursor: 'pointer' }}
+                      style={{ padding: '2px 6px', fontSize: 12, borderRadius: 3, border: '1px solid var(--fo-border-strong)', background: updatingRole === entry.id ? 'var(--fo-border-subtle)' : 'var(--fo-text-on-solid)', cursor: 'pointer' }}
                     >
                       {allowedRoles.map(r => <option key={r} value={r}>{r}</option>)}
                     </select>
@@ -198,10 +198,10 @@ export function TeamAccessView({ workspaceId, userRole = 'VIEWER', embedded = fa
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, marginTop: 8, opacity: 0.6 }}>
             <tbody>
               {revokedEntries.map(entry => (
-                <tr key={entry.id} style={{ borderBottom: '1px solid #eee' }}>
+                <tr key={entry.id} style={{ borderBottom: '1px solid var(--fo-border-subtle)' }}>
                   <td style={{ padding: '6px 10px' }}>{entry.email}</td>
                   <td style={{ padding: '6px 10px' }}>{entry.role}</td>
-                  <td style={{ padding: '6px 10px', color: '#c62828' }}>Revoked</td>
+                  <td style={{ padding: '6px 10px', color: 'var(--fo-danger)' }}>Revoked</td>
                 </tr>
               ))}
             </tbody>

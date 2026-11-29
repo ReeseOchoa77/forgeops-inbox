@@ -31,7 +31,7 @@ const rowStyle: React.CSSProperties = {
   gridTemplateColumns: '120px 1fr 1.2fr auto',
   gap: 8,
   padding: '8px 0',
-  borderBottom: '1px solid #f0f0f0',
+  borderBottom: '1px solid var(--fo-bg-muted)',
   fontSize: 12,
   alignItems: 'start',
 }
@@ -178,7 +178,7 @@ export function JobProjectParties({
     : []
 
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Project Parties
@@ -191,7 +191,7 @@ export function JobProjectParties({
             onClick={() => setAdding((v) => !v)}
             style={{
               padding: '4px 10px', fontSize: 11, fontWeight: 600, borderRadius: 6,
-              border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer',
+              border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer',
             }}
           >
             {adding ? 'Cancel' : 'Add participant'}
@@ -200,18 +200,18 @@ export function JobProjectParties({
       </div>
 
       {error && (
-        <div style={{ marginBottom: 8, padding: '6px 10px', borderRadius: 6, background: '#fce4ec', color: '#c62828', fontSize: 12 }}>
+        <div style={{ marginBottom: 8, padding: '6px 10px', borderRadius: 6, background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', fontSize: 12 }}>
           {error}
         </div>
       )}
 
       {adding && (
-        <div style={{ marginBottom: 12, padding: 10, border: '1px solid #e5e7eb', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
+        <div style={{ marginBottom: 12, padding: 10, border: '1px solid var(--fo-border)', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as JobParticipantRole)}
-              style={{ padding: '6px 8px', fontSize: 12, borderRadius: 6, border: '1px solid #d0d5dd' }}
+              style={{ padding: '6px 8px', fontSize: 12, borderRadius: 6, border: '1px solid var(--fo-border-strong)' }}
             >
               {ROLE_OPTIONS.map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
@@ -221,7 +221,7 @@ export function JobProjectParties({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search users, customers, vendors, contacts…"
-              style={{ flex: 1, minWidth: 180, padding: '6px 8px', fontSize: 12, borderRadius: 6, border: '1px solid #d0d5dd' }}
+              style={{ flex: 1, minWidth: 180, padding: '6px 8px', fontSize: 12, borderRadius: 6, border: '1px solid var(--fo-border-strong)' }}
             />
           </div>
           {searching && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>Searching…</div>}
@@ -238,7 +238,7 @@ export function JobProjectParties({
               onClick={() => void addParty(item.party)}
               style={{
                 display: 'block', width: '100%', textAlign: 'left', background: 'var(--fo-bg-card)',
-                border: '1px solid #eee', borderRadius: 6, padding: '7px 10px', marginBottom: 4,
+                border: '1px solid var(--fo-border-subtle)', borderRadius: 6, padding: '7px 10px', marginBottom: 4,
                 cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
               }}
             >
@@ -254,7 +254,7 @@ export function JobProjectParties({
       ) : (
         <div>
           {!isPhone && (
-            <div style={{ ...rowStyle, color: 'var(--fo-text-muted)', fontWeight: 600, borderBottom: '1px solid #e5e7eb' }}>
+            <div style={{ ...rowStyle, color: 'var(--fo-text-muted)', fontWeight: 600, borderBottom: '1px solid var(--fo-border)' }}>
               <div>Role</div>
               <div>Name / Org</div>
               <div>Contact</div>
@@ -266,7 +266,7 @@ export function JobProjectParties({
               key={p.id}
               style={
                 isPhone
-                  ? { padding: '10px 0', borderBottom: '1px solid #f0f0f0', fontSize: 12 }
+                  ? { padding: '10px 0', borderBottom: '1px solid var(--fo-bg-muted)', fontSize: 12 }
                   : rowStyle
               }
             >
@@ -293,7 +293,7 @@ export function JobProjectParties({
                       disabled={busy}
                       onClick={() => void setPrimaryPm(p.id)}
                       style={{
-                        background: 'none', border: '1px solid #e5e7eb', borderRadius: 4,
+                        background: 'none', border: '1px solid var(--fo-border)', borderRadius: 4,
                         fontSize: 11, padding: '2px 6px', cursor: 'pointer',
                       }}
                     >
@@ -305,8 +305,8 @@ export function JobProjectParties({
                     disabled={busy}
                     onClick={() => void removeParty(p.id)}
                     style={{
-                      background: 'none', border: '1px solid #e5e7eb', borderRadius: 4,
-                      fontSize: 11, color: '#b91c1c', padding: '2px 6px', cursor: 'pointer',
+                      background: 'none', border: '1px solid var(--fo-border)', borderRadius: 4,
+                      fontSize: 11, color: 'var(--fo-danger)', padding: '2px 6px', cursor: 'pointer',
                     }}
                   >
                     Remove

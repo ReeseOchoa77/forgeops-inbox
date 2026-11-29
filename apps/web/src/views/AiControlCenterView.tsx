@@ -8,7 +8,7 @@ import {
 type DraftState = Record<string, AiControlSubsystemState>
 
 const cardStyle: CSSProperties = {
-  border: '1px solid #d8dde6',
+  border: '1px solid var(--fo-border)',
   borderRadius: 10,
   padding: 16,
   background: 'var(--fo-bg-card)',
@@ -107,13 +107,13 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
   }
 
   if (loading) {
-    return <p style={{ color: '#667', padding: 16 }}>Loading AI Control Center…</p>
+    return <p style={{ color: 'var(--fo-text-muted)', padding: 16 }}>Loading AI Control Center…</p>
   }
 
   if (!dto) {
     return (
       <div style={{ padding: 16 }}>
-        <p style={{ color: '#b00020' }}>{error ?? 'Unable to load configuration'}</p>
+        <p style={{ color: 'var(--fo-danger)' }}>{error ?? 'Unable to load configuration'}</p>
         <button type="button" onClick={() => void load()}>
           Retry
         </button>
@@ -125,12 +125,12 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
     <div data-testid="ai-control-center" style={{ padding: 16, display: 'grid', gap: 16, maxWidth: 960 }}>
       <header style={{ display: 'grid', gap: 6 }}>
         <h1 style={{ margin: 0, fontSize: 22 }}>AI Control Center</h1>
-        <p style={{ margin: 0, color: '#556', lineHeight: 1.45 }}>
+        <p style={{ margin: 0, color: 'var(--fo-text-muted)', lineHeight: 1.45 }}>
           Configure which production AI subsystems are active for this workspace. Changes require
           confirmation and apply only to future eligible processing — historical records are not
           rewritten.
         </p>
-        <p style={{ margin: 0, fontSize: 13, color: '#778' }}>
+        <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-muted)' }}>
           Config version {dto.config.configVersion}
           {dto.config.updatedAt ? ` · Updated ${new Date(dto.config.updatedAt).toLocaleString()}` : ''}
           {dirty ? ' · Unsaved changes' : ''}
@@ -138,12 +138,12 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
       </header>
 
       {error && (
-        <div role="alert" style={{ color: '#b00020', background: '#fff5f5', padding: 10, borderRadius: 8 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', background: 'var(--fo-danger-bg)', padding: 10, borderRadius: 8 }}>
           {error}
         </div>
       )}
       {success && (
-        <div role="status" style={{ color: '#0a6', background: '#f0fff6', padding: 10, borderRadius: 8 }}>
+        <div role="status" style={{ color: 'var(--fo-success)', background: 'var(--fo-success-bg)', padding: 10, borderRadius: 8 }}>
           {success}
         </div>
       )}
@@ -156,7 +156,7 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start' }}>
               <div style={{ display: 'grid', gap: 4 }}>
                 <strong style={{ fontSize: 16 }}>{def.name}</strong>
-                <span style={{ color: '#556', fontSize: 14, lineHeight: 1.4 }}>{def.description}</span>
+                <span style={{ color: 'var(--fo-text-muted)', fontSize: 14, lineHeight: 1.4 }}>{def.description}</span>
               </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
                 <input
@@ -201,11 +201,11 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
               </select>
             </label>
 
-            <p style={{ margin: 0, fontSize: 13, color: '#667' }}>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-muted)' }}>
               When disabled: {def.disableBehavior}
             </p>
             {def.dependencies.length > 0 && (
-              <ul style={{ margin: 0, paddingLeft: 18, color: '#775500', fontSize: 13 }}>
+              <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--fo-warning)', fontSize: 13 }}>
                 {def.dependencies.map((d) => (
                   <li key={d}>{d}</li>
                 ))}
@@ -246,7 +246,7 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0,0,0,0.35)',
+            background: 'var(--fo-bg-overlay)',
             display: 'grid',
             placeItems: 'center',
             zIndex: 50,
@@ -255,7 +255,7 @@ export function AiControlCenterView({ workspaceId }: { workspaceId: string }) {
         >
           <div style={{ ...cardStyle, maxWidth: 520, width: '100%' }}>
             <strong>Confirm production AI changes</strong>
-            <p style={{ margin: 0, color: '#556', fontSize: 14 }}>
+            <p style={{ margin: 0, color: 'var(--fo-text-muted)', fontSize: 14 }}>
               These settings control live processing for this workspace. Historical emails, Job
               assignments, evaluation ground truth, and existing intelligence are not rewritten.
             </p>

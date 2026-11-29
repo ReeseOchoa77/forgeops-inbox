@@ -124,7 +124,7 @@ export function JobMatcherModelSelectionPanel({
     <div
       data-testid="job-matcher-model-selection"
       style={{
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         padding: '10px 12px',
         background: 'var(--fo-bg-card)',
@@ -192,7 +192,7 @@ export function JobMatcherModelSelectionPanel({
       {value.mode === 'COMPARE' && !compareReady ? (
         <div
           data-testid="job-matcher-compare-min-hint"
-          style={{ fontSize: 11, color: '#92400e' }}
+          style={{ fontSize: 11, color: 'var(--fo-warning)' }}
         >
           Select at least two models to run a comparison.
         </div>
@@ -227,8 +227,8 @@ function ModeChip({
       onClick={onClick}
       style={{
         ...chipStyle,
-        background: active ? 'var(--fo-text-primary)' : '#fff',
-        color: active ? '#fff' : 'var(--fo-text-primary)',
+        background: active ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
+        color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
         opacity: disabled ? 0.5 : 1,
       }}
     >
@@ -257,7 +257,7 @@ function SingleCard({
       style={{
         ...cardStyle,
         borderColor: selected ? 'var(--fo-text-primary)' : 'var(--fo-border)',
-        background: selected ? 'var(--fo-bg-subtle)' : '#fff',
+        background: selected ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
         textAlign: 'left',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
@@ -271,7 +271,7 @@ function SingleCard({
             height: 14,
             marginTop: 2,
             borderRadius: '50%',
-            border: selected ? '4px solid #111827' : '2px solid #9ca3af',
+            border: selected ? '4px solid var(--fo-text-primary)' : '2px solid var(--fo-text-muted)',
             flexShrink: 0,
             boxSizing: 'border-box',
           }}
@@ -299,7 +299,7 @@ function CompareCard({
       style={{
         ...cardStyle,
         borderColor: checked ? 'var(--fo-text-primary)' : 'var(--fo-border)',
-        background: checked ? 'var(--fo-bg-subtle)' : '#fff',
+        background: checked ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
       }}
@@ -331,10 +331,10 @@ function CardBody({ entry }: { entry: JobMatchPolicyRegistryEntry }) {
       >
         <span style={{ fontWeight: 650, fontSize: 12 }}>{entry.displayName}</span>
         {entry.productionDefault ? (
-          <span style={badge('#dcfce7', '#166534')}>Production</span>
+          <span style={badge('var(--fo-success-bg)', 'var(--fo-success)')}>Production</span>
         ) : null}
         {entry.experimental ? (
-          <span style={badge('#fef3c7', '#92400e')}>Experimental</span>
+          <span style={badge('var(--fo-warning-bg)', 'var(--fo-warning)')}>Experimental</span>
         ) : null}
       </div>
       <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
@@ -361,7 +361,7 @@ function badge(bg: string, color: string): CSSProperties {
 
 const chipStyle: CSSProperties = {
   padding: '4px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 11,
   fontWeight: 600,
@@ -369,7 +369,7 @@ const chipStyle: CSSProperties = {
 }
 
 const cardStyle: CSSProperties = {
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 8,
   padding: '8px 10px',
   display: 'block',

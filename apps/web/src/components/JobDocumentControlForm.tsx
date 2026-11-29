@@ -143,7 +143,7 @@ export function JobDocumentControlForm({
   const field: CSSProperties = {
     width: '100%',
     padding: '6px 8px',
-    border: '1px solid #d0d5dd',
+    border: '1px solid var(--fo-border-strong)',
     borderRadius: 4,
     fontSize: 12,
     boxSizing: 'border-box',
@@ -153,7 +153,7 @@ export function JobDocumentControlForm({
     <div style={{
       marginTop: 8,
       padding: 10,
-      border: '1px solid #e5e7eb',
+      border: '1px solid var(--fo-border)',
       borderRadius: 6,
       background: 'var(--fo-bg-subtle)',
       display: 'flex',
@@ -163,7 +163,7 @@ export function JobDocumentControlForm({
       <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--fo-text-primary)' }}>
         {existing ? 'Edit document details' : 'Add document details'}
       </div>
-      {error && <div style={{ fontSize: 12, color: '#b91c1c' }}>{error}</div>}
+      {error && <div style={{ fontSize: 12, color: 'var(--fo-danger)' }}>{error}</div>}
       <select value={documentType} disabled={!canEdit || busy} onChange={(e) => setDocumentType(e.target.value as JobDocumentRecordType)} style={field}>
         {TYPE_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -218,7 +218,7 @@ export function JobDocumentControlForm({
             type="button"
             disabled={busy}
             onClick={() => void save()}
-            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: '#1565c0', color: '#fff', cursor: 'pointer', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)', cursor: 'pointer', fontWeight: 600 }}
           >
             Save
           </button>
@@ -227,7 +227,7 @@ export function JobDocumentControlForm({
           type="button"
           disabled={busy}
           onClick={onClose}
-          style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+          style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
         >
           Cancel
         </button>
@@ -236,7 +236,7 @@ export function JobDocumentControlForm({
             type="button"
             disabled={busy}
             onClick={() => void clear()}
-            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #e5e7eb', background: 'var(--fo-bg-card)', color: '#b91c1c', cursor: 'pointer', marginLeft: 'auto' }}
+            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid var(--fo-border)', background: 'var(--fo-bg-card)', color: 'var(--fo-danger)', cursor: 'pointer', marginLeft: 'auto' }}
           >
             Clear details
           </button>

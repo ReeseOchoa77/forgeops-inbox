@@ -39,7 +39,7 @@ export function ClassificationEvidencePanel({
   if (!vm && n8nReasons.length === 0) return null
 
   return (
-    <div style={{ background: '#f8f9fa', border: '1px solid #eee', borderRadius: 6, padding: '10px 12px', marginBottom: 10 }}>
+    <div style={{ background: 'var(--fo-bg-nested)', border: '1px solid var(--fo-border-subtle)', borderRadius: 6, padding: '10px 12px', marginBottom: 10 }}>
       {vm && vm.format === 'legacy_weighted' && (
         <LegacyWeightedEvidence evidence={evidence as ClassificationEvidenceRecord} vm={vm} />
       )}
@@ -53,7 +53,7 @@ export function ClassificationEvidencePanel({
       )}
 
       {n8nReasons.length > 0 && (
-        <div style={{ marginTop: vm ? 10 : 0, paddingTop: vm ? 8 : 0, borderTop: vm ? '1px solid #eee' : undefined }}>
+        <div style={{ marginTop: vm ? 10 : 0, paddingTop: vm ? 8 : 0, borderTop: vm ? '1px solid var(--fo-border-subtle)' : undefined }}>
           <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
             Review reasons
           </div>
@@ -88,13 +88,13 @@ function LegacyWeightedEvidence({
           const pct = Math.round((s.probability ?? 0) * 100)
           const contrib = Math.round((s.contribution ?? 0) * 100)
           const weight = s.weight ?? 0
-          const barColor = pct >= 70 ? '#4caf50' : pct >= 40 ? '#ff9800' : '#e0e0e0'
+          const barColor = pct >= 70 ? 'var(--fo-success)' : pct >= 40 ? 'var(--fo-warning)' : 'var(--fo-border)'
           return (
             <div key={key} style={{ fontSize: 11 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
                 <span style={{ fontWeight: 600, textTransform: 'capitalize', color: 'var(--fo-text-secondary)' }}>{key}</span>
                 <span style={{ color: 'var(--fo-text-muted)' }}>
-                  {pct}% <span style={{ color: '#bbb', fontSize: 10 }}>({Math.round(weight * 100)}% wt)</span>
+                  {pct}% <span style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>({Math.round(weight * 100)}% wt)</span>
                 </span>
               </div>
               <div style={{ height: 6, background: 'var(--fo-border-subtle)', borderRadius: 3, overflow: 'hidden', marginBottom: 3 }}>
@@ -111,7 +111,7 @@ function LegacyWeightedEvidence({
         })}
       </div>
       {vm.legacyFinalBusinessProbability != null && (
-        <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--fo-border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-primary)' }}>Final Business Probability</span>
           <span
             style={{
@@ -119,10 +119,10 @@ function LegacyWeightedEvidence({
               fontWeight: 700,
               color:
                 vm.legacyFinalBusinessProbability >= 0.85
-                  ? '#2e7d32'
+                  ? 'var(--fo-success)'
                   : vm.legacyFinalBusinessProbability <= 0.2
-                    ? '#6a1b9a'
-                    : '#f57f17',
+                    ? 'var(--fo-accent)'
+                    : 'var(--fo-warning)',
             }}
           >
             {Math.round(vm.legacyFinalBusinessProbability * 100)}%
@@ -158,8 +158,8 @@ function NewFlagEvidence({
                 borderRadius: 4,
                 fontSize: 12,
                 fontWeight: 700,
-                background: vm.categoryLabel === 'BUSINESS' ? '#e3f2fd' : '#f3e5f5',
-                color: vm.categoryLabel === 'BUSINESS' ? '#1565c0' : '#6a1b9a',
+                background: vm.categoryLabel === 'BUSINESS' ? 'var(--fo-info-bg)' : 'var(--fo-accent-soft)',
+                color: vm.categoryLabel === 'BUSINESS' ? 'var(--fo-info)' : 'var(--fo-accent)',
               }}
             >
               {vm.categoryLabel}
@@ -183,13 +183,13 @@ function NewFlagEvidence({
       {vm.showOverrideBanner && (
         <div
           style={{
-            background: '#fff3e0',
-            border: '1px solid #ffcc80',
+            background: 'var(--fo-warning-bg)',
+            border: '1px solid var(--fo-warning-bg)',
             borderRadius: 6,
             padding: '8px 10px',
             marginBottom: 8,
             fontSize: 12,
-            color: '#e65100',
+            color: 'var(--fo-warning)',
             fontWeight: 600,
           }}
         >
@@ -209,8 +209,8 @@ function NewFlagEvidence({
           <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Strong signals</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {semantic.map((s) => (
-              <div key={s.key} style={{ fontSize: 12, color: '#444', display: 'flex', gap: 8, alignItems: 'center' }}>
-                <span style={{ width: 14, textAlign: 'center', color: s.strongFlag ? '#2e7d32' : '#bbb' }}>
+              <div key={s.key} style={{ fontSize: 12, color: 'var(--fo-text-secondary)', display: 'flex', gap: 8, alignItems: 'center' }}>
+                <span style={{ width: 14, textAlign: 'center', color: s.strongFlag ? 'var(--fo-success)' : 'var(--fo-text-muted)' }}>
                   {s.strongFlag ? '✓' : '○'}
                 </span>
                 <span style={{ fontWeight: 600, minWidth: 64 }}>{s.label}</span>
@@ -242,7 +242,7 @@ function NewFlagEvidence({
         <div
           style={{
             background: 'var(--fo-bg-card)',
-            border: '1px solid #e8e8e8',
+            border: '1px solid var(--fo-border)',
             borderRadius: 6,
             padding: '8px 10px',
             marginBottom: 8,
@@ -251,7 +251,7 @@ function NewFlagEvidence({
           <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
             Cumulative evidence score
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 12px', fontSize: 12, color: '#444' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 12px', fontSize: 12, color: 'var(--fo-text-secondary)' }}>
             <span>Content</span>
             <span style={{ fontWeight: 600 }}>{vm.cumulative.contentPoints ?? '—'} points</span>
             <span>Subject</span>
@@ -265,7 +265,7 @@ function NewFlagEvidence({
             style={{
               marginTop: 8,
               paddingTop: 8,
-              borderTop: '1px solid #eee',
+              borderTop: '1px solid var(--fo-border-subtle)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'baseline',
@@ -275,7 +275,7 @@ function NewFlagEvidence({
             <span style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>
               {vm.cumulative.total ?? '—'} / {vm.cumulative.threshold ?? 150} required
             </span>
-            <span style={{ fontWeight: 700, color: vm.categoryLabel === 'BUSINESS' ? '#1565c0' : '#6a1b9a' }}>
+            <span style={{ fontWeight: 700, color: vm.categoryLabel === 'BUSINESS' ? 'var(--fo-info)' : 'var(--fo-accent)' }}>
               → {vm.categoryLabel === 'BUSINESS' ? 'Business' : vm.categoryLabel === 'PERSONAL' ? 'Personal' : '—'}
             </span>
           </div>

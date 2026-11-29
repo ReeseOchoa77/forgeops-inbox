@@ -1008,7 +1008,7 @@ export function JobMatcherEvaluationPanel({
             gap: 10,
             alignItems: 'flex-end',
             padding: '8px 10px',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--fo-border)',
             borderRadius: 8,
             background: 'var(--fo-bg-subtle)',
           }}
@@ -1133,7 +1133,7 @@ export function JobMatcherEvaluationPanel({
         {jobPickerOpen && jobsMode !== 'ALL' && (
           <div
             style={{
-              border: '1px solid #e5e7eb',
+              border: '1px solid var(--fo-border)',
               borderRadius: 8,
               background: 'var(--fo-bg-card)',
               padding: 8,
@@ -1162,7 +1162,7 @@ export function JobMatcherEvaluationPanel({
                       padding: '4px 6px',
                       fontSize: 12,
                       cursor: 'pointer',
-                      background: checked ? '#eff6ff' : undefined,
+                      background: checked ? 'var(--fo-info-bg)' : undefined,
                     }}
                   >
                     <input
@@ -1197,7 +1197,7 @@ export function JobMatcherEvaluationPanel({
           data-testid="job-matcher-dataset-summary"
           style={{
             padding: '10px 12px',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--fo-border)',
             borderRadius: 8,
             background: 'var(--fo-bg-subtle)',
             fontSize: 13,
@@ -1214,7 +1214,7 @@ export function JobMatcherEvaluationPanel({
           >
             <div style={{ flex: '1 1 420px', minWidth: 0 }}>
               <div style={{ fontWeight: 650, marginBottom: 4 }}>Dataset summary</div>
-              {previewError && <div style={{ color: '#b42318' }}>{previewError}</div>}
+              {previewError && <div style={{ color: 'var(--fo-danger)' }}>{previewError}</div>}
               {!preview && !previewError && (
                 <div style={{ color: 'var(--fo-text-secondary)' }}>
                   {jobsMode !== 'ALL' && selectedJobs.length === 0
@@ -1253,7 +1253,7 @@ export function JobMatcherEvaluationPanel({
                     />
                   </div>
                   {preview.capped && preview.capReason && (
-                    <div style={{ color: '#92400e', fontSize: 12, marginBottom: 6 }}>
+                    <div style={{ color: 'var(--fo-warning)', fontSize: 12, marginBottom: 6 }}>
                       {preview.capReason}
                     </div>
                   )}
@@ -1309,9 +1309,9 @@ export function JobMatcherEvaluationPanel({
                         right: 0,
                         bottom: '110%',
                         background: 'var(--fo-bg-card)',
-                        border: '1px solid #e5e7eb',
+                        border: '1px solid var(--fo-border)',
                         borderRadius: 8,
-                        boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
+                        boxShadow: 'var(--fo-shadow-lg)',
                         minWidth: 220,
                         zIndex: 20,
                         padding: 4,
@@ -1384,7 +1384,7 @@ export function JobMatcherEvaluationPanel({
               fontSize: 12,
               color: 'var(--fo-text-primary)',
               padding: '6px 10px',
-              border: '1px solid #e5e7eb',
+              border: '1px solid var(--fo-border)',
               borderRadius: 8,
               background: 'var(--fo-bg-subtle)',
             }}
@@ -1400,7 +1400,7 @@ export function JobMatcherEvaluationPanel({
         )}
 
         {error && (
-          <div role="alert" style={{ color: '#b42318', fontSize: 12 }}>
+          <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 12 }}>
             {error}
           </div>
         )}
@@ -1432,8 +1432,8 @@ export function JobMatcherEvaluationPanel({
                     onClick={() => selectResultTab('comparison')}
                     style={{
                       ...chipBtn,
-                      background: resultTab === 'comparison' ? 'var(--fo-text-primary)' : '#fff',
-                      color: resultTab === 'comparison' ? '#fff' : 'var(--fo-text-primary)',
+                      background: resultTab === 'comparison' ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
+                      color: resultTab === 'comparison' ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                     }}
                   >
                     Comparison
@@ -1486,10 +1486,10 @@ export function JobMatcherEvaluationPanel({
                 role="status"
                 style={{
                   padding: '8px 10px',
-                  border: '1px solid #fde68a',
+                  border: '1px solid var(--fo-warning-bg)',
                   borderRadius: 8,
-                  background: '#fffbeb',
-                  color: '#92400e',
+                  background: 'var(--fo-warning-bg)',
+                  color: 'var(--fo-warning)',
                   fontSize: 12,
                 }}
               >
@@ -1606,7 +1606,7 @@ export function JobMatcherEvaluationPanel({
                 data-testid="job-matcher-gt-corrected-note"
                 style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 6 }}
               >
-                <strong style={{ color: '#065f46' }}>
+                <strong style={{ color: 'var(--fo-success)' }}>
                   {showOriginalLabels
                     ? 'Original metrics'
                     : 'Temporary adjusted metrics'}
@@ -1656,7 +1656,7 @@ export function JobMatcherEvaluationPanel({
             {correctionError ? (
               <div
                 role="alert"
-                style={{ fontSize: 12, color: '#b91c1c', marginTop: 6 }}
+                style={{ fontSize: 12, color: 'var(--fo-danger)', marginTop: 6 }}
               >
                 {correctionError}
               </div>
@@ -1693,8 +1693,8 @@ export function JobMatcherEvaluationPanel({
                 onClick={() => setEmailCompareFilter(key)}
                 style={{
                   ...chipBtn,
-                  background: emailCompareFilter === key ? 'var(--fo-text-primary)' : '#fff',
-                  color: emailCompareFilter === key ? '#fff' : 'var(--fo-text-primary)',
+                  background: emailCompareFilter === key ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
+                  color: emailCompareFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                 }}
               >
                 {label}
@@ -1712,7 +1712,7 @@ export function JobMatcherEvaluationPanel({
           minHeight: resultsCollapsed ? undefined : 240,
           display: 'flex',
           flexDirection: 'column',
-          border: '1px solid #e5e7eb',
+          border: '1px solid var(--fo-border)',
           borderRadius: 8,
           overflow: 'hidden',
           background: 'var(--fo-bg-card)',
@@ -1732,7 +1732,7 @@ export function JobMatcherEvaluationPanel({
             width: '100%',
             padding: '8px 10px',
             border: 'none',
-            borderBottom: resultsCollapsed ? 'none' : '1px solid #e5e7eb',
+            borderBottom: resultsCollapsed ? 'none' : '1px solid var(--fo-border)',
             background: 'var(--fo-bg-subtle)',
             cursor: 'pointer',
             textAlign: 'left',
@@ -1775,8 +1775,8 @@ export function JobMatcherEvaluationPanel({
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            borderRight: wide ? '1px solid #e5e7eb' : undefined,
-            borderBottom: !wide ? '1px solid #e5e7eb' : undefined,
+            borderRight: wide ? '1px solid var(--fo-border)' : undefined,
+            borderBottom: !wide ? '1px solid var(--fo-border)' : undefined,
           }}
         >
           <ResultsPane
@@ -1977,7 +1977,7 @@ function GroundTruthActions(props: {
               ? 'Temporary override uses this prediction'
               : 'Temporary override differs from this model prediction'
           }
-          style={{ color: '#047857', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}
+          style={{ color: 'var(--fo-success)', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}
         >
           ✓ {props.state === 'verified' ? 'Temp override' : 'Other override'}
         </span>
@@ -2016,7 +2016,7 @@ function ConfirmCorrectDialog(props: {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(17,24,39,0.45)',
+        background: 'var(--fo-bg-overlay)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -2031,7 +2031,7 @@ function ConfirmCorrectDialog(props: {
           borderRadius: 10,
           padding: 18,
           width: 'min(480px, 92vw)',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
+          boxShadow: 'var(--fo-shadow-lg)',
           fontSize: 13,
           color: 'var(--fo-text-primary)',
         }}
@@ -2071,7 +2071,7 @@ function ConfirmCorrectDialog(props: {
             data-testid="job-matcher-mark-correct-confirm"
             onClick={props.onConfirm}
             disabled={props.busy}
-            style={{ ...chipBtn, background: '#047857', color: '#fff', borderColor: '#047857' }}
+            style={{ ...chipBtn, background: 'var(--fo-success)', color: 'var(--fo-text-on-solid)', borderColor: 'var(--fo-success)' }}
           >
             Confirm Correct
           </button>
@@ -2142,7 +2142,7 @@ function ResultsPane(props: {
         style={{
           flexShrink: 0,
           padding: '6px 8px',
-          borderBottom: '1px solid #e5e7eb',
+          borderBottom: '1px solid var(--fo-border)',
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
@@ -2195,8 +2195,8 @@ function ResultsPane(props: {
                   style={{
                     ...chipBtn,
                     flexShrink: 0,
-                    background: active ? 'var(--fo-text-primary)' : '#fff',
-                    color: active ? '#fff' : 'var(--fo-text-primary)',
+                    background: active ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
+                    color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -2257,8 +2257,8 @@ function ResultsPane(props: {
                 style={{
                   ...chipBtn,
                   flexShrink: 0,
-                  background: props.outcomeFilter === value ? '#1a1a2e' : '#fff',
-                  color: props.outcomeFilter === value ? '#fff' : 'var(--fo-text-primary)',
+                  background: props.outcomeFilter === value ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                  color: props.outcomeFilter === value ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
                 }}
               >
                 {label}
@@ -2305,7 +2305,7 @@ function ResultsPane(props: {
         {props.policyUnavailable && (
           <div
             data-testid="job-matcher-results-unavailable"
-            style={{ padding: 16, color: '#92400e', fontSize: 12 }}
+            style={{ padding: 16, color: 'var(--fo-warning)', fontSize: 12 }}
           >
             Email results for {props.policyUnavailable} are unavailable in this
             run. Choose another matcher above.
@@ -2348,7 +2348,7 @@ function ResultsPane(props: {
                   }}
                   style={{
                     cursor: 'pointer',
-                    background: props.jobFilterId === j.jobId ? '#eff6ff' : undefined,
+                    background: props.jobFilterId === j.jobId ? 'var(--fo-info-bg)' : undefined,
                   }}
                 >
                   <td style={td}>
@@ -2394,7 +2394,7 @@ function ResultsPane(props: {
                     onClick={() => props.setSelectedRow(row)}
                     style={{
                       cursor: 'pointer',
-                      background: selected ? '#dbeafe' : undefined,
+                      background: selected ? 'var(--fo-info-bg)' : undefined,
                     }}
                   >
                     <td style={{ ...td, whiteSpace: 'nowrap' }}>
@@ -2526,7 +2526,7 @@ function DiagnosticsPane({
                     display: 'block',
                     height: '100%',
                     width: `${Math.round(row.pct * 100)}%`,
-                    background: '#1a1a2e',
+                    background: 'var(--fo-btn-primary-bg)',
                   }}
                 />
               </span>
@@ -2776,7 +2776,7 @@ function EmailInspector({
         style={{
           flexShrink: 0,
           padding: '6px 10px',
-          borderBottom: '1px solid #e5e7eb',
+          borderBottom: '1px solid var(--fo-border)',
           display: 'flex',
           gap: 8,
           alignItems: 'center',
@@ -2802,7 +2802,7 @@ function EmailInspector({
         style={{
           flexShrink: 0,
           padding: '6px 10px',
-          borderBottom: '1px solid #e5e7eb',
+          borderBottom: '1px solid var(--fo-border)',
           fontSize: 12,
           display: 'grid',
           gap: 2,
@@ -2819,7 +2819,7 @@ function EmailInspector({
           {row.groundTruthCorrected && row.originalTrueJobId ? (
             <span
               data-testid="eval-gt-corrected-note"
-              style={{ color: '#047857' }}
+              style={{ color: 'var(--fo-success)' }}
               title={`Original ground truth job id: ${row.originalTrueJobId}`}
             >
               {' '}
@@ -2873,7 +2873,7 @@ function EmailInspector({
           <>
             {loading && <div style={{ color: 'var(--fo-text-secondary)' }}>Loading email…</div>}
             {error && (
-              <div role="alert" style={{ color: '#b42318' }}>
+              <div role="alert" style={{ color: 'var(--fo-danger)' }}>
                 {error}
               </div>
             )}
@@ -2886,7 +2886,7 @@ function EmailInspector({
                 )}
                 <MetaLine label="Date" value={String(email.receivedAt || email.sentAt || '—')} />
                 <MetaLine label="Subject" value={email.subject || '—'} />
-                <div style={{ marginTop: 8, borderTop: '1px solid #eee', paddingTop: 8 }}>
+                <div style={{ marginTop: 8, borderTop: '1px solid var(--fo-border-subtle)', paddingTop: 8 }}>
                   <SafeEmailBody bodyHtml={email.bodyHtml} bodyText={email.bodyText} />
                 </div>
                 {email.attachments.length > 0 && (
@@ -2936,7 +2936,7 @@ function EmailInspector({
                   return (
                     <div
                       key={policy}
-                      style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 8 }}
+                      style={{ border: '1px solid var(--fo-border)', borderRadius: 8, padding: 8 }}
                     >
                       <div style={{ fontWeight: 650, marginBottom: 4 }}>
                         {entry?.displayName ?? policy}
@@ -2983,7 +2983,7 @@ function EmailInspector({
                   fontSize: 11,
                 }}
               >
-                <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 8 }}>
+                <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, padding: 8 }}>
                   <div style={{ fontWeight: 650, marginBottom: 4 }}>Current (BASELINE)</div>
                   <div>{compareRow.baseline.outcome.replace(/_/g, ' ')}</div>
                   <div style={{ color: 'var(--fo-text-secondary)' }}>
@@ -2995,7 +2995,7 @@ function EmailInspector({
                       '—'}
                   </div>
                 </div>
-                <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 8 }}>
+                <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, padding: 8 }}>
                   <div style={{ fontWeight: 650, marginBottom: 4 }}>Proposed V1</div>
                   <div>{compareRow.proposed.outcome.replace(/_/g, ' ')}</div>
                   <div style={{ color: 'var(--fo-text-secondary)' }}>
@@ -3077,7 +3077,7 @@ function V25IdentityInspector({
 }) {
   const cell: CSSProperties = {
     padding: '3px 6px',
-    borderBottom: '1px solid #f1f5f9',
+    borderBottom: '1px solid var(--fo-bg-nested)',
     textAlign: 'left',
     verticalAlign: 'top',
   }
@@ -3153,9 +3153,9 @@ function V25IdentityInspector({
                     ...cell,
                     color:
                       c.status === 'SELECTED'
-                        ? '#047857'
+                        ? 'var(--fo-success)'
                         : c.status === 'REJECTED'
-                          ? '#b91c1c'
+                          ? 'var(--fo-danger)'
                           : 'var(--fo-text-primary)',
                   }}
                 >
@@ -3249,14 +3249,14 @@ function MarkerStrip({ row }: { row: JobMatcherEvalRow }) {
           <div key={`${t.marker}-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <div
               style={{
-                border: eliminated ? '1px solid #fca5a5' : '1px solid #e5e7eb',
+                border: eliminated ? '1px solid var(--fo-danger-bg)' : '1px solid var(--fo-border)',
                 borderRadius: 8,
                 padding: '8px 10px',
                 minWidth: 110,
                 background: eliminated
-                  ? '#fef2f2'
+                  ? 'var(--fo-danger-bg)'
                   : t.status === 'MATCH'
-                    ? '#ecfdf5'
+                    ? 'var(--fo-success-bg)'
                     : 'var(--fo-bg-subtle)',
               }}
             >
@@ -3268,7 +3268,7 @@ function MarkerStrip({ row }: { row: JobMatcherEvalRow }) {
                 {t.candidateJobNames.slice(0, 2).join(', ') ||
                   (t.candidateJobIds.length ? `${t.candidateJobIds.length} candidates` : '—')}
               </div>
-              <div style={{ fontSize: 10, marginTop: 4, color: eliminated ? '#991b1b' : 'var(--fo-text-secondary)' }}>
+              <div style={{ fontSize: 10, marginTop: 4, color: eliminated ? 'var(--fo-danger)' : 'var(--fo-text-secondary)' }}>
                 {eliminated
                   ? 'Ground truth eliminated here'
                   : gtInSet
@@ -3282,11 +3282,11 @@ function MarkerStrip({ row }: { row: JobMatcherEvalRow }) {
         })}
         <div
           style={{
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--fo-border)',
             borderRadius: 8,
             padding: '8px 10px',
             minWidth: 110,
-            background: '#fef3c7',
+            background: 'var(--fo-warning-bg)',
           }}
         >
           <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--fo-text-secondary)' }}>FINAL</div>
@@ -3495,7 +3495,7 @@ function MultiPolicyComparisonPanel({
     <div
       data-testid="job-matcher-multi-policy-comparison"
       style={{
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         padding: '10px 12px',
         background: 'var(--fo-bg-subtle)',
@@ -3553,9 +3553,9 @@ function MultiPolicyComparisonPanel({
             marginBottom: 8,
             padding: '6px 8px',
             borderRadius: 6,
-            background: '#fffbeb',
-            border: '1px solid #fde68a',
-            color: '#92400e',
+            background: 'var(--fo-warning-bg)',
+            border: '1px solid var(--fo-warning-bg)',
+            color: 'var(--fo-warning)',
             fontSize: 11,
           }}
         >
@@ -3689,7 +3689,7 @@ function ComparisonPanel({
     <div
       data-testid="job-matcher-comparison"
       style={{
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         padding: '10px 12px',
         background: 'var(--fo-bg-subtle)',
@@ -3737,8 +3737,8 @@ function ComparisonPanel({
           onClick={() => onTransitionFilter('ALL')}
           style={{
             ...chipBtn,
-            background: transitionFilter === 'ALL' ? 'var(--fo-text-primary)' : '#fff',
-            color: transitionFilter === 'ALL' ? '#fff' : 'var(--fo-text-primary)',
+            background: transitionFilter === 'ALL' ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
+            color: transitionFilter === 'ALL' ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
           }}
         >
           All
@@ -3750,8 +3750,8 @@ function ComparisonPanel({
             onClick={() => onTransitionFilter(key)}
             style={{
               ...chipBtn,
-              background: transitionFilter === key ? 'var(--fo-text-primary)' : '#fff',
-              color: transitionFilter === key ? '#fff' : 'var(--fo-text-primary)',
+              background: transitionFilter === key ? 'var(--fo-text-primary)' : 'var(--fo-text-on-solid)',
+              color: transitionFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
             }}
           >
             {key.replace(/_TO_/g, ' → ')} ({n})
@@ -3781,9 +3781,9 @@ function ComparisonPanel({
               data-testid="job-matcher-transition-integrity-error"
               style={{
                 fontSize: 12,
-                color: '#991b1b',
-                background: '#fef2f2',
-                border: '1px solid #fecaca',
+                color: 'var(--fo-danger)',
+                background: 'var(--fo-danger-bg)',
+                border: '1px solid var(--fo-danger-bg)',
                 borderRadius: 6,
                 padding: '8px 10px',
               }}
@@ -3885,13 +3885,13 @@ function CmpRow({
 
 const cmpTh: CSSProperties = {
   padding: '4px 8px',
-  borderBottom: '1px solid #e5e7eb',
+  borderBottom: '1px solid var(--fo-border)',
   fontWeight: 600,
   fontSize: 11,
 }
 const cmpTd: CSSProperties = {
   padding: '4px 8px',
-  borderBottom: '1px solid #f3f4f6',
+  borderBottom: '1px solid var(--fo-bg-nested)',
 }
 
 function Control({ label, children }: { label: string; children: ReactNode }) {
@@ -3913,7 +3913,7 @@ function Segmented<T extends string>({
   options: Array<{ value: T; label: string }>
 }) {
   return (
-    <div style={{ display: 'inline-flex', border: '1px solid #d0d5dd', borderRadius: 6, overflow: 'hidden' }}>
+    <div style={{ display: 'inline-flex', border: '1px solid var(--fo-border-strong)', borderRadius: 6, overflow: 'hidden' }}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -3924,8 +3924,8 @@ function Segmented<T extends string>({
             fontSize: 11,
             border: 'none',
             cursor: 'pointer',
-            background: value === o.value ? '#1a1a2e' : '#fff',
-            color: value === o.value ? '#fff' : 'var(--fo-text-primary)',
+            background: value === o.value ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+            color: value === o.value ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
           }}
         >
           {o.label}
@@ -3937,10 +3937,10 @@ function Segmented<T extends string>({
 
 function OutcomePill({ outcome }: { outcome: string }) {
   const colors: Record<string, [string, string]> = {
-    CORRECT_MATCH: ['#dcfce7', '#166534'],
-    WRONG_MATCH: ['#fee2e2', '#991b1b'],
-    AMBIGUOUS: ['#fef3c7', '#92400e'],
-    CONFLICT: ['#f3e8ff', '#6b21a8'],
+    CORRECT_MATCH: ['var(--fo-success-bg)', 'var(--fo-success)'],
+    WRONG_MATCH: ['var(--fo-danger-bg)', 'var(--fo-danger)'],
+    AMBIGUOUS: ['var(--fo-warning-bg)', 'var(--fo-warning)'],
+    CONFLICT: ['var(--fo-accent-soft)', 'var(--fo-accent)'],
     NO_MATCH: ['var(--fo-bg-muted)', 'var(--fo-text-secondary)'],
   }
   const [bg, fg] = colors[outcome] ?? ['var(--fo-bg-muted)', 'var(--fo-text-primary)']
@@ -4016,17 +4016,17 @@ function Metric({
 }) {
   const valueColor =
     tone === 'positive'
-      ? '#166534'
+      ? 'var(--fo-success)'
       : tone === 'negative'
-        ? '#991b1b'
+        ? 'var(--fo-danger)'
         : tone === 'warning'
-          ? '#92400e'
+          ? 'var(--fo-warning)'
           : 'var(--fo-text-primary)'
   return (
     <div
       title={title}
       style={{
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         padding: '10px 12px',
         background: 'var(--fo-bg-card)',
@@ -4073,7 +4073,7 @@ function Metric({
             style={{
               width: `${bar}%`,
               height: '100%',
-              background: '#166534',
+              background: 'var(--fo-success)',
             }}
           />
         </div>
@@ -4103,7 +4103,7 @@ function formatBytes(n: number): string {
 
 const selectStyle: CSSProperties = {
   padding: '5px 8px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 12,
   background: 'var(--fo-bg-card)',
@@ -4113,13 +4113,13 @@ const selectStyle: CSSProperties = {
 const inputStyle: CSSProperties = {
   width: '100%',
   padding: '6px 8px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 12,
 }
 const chipBtn: CSSProperties = {
   padding: '2px 8px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 5,
   fontSize: 11,
   cursor: 'pointer',
@@ -4137,10 +4137,10 @@ const exportItemBtn: CSSProperties = {
 }
 const primaryBtn: CSSProperties = {
   padding: '6px 12px',
-  border: '1px solid #1a1a2e',
+  border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
-  background: '#1a1a2e',
-  color: '#fff',
+  background: 'var(--fo-btn-primary-bg)',
+  color: 'var(--fo-text-on-solid)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',
@@ -4148,7 +4148,7 @@ const primaryBtn: CSSProperties = {
 const linkBtn: CSSProperties = {
   border: 'none',
   background: 'none',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   cursor: 'pointer',
   fontSize: 12,
   padding: 0,
@@ -4162,13 +4162,13 @@ const th: CSSProperties = {
   textAlign: 'left',
   padding: '5px 8px',
   background: 'var(--fo-bg-subtle)',
-  borderBottom: '1px solid #e5e7eb',
+  borderBottom: '1px solid var(--fo-border)',
   position: 'sticky',
   top: 0,
   zIndex: 1,
 }
 const td: CSSProperties = {
   padding: '5px 8px',
-  borderBottom: '1px solid #f3f4f6',
+  borderBottom: '1px solid var(--fo-bg-nested)',
   verticalAlign: 'top',
 }

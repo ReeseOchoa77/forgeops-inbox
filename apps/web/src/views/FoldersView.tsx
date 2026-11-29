@@ -36,15 +36,15 @@ function toMatchUi(status: DiscoveredFolderItem['status']): MatchUi {
 function matchBadgeStyle(status: MatchUi): { bg: string; color: string } {
   switch (status) {
     case 'VERIFIED':
-      return { bg: '#e6f4ea', color: '#2e7d32' }
+      return { bg: 'var(--fo-success-bg)', color: 'var(--fo-success)' }
     case 'SUGGESTED':
-      return { bg: '#fff8e1', color: '#f57f17' }
+      return { bg: 'var(--fo-warning-bg)', color: 'var(--fo-warning)' }
     case 'UNMATCHED':
       return { bg: 'var(--fo-border-subtle)', color: 'var(--fo-text-secondary)' }
     case 'IGNORED':
-      return { bg: '#eeeeee', color: '#757575' }
+      return { bg: 'var(--fo-bg-muted)', color: 'var(--fo-text-muted)' }
     case 'ARCHIVED':
-      return { bg: '#eceff1', color: '#546e7a' }
+      return { bg: 'var(--fo-bg-muted)', color: 'var(--fo-text-muted)' }
   }
 }
 
@@ -603,8 +603,8 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
           style={{
             padding: '8px 12px',
             marginBottom: 10,
-            background: '#fce4ec',
-            border: '1px solid #e8a09a',
+            background: 'var(--fo-danger-bg)',
+            border: '1px solid var(--fo-danger-bg)',
             borderRadius: 4,
             fontSize: 13,
             display: 'flex',
@@ -630,7 +630,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                 setScanSummary(null)
                 setError('')
               }}
-              style={{ padding: '6px 8px', fontSize: 13, borderRadius: 6, border: '1px solid #ddd' }}
+              style={{ padding: '6px 8px', fontSize: 13, borderRadius: 6, border: '1px solid var(--fo-border)' }}
             >
               <option value="">Select Outlook mailbox…</option>
               {outlookConnections.map((c) => (
@@ -695,14 +695,14 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
         </div>
 
         {mailboxNeedsAuth && selectedConn && (
-          <p style={{ margin: '10px 0 0', fontSize: 12, color: '#b71c1c' }}>
+          <p style={{ margin: '10px 0 0', fontSize: 12, color: 'var(--fo-danger)' }}>
             Outlook authorization required for {selectedConn.email}. Use Monitored Mailboxes →
             Authorize Outlook / Reconnect before scanning or analyzing emails.
           </p>
         )}
 
         {scanning && (
-          <p style={{ margin: '10px 0 0', fontSize: 12, color: '#1565c0' }}>
+          <p style={{ margin: '10px 0 0', fontSize: 12, color: 'var(--fo-info)' }}>
             Folder scan: resolving /Projects directory and matching folder names to Jobs (no email
             import)…
           </p>
@@ -826,9 +826,9 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   fontSize: 11,
                   fontWeight: 500,
                   borderRadius: 12,
-                  border: filter === id ? '1px solid #1a1a2e' : '1px solid #ddd',
-                  background: filter === id ? '#1a1a2e' : '#fff',
-                  color: filter === id ? '#fff' : 'var(--fo-text-secondary)',
+                  border: filter === id ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                  background: filter === id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                  color: filter === id ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)',
                   cursor: 'pointer',
                 }}
               >
@@ -850,7 +850,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
             ) : (
               <div
                 style={{
-                  border: '1px solid #e5e5e5',
+                  border: '1px solid var(--fo-border)',
                   borderRadius: 6,
                   background: 'var(--fo-bg-card)',
                   overflow: 'auto',
@@ -862,7 +862,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                     padding: '8px 12px',
                     fontSize: 12,
                     color: 'var(--fo-text-secondary)',
-                    borderBottom: '1px solid #eee',
+                    borderBottom: '1px solid var(--fo-border-subtle)',
                     background: 'var(--fo-bg-subtle)',
                   }}
                 >
@@ -878,7 +878,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                     <tr
                       style={{
                         background: 'var(--fo-bg-subtle)',
-                        borderBottom: '1px solid #e5e5e5',
+                        borderBottom: '1px solid var(--fo-border)',
                         textAlign: 'left',
                         position: 'sticky',
                         top: 0,
@@ -892,7 +892,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   </thead>
                   <tbody>
                     {jobsWithoutFolder.map((job) => (
-                      <tr key={job.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
+                      <tr key={job.id} style={{ borderBottom: '1px solid var(--fo-bg-muted)' }}>
                         <td style={{ padding: '8px 10px', color: 'var(--fo-text-secondary)', whiteSpace: 'nowrap' }}>
                           {job.jobNumber ? `#${job.jobNumber}` : '—'}
                         </td>
@@ -920,7 +920,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
           ) : filtered.length > 0 ? (
             <div
               style={{
-                border: '1px solid #e5e5e5',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 6,
                 background: 'var(--fo-bg-card)',
                 overflow: 'auto',
@@ -932,7 +932,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   <tr
                     style={{
                       background: 'var(--fo-bg-subtle)',
-                      borderBottom: '1px solid #e5e5e5',
+                      borderBottom: '1px solid var(--fo-border)',
                       textAlign: 'left',
                       position: 'sticky',
                       top: 0,
@@ -957,7 +957,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                       : '—'
                     const legacyUnscoped = f.inboxConnectionId == null
                     return (
-                      <tr key={f.id} style={{ borderBottom: '1px solid #f0f0f0', verticalAlign: 'top' }}>
+                      <tr key={f.id} style={{ borderBottom: '1px solid var(--fo-bg-muted)', verticalAlign: 'top' }}>
                         <td style={{ padding: '8px 10px' }}>
                       {f.matchUi === 'VERIFIED' && isMailboxSafeFolder(f) && (
                         <input
@@ -972,7 +972,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                           <div style={{ fontWeight: 600, color: 'var(--fo-text-brand)' }}>{f.rawFolderName}</div>
                           <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 2 }}>{f.folderPath ?? '—'}</div>
                           {legacyUnscoped && (
-                            <div style={{ fontSize: 10, color: '#ef6c00', marginTop: 2 }}>
+                            <div style={{ fontSize: 10, color: 'var(--fo-warning)', marginTop: 2 }}>
                               Legacy row (no inboxConnectionId) — matched by mailbox email
                             </div>
                           )}
@@ -988,7 +988,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                             </button>
                           )}
                           {f.matchUi === 'VERIFIED' && canEdit && !isMailboxSafeFolder(f) && (
-                            <div style={{ fontSize: 10, color: '#c62828', marginTop: 6 }}>
+                            <div style={{ fontSize: 10, color: 'var(--fo-danger)', marginTop: 6 }}>
                               Rescan required before analyze
                             </div>
                           )}
@@ -1021,7 +1021,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                             {f.matchUi}
                           </span>
                           {f.missingFromProvider && (
-                            <div style={{ fontSize: 10, color: '#c62828', marginTop: 4 }}>Missing in mailbox</div>
+                            <div style={{ fontSize: 10, color: 'var(--fo-danger)', marginTop: 4 }}>Missing in mailbox</div>
                           )}
                         </td>
                         <td style={{ padding: '8px 10px', fontSize: 11, color: 'var(--fo-text-secondary)' }}>

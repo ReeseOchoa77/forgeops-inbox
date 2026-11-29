@@ -66,9 +66,9 @@ interface Props {
 
 const btnStyle = (active: boolean): React.CSSProperties => ({
   padding: '4px 8px',
-  border: active ? '1px solid #999' : '1px solid #ddd',
+  border: active ? '1px solid var(--fo-border-strong)' : '1px solid var(--fo-border)',
   borderRadius: 3,
-  background: active ? 'var(--fo-border-subtle)' : '#fff',
+  background: active ? 'var(--fo-border-subtle)' : 'var(--fo-text-on-solid)',
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: active ? 600 : 400,
@@ -339,15 +339,15 @@ export function ComposeEditor({
             <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>Loading authorized mailboxes…</div>
           ) : noMailbox ? (
             <div style={{
-              padding: '10px 12px', borderRadius: 6, background: '#fff8e1', border: '1px solid #ffe082',
-              color: '#6d4c00', fontSize: 13, lineHeight: 1.45,
+              padding: '10px 12px', borderRadius: 6, background: 'var(--fo-warning-bg)', border: '1px solid var(--fo-warning-bg)',
+              color: 'var(--fo-warning)', fontSize: 13, lineHeight: 1.45,
             }}>
               Connect and authorize a monitored mailbox to send from ForgeOps.
               The selected From mailbox must be OAuth-connected with send permission (e.g. Mail.Send).
             </div>
           ) : sendableMailboxes.length === 1 ? (
             <div style={{
-              padding: '8px 10px', border: '1px solid #e5e5e5', borderRadius: 6,
+              padding: '8px 10px', border: '1px solid var(--fo-border)', borderRadius: 6,
               background: 'var(--fo-bg-subtle)', fontSize: 13, color: 'var(--fo-text-primary)',
             }}>
               {selectedMailbox?.displayName
@@ -358,7 +358,7 @@ export function ComposeEditor({
             <select
               value={fromId}
               onChange={(e) => setFromId(e.target.value)}
-              style={{ width: '100%', padding: '8px 10px', border: '1px solid #ddd', borderRadius: 6, fontSize: 13 }}
+              style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border)', borderRadius: 6, fontSize: 13 }}
             >
               {sendableMailboxes.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -402,7 +402,7 @@ export function ComposeEditor({
               onClick={() => setShowBcc(true)}
               style={{
                 alignSelf: 'flex-start', background: 'none', border: 'none',
-                color: '#5c6bc0', cursor: 'pointer', fontSize: 12, padding: 0, marginBottom: 8,
+                color: 'var(--fo-accent)', cursor: 'pointer', fontSize: 12, padding: 0, marginBottom: 8,
               }}
             >
               Add Bcc
@@ -415,7 +415,7 @@ export function ComposeEditor({
               value={subject}
               disabled={noMailbox || sending}
               onChange={(e) => setSubject(e.target.value)}
-              style={{ width: '100%', padding: '8px 10px', border: '1px solid #ddd', borderRadius: 6, fontSize: 13 }}
+              style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border)', borderRadius: 6, fontSize: 13 }}
             />
           </div>
         </>
@@ -439,7 +439,7 @@ export function ComposeEditor({
             minWidth: 180,
             maxWidth: 280,
             padding: '6px 10px',
-            border: '1px solid #ddd',
+            border: '1px solid var(--fo-border)',
             borderRadius: 6,
             fontSize: 13,
             background: 'var(--fo-bg-card)',
@@ -451,7 +451,7 @@ export function ComposeEditor({
         </select>
       </div>
 
-      <div style={{ display: 'flex', gap: 2, padding: '6px 0', borderBottom: '1px solid #eee', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 2, padding: '6px 0', borderBottom: '1px solid var(--fo-border-subtle)', flexWrap: 'wrap' }}>
         <button type="button" style={btnStyle(editor.isActive('bold'))} onClick={() => editor.chain().focus().toggleBold().run()} title="Bold"><b>B</b></button>
         <button type="button" style={btnStyle(editor.isActive('italic'))} onClick={() => editor.chain().focus().toggleItalic().run()} title="Italic"><i>I</i></button>
         <button type="button" style={btnStyle(editor.isActive('underline'))} onClick={() => editor.chain().focus().toggleUnderline().run()} title="Underline"><u>U</u></button>
@@ -490,7 +490,7 @@ export function ComposeEditor({
 
       <div
         style={{
-          border: '1px solid #ddd',
+          border: '1px solid var(--fo-border)',
           borderRadius: '0 0 6px 6px',
           background: 'var(--fo-bg-card)',
           marginBottom: 8,
@@ -524,7 +524,7 @@ export function ComposeEditor({
                   key={att.id}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px',
-                    border: `1px solid ${included ? '#c5cae9' : 'var(--fo-border)'}`,
+                    border: `1px solid ${included ? 'var(--fo-info-bg)' : 'var(--fo-border)'}`,
                     borderRadius: 4,
                     background: included ? 'var(--fo-accent-soft)' : 'var(--fo-bg-subtle)',
                     fontSize: 12,
@@ -555,7 +555,7 @@ export function ComposeEditor({
                         })
                       }
                     }}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#5c6bc0', padding: 0 }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--fo-accent)', padding: 0 }}
                   >
                     {fromForward ? (included ? 'Remove' : 'Include') : 'Remove'}
                   </button>
@@ -571,7 +571,7 @@ export function ComposeEditor({
           {files.map((f, i) => (
             <div key={`${f.name}-${i}`} style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px',
-              border: '1px solid #e5e5e5', borderRadius: 4, background: 'var(--fo-bg-subtle)', fontSize: 12
+              border: '1px solid var(--fo-border)', borderRadius: 4, background: 'var(--fo-bg-subtle)', fontSize: 12
             }}>
               📎 {f.name}
               <span style={{ color: 'var(--fo-text-muted)' }}>({formatBytes(f.size)})</span>
@@ -591,7 +591,7 @@ export function ComposeEditor({
       {(localError || sendError) && (
         <div style={{
           marginBottom: 8, padding: '8px 10px', borderRadius: 6,
-          background: '#ffebee', color: '#b71c1c', fontSize: 13,
+          background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', fontSize: 13,
         }}>
           {localError || sendError}
         </div>

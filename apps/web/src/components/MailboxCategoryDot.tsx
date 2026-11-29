@@ -3,8 +3,8 @@ import { uiPx } from '../ui-scale'
 
 /** Existing BUSINESS / PERSONAL color language from Inbox reclassify pills. */
 export const MAILBOX_CATEGORY_DOT_COLORS = {
-  BUSINESS: '#1565c0',
-  PERSONAL: '#6a1b9a',
+  BUSINESS: 'var(--fo-info)',
+  PERSONAL: 'var(--fo-accent)',
 } as const
 
 type Category = keyof typeof MAILBOX_CATEGORY_DOT_COLORS

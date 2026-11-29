@@ -62,9 +62,9 @@ export function AttachmentActionMenu({
         style={{
           fontSize: 11,
           fontWeight: 600,
-          color: canCopy ? '#1565c0' : '#bbb',
-          background: canCopy ? '#fff' : 'transparent',
-          border: canCopy ? '1px solid #90caf9' : '1px solid transparent',
+          color: canCopy ? 'var(--fo-info)' : 'var(--fo-text-muted)',
+          background: canCopy ? 'var(--fo-text-on-solid)' : 'transparent',
+          border: canCopy ? '1px solid var(--fo-info-bg)' : '1px solid transparent',
           borderRadius: 4,
           cursor: canCopy ? 'pointer' : 'not-allowed',
           padding: '3px 8px',
@@ -86,10 +86,10 @@ export function AttachmentActionMenu({
             whiteSpace: 'nowrap',
             padding: '4px 8px',
             fontSize: 11,
-            background: '#1a1a2e',
-            color: '#fff',
+            background: 'var(--fo-btn-primary-bg)',
+            color: 'var(--fo-text-on-solid)',
             borderRadius: 4,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+            boxShadow: 'var(--fo-shadow)',
           }}
         >
           {flash}
@@ -133,7 +133,7 @@ export function CopyAllAttachmentsButton({
       style={{
         background: 'none',
         border: 'none',
-        color: '#1565c0',
+        color: 'var(--fo-info)',
         fontSize: 11,
         cursor: 'pointer',
         padding: '4px 0',

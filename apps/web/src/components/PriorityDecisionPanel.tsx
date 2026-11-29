@@ -22,8 +22,8 @@ export function PriorityDecisionPanel({ priority, evidence, priorityDecision }: 
   return (
     <div
       style={{
-        background: '#fff8f0',
-        border: '1px solid #ffe0b2',
+        background: 'var(--fo-warning-bg)',
+        border: '1px solid var(--fo-warning-bg)',
         borderRadius: 6,
         padding: '10px 12px',
         marginBottom: 10,
@@ -33,7 +33,7 @@ export function PriorityDecisionPanel({ priority, evidence, priorityDecision }: 
         style={{
           fontSize: 11,
           fontWeight: 600,
-          color: '#e65100',
+          color: 'var(--fo-warning)',
           textTransform: 'uppercase',
           letterSpacing: 0.5,
           marginBottom: 6,
@@ -53,7 +53,7 @@ export function PriorityDecisionPanel({ priority, evidence, priorityDecision }: 
           gridTemplateColumns: 'auto 1fr',
           gap: '4px 12px',
           fontSize: 12,
-          color: '#444',
+          color: 'var(--fo-text-secondary)',
         }}
       >
         {vm.showJobConfidence && vm.jobConfidencePct != null && (

@@ -75,6 +75,6 @@ export const quotedCandidateRowStyle: {
   background: string
   borderLeft: string
 } = {
-  background: '#f1f8f2',
-  borderLeft: '3px solid #2e7d32',
+  background: 'var(--fo-success-bg)',
+  borderLeft: '3px solid var(--fo-success)',
 }

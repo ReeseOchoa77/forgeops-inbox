@@ -1,122 +1,213 @@
 /**
- * ForgeOps global appearance tokens.
- * Preference is applied via <html data-theme="light|dark">.
- * Default (no attribute / light) preserves the existing ForgeOps look.
+ * ForgeOps unified design tokens (Light + Dark).
+ * Applied via <html data-theme="light|dark">.
+ * Components should consume these semantic variables — not raw hex.
  */
 
 :root,
 html[data-theme='light'] {
   color-scheme: light;
 
-  --fo-bg-app: #f5f5f6;
-  --fo-bg-sidebar: #1a1a2e;
+  /* Surfaces — Level 0–3 */
+  --fo-bg-app: #f4f5f7;
+  --fo-bg-sidebar: #15191f;
   --fo-bg-card: #ffffff;
   --fo-bg-elevated: #ffffff;
-  --fo-bg-subtle: #fafafa;
-  --fo-bg-muted: #f3f4f6;
+  --fo-bg-nested: #f8f9fb;
+  --fo-bg-subtle: #f8f9fb;
+  --fo-bg-muted: #eef0f3;
   --fo-bg-input: #ffffff;
-  --fo-bg-hover: #f8f9fb;
-  --fo-bg-selected: #eef2ff;
+  --fo-bg-hover: #f0f2f5;
+  --fo-bg-selected: #e8eef8;
+  --fo-bg-disabled: #eef0f3;
   --fo-bg-modal: #ffffff;
-  --fo-bg-tooltip: #1a1a2e;
+  --fo-bg-tooltip: #1a1f27;
+  --fo-bg-overlay: rgba(15, 19, 24, 0.45);
   --fo-bg-email-surface: #ffffff;
 
-  --fo-text-primary: #222222;
-  --fo-text-secondary: #4b5563;
-  --fo-text-muted: #888888;
-  --fo-text-inverse: #ffffff;
-  --fo-text-link: #0066cc;
-  --fo-text-brand: #1a1a2e;
+  /* Typography */
+  --fo-text-primary: #1b1f27;
+  --fo-text-secondary: #4a5565;
+  --fo-text-muted: #7a8494;
+  --fo-text-disabled: #9aa3b0;
+  --fo-text-inverse: #f4f6f8;
+  --fo-text-on-solid: #ffffff;
+  --fo-text-link: #3b6cc4;
+  --fo-text-brand: #15191f;
+  --fo-input-placeholder: #9aa3b0;
 
-  --fo-border: #e5e5e5;
-  --fo-border-strong: #d0d5dd;
-  --fo-border-subtle: #f0f0f0;
+  /* Borders */
+  --fo-border: #e2e5ea;
+  --fo-border-strong: #c9ced6;
+  --fo-border-subtle: #eef0f3;
+  --fo-border-focus: #5c7cfa;
+  --fo-divider: #e8ebf0;
 
+  /* Interactive */
   --fo-accent: #5c7cfa;
-  --fo-accent-soft: #eef2ff;
+  --fo-accent-soft: #e8eef8;
+  --fo-accent-hover: #4c6aeb;
   --fo-focus: #5c7cfa;
-
-  --fo-success: #2e7d32;
-  --fo-success-bg: #e6f4ea;
-  --fo-warning: #e65100;
-  --fo-warning-bg: #fff3e0;
-  --fo-danger: #c62828;
-  --fo-danger-bg: #ffebee;
-
-  --fo-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  --fo-shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.14);
-
-  --fo-chart-1: #1565c0;
-  --fo-chart-2: #2e7d32;
-  --fo-chart-3: #e65100;
-  --fo-chart-4: #6a1b9a;
-  --fo-chart-5: #00838f;
-
-  --fo-btn-primary-bg: #1a1a2e;
+  --fo-btn-primary-bg: #15191f;
   --fo-btn-primary-fg: #ffffff;
+  --fo-btn-primary-hover: #252a33;
 
-  --fo-sidebar-text: #cccccc;
-  --fo-sidebar-muted: #9999aa;
+  /* Semantic status */
+  --fo-success: #2f7a4a;
+  --fo-success-bg: #e6f3eb;
+  --fo-success-border: #b7d9c4;
+  --fo-warning: #b86a1c;
+  --fo-warning-bg: #f7eedd;
+  --fo-warning-border: #e4c99a;
+  --fo-danger: #c24b52;
+  --fo-danger-bg: #f6e8ea;
+  --fo-danger-border: #e3b6ba;
+  --fo-info: #3b6cc4;
+  --fo-info-bg: #e7eef8;
+  --fo-info-border: #b7c9e8;
+  --fo-neutral: #5a6574;
+  --fo-neutral-bg: #eef0f3;
+  --fo-pending: #9a7418;
+  --fo-pending-bg: #f5efd6;
+
+  /* Charts */
+  --fo-chart-1: #3b6cc4;
+  --fo-chart-2: #2f7a4a;
+  --fo-chart-3: #b86a1c;
+  --fo-chart-4: #6b5cad;
+  --fo-chart-5: #2a8a8a;
+  --fo-chart-grid: #e2e5ea;
+  --fo-chart-axis: #7a8494;
+
+  --fo-shadow: 0 1px 2px rgba(21, 25, 31, 0.06);
+  --fo-shadow-lg: 0 10px 28px rgba(21, 25, 31, 0.12);
+
+  --fo-sidebar-text: #d5dae2;
+  --fo-sidebar-muted: #9aa3b0;
   --fo-sidebar-hover: rgba(255, 255, 255, 0.05);
-  --fo-sidebar-active: rgba(255, 255, 255, 0.08);
-  --fo-sidebar-section: #555566;
-  --fo-sidebar-border: rgba(255, 255, 255, 0.06);
+  --fo-sidebar-active: rgba(255, 255, 255, 0.09);
+  --fo-sidebar-section: #6b7380;
+  --fo-sidebar-border: rgba(255, 255, 255, 0.08);
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
 
+  /* Surfaces — intentional graphite hierarchy (not inverted light) */
   --fo-bg-app: #101318;
-  --fo-bg-sidebar: #181d25;
-  --fo-bg-card: #202630;
-  --fo-bg-elevated: #29313d;
-  --fo-bg-subtle: #181d25;
-  --fo-bg-muted: #242b36;
-  --fo-bg-input: #181d25;
-  --fo-bg-hover: #29313d;
-  --fo-bg-selected: #2a3548;
-  --fo-bg-modal: #202630;
-  --fo-bg-tooltip: #29313d;
+  --fo-bg-sidebar: #15191f;
+  --fo-bg-card: #1a1f27;
+  --fo-bg-elevated: #222832;
+  --fo-bg-nested: #1e2430;
+  --fo-bg-subtle: #15191f;
+  --fo-bg-muted: #1e2430;
+  --fo-bg-input: #15191f;
+  --fo-bg-hover: #292f3a;
+  --fo-bg-selected: #252e3d;
+  --fo-bg-disabled: #1a1f27;
+  --fo-bg-modal: #1a1f27;
+  --fo-bg-tooltip: #222832;
+  --fo-bg-overlay: rgba(0, 0, 0, 0.55);
   --fo-bg-email-surface: #ffffff;
 
-  --fo-text-primary: #f1f5f9;
-  --fo-text-secondary: #94a3b8;
-  --fo-text-muted: #94a3b8;
-  --fo-text-inverse: #f1f5f9;
-  --fo-text-link: #7aa2ff;
-  --fo-text-brand: #f1f5f9;
+  /* Typography — avoid pure white */
+  --fo-text-primary: #e2e8f0;
+  --fo-text-secondary: #a0aab8;
+  --fo-text-muted: #85909f;
+  --fo-text-disabled: #667084;
+  --fo-text-inverse: #e2e8f0;
+  --fo-text-on-solid: #ffffff;
+  --fo-text-link: #7c9ce0;
+  --fo-text-brand: #e2e8f0;
+  --fo-input-placeholder: #667084;
 
-  --fo-border: #343d4b;
-  --fo-border-strong: #3f4a5a;
-  --fo-border-subtle: #2a313c;
+  /* Borders */
+  --fo-border: #2c333e;
+  --fo-border-strong: #3a4352;
+  --fo-border-subtle: #242a34;
+  --fo-border-focus: #7c9ce0;
+  --fo-divider: #2c333e;
 
-  --fo-accent: #7aa2ff;
-  --fo-accent-soft: #243148;
-  --fo-focus: #7aa2ff;
+  /* Interactive */
+  --fo-accent: #7c9ce0;
+  --fo-accent-soft: #243044;
+  --fo-accent-hover: #8eace6;
+  --fo-focus: #7c9ce0;
+  --fo-btn-primary-bg: #7c9ce0;
+  --fo-btn-primary-fg: #101318;
+  --fo-btn-primary-hover: #8eace6;
 
-  --fo-success: #4ade80;
-  --fo-success-bg: #143525;
-  --fo-warning: #fb923c;
-  --fo-warning-bg: #3a2818;
-  --fo-danger: #f87171;
-  --fo-danger-bg: #3a1c1c;
+  /* Semantic status — muted tinted backgrounds */
+  --fo-success: #6cbf91;
+  --fo-success-bg: #20352d;
+  --fo-success-border: #2f4f42;
+  --fo-warning: #d4ad68;
+  --fo-warning-bg: #352e23;
+  --fo-warning-border: #4d4232;
+  --fo-danger: #d77c82;
+  --fo-danger-bg: #38252b;
+  --fo-danger-border: #51353c;
+  --fo-info: #7c9ce0;
+  --fo-info-bg: #243044;
+  --fo-info-border: #334860;
+  --fo-neutral: #a0aab8;
+  --fo-neutral-bg: #1e2430;
+  --fo-pending: #d4ad68;
+  --fo-pending-bg: #352e23;
 
-  --fo-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  /* Charts */
+  --fo-chart-1: #7c9ce0;
+  --fo-chart-2: #6cbf91;
+  --fo-chart-3: #d4ad68;
+  --fo-chart-4: #a78bcb;
+  --fo-chart-5: #5db8b0;
+  --fo-chart-grid: #2c333e;
+  --fo-chart-axis: #85909f;
+
+  --fo-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   --fo-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
 
-  --fo-chart-1: #60a5fa;
-  --fo-chart-2: #4ade80;
-  --fo-chart-3: #fb923c;
-  --fo-chart-4: #c084fc;
-  --fo-chart-5: #2dd4bf;
-
-  --fo-btn-primary-bg: #3b82f6;
-  --fo-btn-primary-fg: #ffffff;
-
-  --fo-sidebar-text: #cbd5e1;
-  --fo-sidebar-muted: #94a3b8;
+  --fo-sidebar-text: #d5dae2;
+  --fo-sidebar-muted: #85909f;
   --fo-sidebar-hover: rgba(255, 255, 255, 0.05);
   --fo-sidebar-active: rgba(255, 255, 255, 0.09);
-  --fo-sidebar-section: #64748b;
+  --fo-sidebar-section: #667084;
   --fo-sidebar-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Shared chrome defaults that follow the active theme */
+html {
+  background: var(--fo-bg-app);
+}
+
+* {
+  scrollbar-color: var(--fo-border-strong) transparent;
+}
+
+input,
+select,
+textarea {
+  color: var(--fo-text-primary);
+  background-color: var(--fo-bg-input);
+  border-color: var(--fo-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fo-input-placeholder);
+}
+
+table thead th {
+  color: var(--fo-text-secondary);
+  border-bottom: 1px solid var(--fo-border);
+  background: var(--fo-bg-nested);
+}
+
+table tbody td {
+  border-bottom: 1px solid var(--fo-border-subtle);
+  color: var(--fo-text-primary);
+}
+
+table tbody tr:hover td {
+  background: var(--fo-bg-hover);
 }

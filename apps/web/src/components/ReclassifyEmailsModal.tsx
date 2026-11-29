@@ -277,7 +277,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0,0,0,0.45)',
+        background: 'var(--fo-bg-overlay)',
         zIndex: 80,
         display: 'flex',
         alignItems: 'flex-start',
@@ -294,7 +294,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
           borderRadius: 10,
           width: 'min(920px, 100%)',
           padding: 20,
-          boxShadow: '0 12px 40px rgba(0,0,0,0.2)',
+          boxShadow: 'var(--fo-shadow-lg)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
@@ -316,7 +316,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
         </p>
 
         {error && (
-          <div style={{ background: '#ffebee', color: '#c62828', padding: '8px 10px', borderRadius: 6, marginBottom: 10, fontSize: 13 }}>
+          <div style={{ background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', padding: '8px 10px', borderRadius: 6, marginBottom: 10, fontSize: 13 }}>
             <div style={{ marginBottom: 6 }}>
               {!metaLoaded
                 ? 'Could not load reclassification options.'
@@ -448,7 +448,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                         style={{
                           fontSize: 10,
                           padding: '2px 6px',
-                          border: '1px solid #ddd',
+                          border: '1px solid var(--fo-border)',
                           borderRadius: 8,
                           background: 'var(--fo-bg-subtle)',
                           cursor: 'pointer',
@@ -488,8 +488,8 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                             textAlign: 'left',
                             fontSize: 11,
                             padding: '4px 6px',
-                            border: '1px solid #eee',
-                            background: filters.jobId === j.id ? '#e3f2fd' : '#fff',
+                            border: '1px solid var(--fo-border-subtle)',
+                            background: filters.jobId === j.id ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
                             cursor: 'pointer',
                           }}
                         >
@@ -538,8 +538,8 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                       fontSize: 11,
                       padding: '3px 8px',
                       borderRadius: 12,
-                      border: '1px solid #ccc',
-                      background: filters.priorities.includes(p) ? '#e3f2fd' : '#fff',
+                      border: '1px solid var(--fo-border-strong)',
+                      background: filters.priorities.includes(p) ? 'var(--fo-info-bg)' : 'var(--fo-text-on-solid)',
                       cursor: 'pointer',
                     }}
                   >
@@ -562,8 +562,8 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                         fontSize: 10,
                         padding: '2px 6px',
                         borderRadius: 10,
-                        border: '1px solid #ddd',
-                        background: filters.businessTypeKeys.includes(k) ? '#e8f5e9' : '#fff',
+                        border: '1px solid var(--fo-border)',
+                        background: filters.businessTypeKeys.includes(k) ? 'var(--fo-success-bg)' : 'var(--fo-text-on-solid)',
                         cursor: 'pointer',
                       }}
                     >
@@ -578,9 +578,9 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
               style={{
                 marginBottom: 12,
                 padding: 10,
-                border: '1px solid #ffe0b2',
+                border: '1px solid var(--fo-warning-bg)',
                 borderRadius: 8,
-                background: '#fffaf0',
+                background: 'var(--fo-warning-bg)',
               }}
             >
               <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>TASKS</div>
@@ -646,7 +646,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
               {' · '}
               Read {preview.breakdown.read} / Unread {preview.breakdown.unread}
             </div>
-            <div style={{ maxHeight: 220, overflow: 'auto', border: '1px solid #eee', borderRadius: 6 }}>
+            <div style={{ maxHeight: 220, overflow: 'auto', border: '1px solid var(--fo-border-subtle)', borderRadius: 6 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
                 <thead>
                   <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left' }}>
@@ -661,7 +661,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                 </thead>
                 <tbody>
                   {preview.sample.map((row) => (
-                    <tr key={row.id} style={{ borderTop: '1px solid #f0f0f0' }}>
+                    <tr key={row.id} style={{ borderTop: '1px solid var(--fo-bg-muted)' }}>
                       <td style={{ padding: 6 }}>
                         <input
                           type="checkbox"
@@ -704,8 +704,8 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
         {confirmOpen && (
           <div
             style={{
-              background: '#fff8e1',
-              border: '1px solid #ffe082',
+              background: 'var(--fo-warning-bg)',
+              border: '1px solid var(--fo-warning-bg)',
               borderRadius: 8,
               padding: 12,
               marginBottom: 12,
@@ -746,7 +746,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
         )}
 
         {run && (
-          <div style={{ border: '1px solid #e0e0e0', borderRadius: 8, padding: 12 }}>
+          <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, padding: 12 }}>
             <div style={{ fontWeight: 600, marginBottom: 6 }}>
               Status: {run.status}
             </div>
@@ -772,10 +772,10 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                 marginBottom: 10,
               }}
             >
-              <div style={{ width: `${pct}%`, height: '100%', background: '#1565c0' }} />
+              <div style={{ width: `${pct}%`, height: '100%', background: 'var(--fo-info)' }} />
             </div>
             {run.errorMessage && (
-              <div style={{ fontSize: 12, color: '#c62828', marginBottom: 8 }}>{run.errorMessage}</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-danger)', marginBottom: 8 }}>{run.errorMessage}</div>
             )}
             {(run.status === 'RUNNING' ||
               run.status === 'PENDING' ||

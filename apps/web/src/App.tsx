@@ -326,7 +326,7 @@ export default function App() {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--fo-bg-app)', padding: 16 }}>
         <div style={{ textAlign: 'center', padding: 48, maxWidth: 460 }}>
-          <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#fce4ec', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 28 }}>&#128274;</div>
+          <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--fo-danger-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 28 }}>&var(--fo-success);</div>
           <h2 style={{ margin: '0 0 10px', fontSize: 22, fontWeight: 700 }}>Access Restricted</h2>
           <p style={{ color: 'var(--fo-text-secondary)', margin: '0 0 8px', fontSize: 15, lineHeight: 1.6 }}>Your email address is not authorized for ForgeOps Inbox.</p>
           <p style={{ color: 'var(--fo-text-muted)', margin: '0 0 28px', fontSize: 14, lineHeight: 1.5 }}>This is a private application. Contact your administrator for access.</p>
@@ -372,8 +372,8 @@ export default function App() {
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 10,
                 padding: '12px 28px', fontSize: 15, fontWeight: 500,
-                border: '1px solid #dadce0', borderRadius: 6,
-                background: 'var(--fo-bg-card)', color: '#3c4043',
+                border: '1px solid var(--fo-border)', borderRadius: 6,
+                background: 'var(--fo-bg-card)', color: 'var(--fo-text-secondary)',
                 textDecoration: 'none', cursor: 'pointer',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                 transition: 'box-shadow 0.2s, background 0.2s',
@@ -389,8 +389,8 @@ export default function App() {
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 10,
                   padding: '12px 28px', fontSize: 15, fontWeight: 500,
-                  border: '1px solid #dadce0', borderRadius: 6,
-                  background: 'var(--fo-bg-card)', color: '#3c4043',
+                  border: '1px solid var(--fo-border)', borderRadius: 6,
+                  background: 'var(--fo-bg-card)', color: 'var(--fo-text-secondary)',
                   textDecoration: 'none', cursor: 'pointer',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                   transition: 'box-shadow 0.2s, background 0.2s',
@@ -402,7 +402,7 @@ export default function App() {
               </a>
             )}
           </div>
-          <p style={{ color: '#bbb', margin: '20px 0 0', fontSize: 12 }}>Private access only. Contact your administrator for an invite.</p>
+          <p style={{ color: 'var(--fo-text-muted)', margin: '20px 0 0', fontSize: 12 }}>Private access only. Contact your administrator for an invite.</p>
         </div>
       </div>
     )
@@ -416,7 +416,7 @@ export default function App() {
   // --- Zero workspaces ---
   if (session.memberships.length === 0 && !session.user?.isPlatformAdmin) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#f7f7f8', padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--fo-bg-app)', padding: 16 }}>
         <div style={{ textAlign: 'center', padding: 48, maxWidth: 480 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 700 }}>Access Approved</h2>
           <p style={{ color: 'var(--fo-text-secondary)', margin: '0 0 8px', fontSize: 15, lineHeight: 1.5 }}>Your account has been approved, but you haven't been assigned to a workspace yet.</p>
@@ -645,7 +645,7 @@ export default function App() {
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
-                  color: '#9aa3b2',
+                  color: 'var(--fo-text-muted)',
                   border: '1px solid rgba(154,163,178,0.45)',
                   borderRadius: 3,
                   padding: '1px 5px',
@@ -666,14 +666,14 @@ export default function App() {
             <select
               value={workspaceId}
               onChange={e => { setWorkspaceId(e.target.value); setConnectionId('') }}
-              style={{ width: '100%', padding: '6px 8px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 4, fontSize: 12, background: 'rgba(255,255,255,0.08)', color: '#dde', cursor: 'pointer' }}
+              style={{ width: '100%', padding: '6px 8px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 4, fontSize: 12, background: 'rgba(255,255,255,0.08)', color: 'var(--fo-border)', cursor: 'pointer' }}
             >
               {session.memberships.map(m => (
                 <option key={m.workspace.id} value={m.workspace.id} style={{ color: 'var(--fo-text-primary)' }}>{m.workspace.name}</option>
               ))}
             </select>
           ) : (
-            <div style={{ fontSize: 12, color: '#99a', padding: '4px 0', fontWeight: 500 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', padding: '4px 0', fontWeight: 500 }}>
               {currentWorkspace?.workspace.name ?? 'Workspace'}
             </div>
           )}
@@ -717,7 +717,7 @@ export default function App() {
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             style={{
               width: '100%', padding: '6px 0', background: 'none', border: 'none',
-              color: '#667', fontSize: 14, cursor: 'pointer', display: 'flex',
+              color: 'var(--fo-text-muted)', fontSize: 14, cursor: 'pointer', display: 'flex',
               alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 4,
             }}
           >
@@ -731,7 +731,7 @@ export default function App() {
         {(!effectiveCollapsed || forDrawer) && (
           <>
             <div className="user-email">{session.user?.email}</div>
-            {isPlatformAdmin && <div style={{ fontSize: 9, color: '#5c7cfa', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1 }}>Platform Admin</div>}
+            {isPlatformAdmin && <div style={{ fontSize: 9, color: 'var(--fo-accent)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1 }}>Platform Admin</div>}
           </>
         )}
         <button onClick={handleSignOut} style={effectiveCollapsed && !forDrawer ? { padding: '3px 6px', fontSize: 10 } : undefined}>
@@ -790,7 +790,7 @@ export default function App() {
         {/* Phone top bar */}
         {isPhone ? (
           <header className="mobile-header" style={{
-            height: 52, padding: '0 12px', background: 'var(--fo-bg-card)', borderBottom: '1px solid #e5e5e5',
+            height: 52, padding: '0 12px', background: 'var(--fo-bg-card)', borderBottom: '1px solid var(--fo-border)',
             display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
           }}>
             <button
@@ -810,7 +810,7 @@ export default function App() {
               {PAGE_TITLES[page]}
             </span>
             <span style={{
-              width: 32, height: 32, borderRadius: '50%', background: '#e0e7ff', color: '#4338ca',
+              width: 32, height: 32, borderRadius: '50%', background: 'var(--fo-accent-soft)', color: 'var(--fo-accent)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 13, fontWeight: 600, flexShrink: 0,
             }}>
@@ -830,7 +830,7 @@ export default function App() {
                 <select
                   value={connectionId}
                   onChange={e => setConnectionId(e.target.value)}
-                  style={{ padding: '4px 8px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 12, background: 'var(--fo-bg-card)' }}
+                  style={{ padding: '4px 8px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 12, background: 'var(--fo-bg-card)' }}
                 >
                   {showAllMailboxesOption && (
                     <option value={ALL_MAILBOXES_CONNECTION_ID}>All Mailboxes</option>
@@ -862,11 +862,11 @@ export default function App() {
 
         {/* Phone-only topbar extras (connection selector) */}
         {isPhone && connections.length > 0 && ['inbox', 'tasks', 'review', 'message-detail'].includes(page) && (
-          <div style={{ padding: '6px 12px', background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #eee', display: 'flex', gap: 8, alignItems: 'center' }}>
+          <div style={{ padding: '6px 12px', background: 'var(--fo-bg-subtle)', borderBottom: '1px solid var(--fo-border-subtle)', display: 'flex', gap: 8, alignItems: 'center' }}>
             <select
               value={connectionId}
               onChange={e => setConnectionId(e.target.value)}
-              style={{ flex: 1, padding: '6px 8px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 12, background: 'var(--fo-bg-card)' }}
+              style={{ flex: 1, padding: '6px 8px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, fontSize: 12, background: 'var(--fo-bg-card)' }}
             >
               {showAllMailboxesOption && (
                 <option value={ALL_MAILBOXES_CONNECTION_ID}>All Mailboxes</option>
@@ -886,8 +886,8 @@ export default function App() {
             <div style={{
               padding: '10px 16px', marginBottom: 16, borderRadius: 6, fontSize: 14,
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-              background: connectionNotice.type === 'success' ? '#e6f4ea' : '#fce4ec',
-              border: `1px solid ${connectionNotice.type === 'success' ? '#a8d5a2' : '#e8a09a'}`
+              background: connectionNotice.type === 'success' ? 'var(--fo-success-bg)' : 'var(--fo-danger-bg)',
+              border: `1px solid ${connectionNotice.type === 'success' ? 'var(--fo-success-bg)' : 'var(--fo-danger-bg)'}`
             }}>
               <span>{connectionNotice.message}</span>
               <button onClick={() => setConnectionNotice(null)} style={{ background: 'none', border: 'none', fontSize: 18, cursor: 'pointer' }}>&times;</button>
@@ -896,7 +896,7 @@ export default function App() {
 
           {needsConnection && (
             <div className="empty-state">
-              <div className="empty-icon">&#128233;</div>
+              <div className="empty-icon">&var(--fo-success);</div>
               <h3>No inbox connected</h3>
               <p>Connect a Gmail or Outlook inbox from the Workspace page to start syncing.</p>
               <button className="btn btn-primary" onClick={() => navigate('workspace')}>Go to Workspace</button>
@@ -1109,7 +1109,7 @@ export default function App() {
       {/* Compose modal — centered */}
       {showCompose && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 1000,
+          position: 'fixed', inset: 0, background: 'var(--fo-bg-overlay)', zIndex: 1000,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           padding: isPhone ? 0 : 24
         }}>

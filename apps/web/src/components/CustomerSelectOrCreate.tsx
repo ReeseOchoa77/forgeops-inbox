@@ -162,11 +162,11 @@ export function CustomerSelectOrCreate({
             flex: 1,
             minWidth: 0,
             padding: '8px 10px',
-            border: '1px solid #d0d5dd',
+            border: '1px solid var(--fo-border-strong)',
             borderRadius: 6,
             fontSize: 13,
             boxSizing: 'border-box',
-            background: disabled ? 'var(--fo-bg-subtle)' : '#fff',
+            background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
           }}
         />
         {allowClear && (value.customerId || query) && !disabled && (
@@ -176,7 +176,7 @@ export function CustomerSelectOrCreate({
             disabled={creating}
             aria-label="Clear customer"
             style={{
-              border: '1px solid #d0d5dd',
+              border: '1px solid var(--fo-border-strong)',
               background: 'var(--fo-bg-card)',
               borderRadius: 6,
               padding: '6px 10px',
@@ -205,7 +205,7 @@ export function CustomerSelectOrCreate({
             maxHeight: 240,
             overflow: 'auto',
             background: 'var(--fo-bg-card)',
-            border: '1px solid #e5e7eb',
+            border: '1px solid var(--fo-border)',
             borderRadius: 8,
             boxShadow: '0 10px 24px rgba(15,23,42,0.12)',
           }}
@@ -256,7 +256,7 @@ export function CustomerSelectOrCreate({
                 ...optionStyle,
                 fontWeight: 600,
                 color: 'var(--fo-text-brand)',
-                borderTop: filtered.length || preferredExisting ? '1px solid #f3f4f6' : undefined,
+                borderTop: filtered.length || preferredExisting ? '1px solid var(--fo-bg-nested)' : undefined,
               }}
             >
               {creating ? 'Creating…' : `+ Create “${query.trim()}”`}
@@ -271,7 +271,7 @@ export function CustomerSelectOrCreate({
       )}
 
       {error && (
-        <div role="alert" style={{ color: '#b42318', fontSize: 12, marginTop: 4 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 12, marginTop: 4 }}>
           {error}
         </div>
       )}

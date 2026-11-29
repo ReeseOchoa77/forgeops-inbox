@@ -94,13 +94,13 @@ interface Props {
 type Tab = JobCrmTab
 
 const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  LEAD: { bg: '#e9ecef', color: '#495057' },
-  BIDDING: { bg: '#dbeafe', color: '#1d4ed8' },
-  AWARDED: { bg: '#ede9fe', color: '#7c3aed' },
-  ACTIVE: { bg: '#dcfce7', color: '#16a34a' },
-  ON_HOLD: { bg: '#fef9c3', color: '#a16207' },
-  COMPLETE: { bg: '#ccfbf1', color: '#0d9488' },
-  ARCHIVED: { bg: '#e9ecef', color: 'var(--fo-text-secondary)' },
+  LEAD: { bg: 'var(--fo-bg-muted)', color: 'var(--fo-text-secondary)' },
+  BIDDING: { bg: 'var(--fo-info-bg)', color: 'var(--fo-info)' },
+  AWARDED: { bg: 'var(--fo-accent-soft)', color: 'var(--fo-accent)' },
+  ACTIVE: { bg: 'var(--fo-success-bg)', color: 'var(--fo-success)' },
+  ON_HOLD: { bg: 'var(--fo-warning-bg)', color: 'var(--fo-warning)' },
+  COMPLETE: { bg: 'var(--fo-success-bg)', color: 'var(--fo-success)' },
+  ARCHIVED: { bg: 'var(--fo-bg-muted)', color: 'var(--fo-text-secondary)' },
 }
 
 const STATUSES = ['BIDDING', 'ACTIVE', 'ON_HOLD', 'COMPLETE']
@@ -159,7 +159,7 @@ function LibraryImageThumb({
       onClick={onOpen}
       title={`Preview ${filename}`}
       style={{
-        padding: 0, border: border ?? '1px solid #e5e7eb', borderRadius: 6, overflow: 'hidden',
+        padding: 0, border: border ?? '1px solid var(--fo-border)', borderRadius: 6, overflow: 'hidden',
         background: 'var(--fo-bg-muted)', cursor: 'pointer', height: 140, width: '100%',
       }}
     >
@@ -192,14 +192,14 @@ function adjustImageCounts(
 }
 
 const thumbFallbackStyle: React.CSSProperties = {
-  height: 140, width: '100%', borderRadius: 6, background: 'var(--fo-bg-subtle)', border: '1px solid #e5e7eb',
+  height: 140, width: '100%', borderRadius: 6, background: 'var(--fo-bg-subtle)', border: '1px solid var(--fo-border)',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
-  fontSize: 13, fontWeight: 700, color: '#475569', cursor: 'pointer', fontFamily: 'inherit',
+  fontSize: 13, fontWeight: 700, color: 'var(--fo-text-secondary)', cursor: 'pointer', fontFamily: 'inherit',
 }
 
 function Card({ title, children, style: s }: { title?: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, ...s }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, ...s }}>
       {title && <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.5 }}>{title}</div>}
       {children}
     </div>
@@ -208,19 +208,19 @@ function Card({ title, children, style: s }: { title?: string; children: React.R
 
 function PartyCard({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: '12px 14px' }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: '12px 14px' }}>
       <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>{label}</div>
-      <div style={{ fontSize: 14, fontWeight: 600, color: '#111' }}>{value}</div>
+      <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--fo-text-primary)' }}>{value}</div>
     </div>
   )
 }
 
 function MetricCard({ label, value, hint, accent }: { label: string; value: string | number; hint?: string; accent?: string }) {
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 14, textAlign: 'center' }}>
-      <div style={{ fontSize: 22, fontWeight: 700, color: accent ?? '#111' }}>{value}</div>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 14, textAlign: 'center' }}>
+      <div style={{ fontSize: 22, fontWeight: 700, color: accent ?? 'var(--fo-text-primary)' }}>{value}</div>
       <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4 }}>{label}</div>
-      {hint && <div style={{ fontSize: 11, color: '#dc2626', marginTop: 2 }}>{hint}</div>}
+      {hint && <div style={{ fontSize: 11, color: 'var(--fo-danger)', marginTop: 2 }}>{hint}</div>}
     </div>
   )
 }
@@ -1081,12 +1081,12 @@ export function JobDetailView({
             <button
               type="button"
               onClick={() => void handleRemoveFromBidding()}
-              style={{ fontSize: 12, padding: '4px 10px', borderRadius: 6, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+              style={{ fontSize: 12, padding: '4px 10px', borderRadius: 6, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
             >
               Remove from Bidding
             </button>
           )}
-          {job.archivedAt && <span style={{ fontSize: 11, color: '#dc2626', fontWeight: 500 }}>ARCHIVED</span>}
+          {job.archivedAt && <span style={{ fontSize: 11, color: 'var(--fo-danger)', fontWeight: 500 }}>ARCHIVED</span>}
           {refreshing && <span style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>Updating…</span>}
         </div>
         <div style={{ marginTop: 10, display: 'flex', gap: isPhone ? 10 : 20, flexWrap: 'wrap', fontSize: 13, color: 'var(--fo-text-primary)' }}>
@@ -1161,7 +1161,7 @@ export function JobDetailView({
       </div>
 
       {/* Tabs — lifecycle-aware strip */}
-      <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid #e5e7eb', marginBottom: 20, overflowX: 'auto', WebkitOverflowScrolling: 'touch' as never, flexShrink: 0 }}>
+      <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid var(--fo-border)', marginBottom: 20, overflowX: 'auto', WebkitOverflowScrolling: 'touch' as never, flexShrink: 0 }}>
         {visibleTabs.map((t) => (
           <button
             key={t.key}
@@ -1170,8 +1170,8 @@ export function JobDetailView({
             style={{
               padding: isPhone ? '10px 12px' : '10px 16px', border: 'none', background: 'none', cursor: 'pointer',
               fontSize: 13, fontWeight: tab === t.key ? 600 : 400,
-              color: tab === t.key ? '#1a1a2e' : 'var(--fo-text-secondary)',
-              borderBottom: tab === t.key ? '2px solid #1a1a2e' : '2px solid transparent',
+              color: tab === t.key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-secondary)',
+              borderBottom: tab === t.key ? '2px solid var(--fo-btn-primary-bg)' : '2px solid transparent',
               marginBottom: -1, whiteSpace: 'nowrap', flexShrink: 0,
             }}
           >
@@ -1201,7 +1201,7 @@ export function JobDetailView({
               label="Open Tasks"
               value={job.openTaskCount.toLocaleString('en-US')}
               hint={job.overdueTaskCount > 0 ? `${job.overdueTaskCount} overdue` : undefined}
-              accent={job.openTaskCount > 0 ? '#2563eb' : undefined}
+              accent={job.openTaskCount > 0 ? 'var(--fo-info)' : undefined}
             />
             {bidding ? (
               <MetricCard
@@ -1212,7 +1212,7 @@ export function JobDetailView({
                     ? `${job.rfqSummary?.outstandingCount} outstanding`
                     : undefined
                 }
-                accent={(job.rfqSummary?.outstandingCount ?? 0) > 0 ? '#b45309' : undefined}
+                accent={(job.rfqSummary?.outstandingCount ?? 0) > 0 ? 'var(--fo-warning)' : undefined}
               />
             ) : (
               <MetricCard
@@ -1223,8 +1223,8 @@ export function JobDetailView({
           </div>
 
           {attentionItems.length > 0 && (
-            <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #fecaca', borderRadius: 8, padding: 16, marginBottom: 12 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#991b1b', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
+            <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-danger-bg)', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-danger)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
                 Needs attention ({attentionItems.length})
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -1235,12 +1235,12 @@ export function JobDetailView({
                     onClick={() => setTab(item.tab)}
                     style={{
                       textAlign: 'left',
-                      background: item.tone === 'danger' ? '#fef2f2' : '#fffbeb',
-                      border: '1px solid #f3f4f6',
+                      background: item.tone === 'danger' ? 'var(--fo-danger-bg)' : 'var(--fo-warning-bg)',
+                      border: '1px solid var(--fo-bg-nested)',
                       borderRadius: 6,
                       padding: '8px 10px',
                       fontSize: 13,
-                      color: item.tone === 'danger' ? '#b91c1c' : '#92400e',
+                      color: item.tone === 'danger' ? 'var(--fo-danger)' : 'var(--fo-warning)',
                       fontWeight: 600,
                       cursor: 'pointer',
                     }}
@@ -1253,7 +1253,7 @@ export function JobDetailView({
           )}
 
           {(job.description || job.externalRef || job.notes || bidding) && (
-            <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+            <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginBottom: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
                 {bidding ? 'Bid information' : 'Project summary'}
               </div>
@@ -1272,7 +1272,7 @@ export function JobDetailView({
               )}
               {job.externalRef && (
                 <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: job.notes ? 6 : 0 }}>
-                  External ref: <strong style={{ color: '#111' }}>{job.externalRef}</strong>
+                  External ref: <strong style={{ color: 'var(--fo-text-primary)' }}>{job.externalRef}</strong>
                 </div>
               )}
               {job.notes && (
@@ -1285,12 +1285,12 @@ export function JobDetailView({
 
           {bidding ? (
             <>
-              <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+              <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                   <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
                     Bid scope
                   </div>
-                  <button type="button" onClick={() => setTab('scope')} style={{ fontSize: 12, background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', padding: 0 }}>
+                  <button type="button" onClick={() => setTab('scope')} style={{ fontSize: 12, background: 'none', border: 'none', color: 'var(--fo-info)', cursor: 'pointer', padding: 0 }}>
                     Open Scope →
                   </button>
                 </div>
@@ -1369,7 +1369,7 @@ export function JobDetailView({
       {tab === 'scope' && (
         <div>
           {bidding && (
-            <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 8, padding: 12, marginBottom: 12, fontSize: 13, color: '#1e3a8a' }}>
+            <div style={{ background: 'var(--fo-info-bg)', border: '1px solid var(--fo-info-bg)', borderRadius: 8, padding: 12, marginBottom: 12, fontSize: 13, color: 'var(--fo-info)' }}>
               <strong>Bid scope</strong> — organize what you are pricing (Structural Steel, Stairs, Rails, Joists/Deck, …).
               Fabrication production items stay available after the Job becomes Active; award does not auto-convert bid scope.
             </div>
@@ -1461,7 +1461,7 @@ export function JobDetailView({
               placeholder="Search emails..."
               value={emailSearch}
               onChange={e => setEmailSearch(e.target.value)}
-              style={{ flex: 1, minWidth: 180, padding: '7px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }}
+              style={{ flex: 1, minWidth: 180, padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }}
             />
           </div>
           {emailTotal > 0 && (
@@ -1476,7 +1476,7 @@ export function JobDetailView({
               <div
                 ref={emailScrollRef}
                 style={{
-                  border: '1px solid #e5e7eb',
+                  border: '1px solid var(--fo-border)',
                   borderRadius: 8,
                   maxHeight: isPhone ? '62vh' : 'min(640px, calc(100vh - 280px))',
                   overflowY: 'auto',
@@ -1494,7 +1494,7 @@ export function JobDetailView({
                     onClick={() => openThread(email.id, email.inboxConnectionId)}
                     style={{
                       padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12,
-                      borderBottom: i < filteredEmails.length - 1 ? '1px solid #f0f0f0' : undefined,
+                      borderBottom: i < filteredEmails.length - 1 ? '1px solid var(--fo-bg-muted)' : undefined,
                       cursor: onOpenMessage ? 'pointer' : 'default',
                     }}
                     onMouseOver={e => { if (onOpenMessage) e.currentTarget.style.background = 'var(--fo-bg-subtle)' }}
@@ -1511,8 +1511,8 @@ export function JobDetailView({
                     {email.jobAssignmentSource && (
                       <span style={{
                         padding: '2px 8px', borderRadius: 10, fontSize: 10, fontWeight: 600,
-                        background: email.jobAssignmentIsManual ? '#dbeafe' : 'var(--fo-bg-muted)',
-                        color: email.jobAssignmentIsManual ? '#1d4ed8' : 'var(--fo-text-secondary)'
+                        background: email.jobAssignmentIsManual ? 'var(--fo-info-bg)' : 'var(--fo-bg-muted)',
+                        color: email.jobAssignmentIsManual ? 'var(--fo-info)' : 'var(--fo-text-secondary)'
                       }}>
                         {email.jobAssignmentSource}
                       </span>
@@ -1521,21 +1521,21 @@ export function JobDetailView({
                       <div style={{ display: 'flex', gap: 4 }} onClick={e => e.stopPropagation()}>
                         <button
                           onClick={() => { setShowMoveModal(email.id); setMoveJobId('') }}
-                          style={{ background: 'none', border: '1px solid #d0d5dd', borderRadius: 4, cursor: 'pointer', fontSize: 11, color: 'var(--fo-text-secondary)', padding: '3px 8px' }}
+                          style={{ background: 'none', border: '1px solid var(--fo-border-strong)', borderRadius: 4, cursor: 'pointer', fontSize: 11, color: 'var(--fo-text-secondary)', padding: '3px 8px' }}
                           title="Move to another job"
                         >
                           Move
                         </button>
                         <button
                           onClick={() => handleRemoveEmail(email.id)}
-                          style={{ background: 'none', border: '1px solid #d0d5dd', borderRadius: 4, cursor: 'pointer', fontSize: 11, color: 'var(--fo-text-secondary)', padding: '3px 8px' }}
+                          style={{ background: 'none', border: '1px solid var(--fo-border-strong)', borderRadius: 4, cursor: 'pointer', fontSize: 11, color: 'var(--fo-text-secondary)', padding: '3px 8px' }}
                           title="Unassign this email. It stays in ForgeOps."
                         >
                           Remove
                         </button>
                         <button
                           onClick={() => void handleDeleteEmail(email.id)}
-                          style={{ background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4, cursor: 'pointer', fontSize: 11, color: '#c62828', padding: '3px 8px', fontWeight: 600 }}
+                          style={{ background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4, cursor: 'pointer', fontSize: 11, color: 'var(--fo-danger)', padding: '3px 8px', fontWeight: 600 }}
                           title="Delete this email from ForgeOps. The job and Outlook message stay."
                         >
                           Delete
@@ -1561,7 +1561,7 @@ export function JobDetailView({
                   value={moveJobId}
                   onChange={e => setMoveJobId(e.target.value)}
                   disabled={jobsLookupLoading}
-                  style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, marginBottom: 14 }}
+                  style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, marginBottom: 14 }}
                 >
                   <option value="">
                     {jobsLookupLoading ? 'Loading jobs…' : 'Select target job...'}
@@ -1573,8 +1573,8 @@ export function JobDetailView({
                   ))}
                 </select>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                  <button onClick={() => setShowMoveModal(null)} style={{ padding: '6px 14px', border: '1px solid #d0d5dd', borderRadius: 5, background: 'var(--fo-bg-card)', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
-                  <button onClick={() => handleMoveEmail(showMoveModal)} disabled={!moveJobId} style={{ padding: '6px 14px', background: '#1a1a2e', color: '#fff', border: 'none', borderRadius: 5, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: moveJobId ? 1 : 0.5 }}>Move</button>
+                  <button onClick={() => setShowMoveModal(null)} style={{ padding: '6px 14px', border: '1px solid var(--fo-border-strong)', borderRadius: 5, background: 'var(--fo-bg-card)', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
+                  <button onClick={() => handleMoveEmail(showMoveModal)} disabled={!moveJobId} style={{ padding: '6px 14px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 5, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: moveJobId ? 1 : 0.5 }}>Move</button>
                 </div>
               </div>
             </div>
@@ -1675,7 +1675,7 @@ export function JobDetailView({
           )}
           {!tasksLoading && tasksError && (
             <div style={{ textAlign: 'center', padding: 48 }}>
-              <div style={{ color: '#c62828', marginBottom: 8 }}>{tasksError}</div>
+              <div style={{ color: 'var(--fo-danger)', marginBottom: 8 }}>{tasksError}</div>
               <button
                 type="button"
                 onClick={() => setTaskSender((s) => `${s}`)}
@@ -1690,7 +1690,7 @@ export function JobDetailView({
             </div>
           )}
           {!tasksLoading && !tasksError && tasks.length > 0 && (
-            <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
+            <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, overflow: 'hidden' }}>
               {tasks.map((task) => (
                 <TaskListRow
                   key={task.id}
@@ -1721,21 +1721,21 @@ export function JobDetailView({
               onClick={() => loadJobFiles(null)}
               style={{
                 background: 'none', border: 'none', padding: 0, fontSize: 13, fontWeight: currentFolderId ? 500 : 700,
-                color: currentFolderId ? '#1565c0' : '#111', cursor: 'pointer',
+                color: currentFolderId ? 'var(--fo-info)' : 'var(--fo-text-primary)', cursor: 'pointer',
               }}
             >
               Job files
             </button>
             {folderBreadcrumb.map(crumb => (
               <span key={crumb.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
-                <span style={{ color: '#d1d5db' }}>/</span>
+                <span style={{ color: 'var(--fo-border-strong)' }}>/</span>
                 <button
                   type="button"
                   onClick={() => loadJobFiles(crumb.id)}
                   style={{
                     background: 'none', border: 'none', padding: 0, cursor: 'pointer',
                     fontWeight: currentFolderId === crumb.id ? 700 : 500,
-                    color: currentFolderId === crumb.id ? '#111' : '#1565c0',
+                    color: currentFolderId === crumb.id ? 'var(--fo-text-primary)' : 'var(--fo-info)',
                   }}
                 >
                   {crumb.name}
@@ -1750,7 +1750,7 @@ export function JobDetailView({
                   disabled={fileBusy}
                   onClick={() => setShowNewFolder(v => !v)}
                   style={{
-                    padding: '6px 12px', borderRadius: 6, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)',
+                    padding: '6px 12px', borderRadius: 6, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)',
                     fontSize: 12, fontWeight: 600, cursor: fileBusy ? 'not-allowed' : 'pointer',
                   }}
                 >
@@ -1761,8 +1761,8 @@ export function JobDetailView({
                   disabled={fileBusy}
                   onClick={() => fileInputRef.current?.click()}
                   style={{
-                    padding: '6px 12px', borderRadius: 6, border: '1px solid #1a1a2e', background: '#1a1a2e',
-                    color: '#fff', fontSize: 12, fontWeight: 600, cursor: fileBusy ? 'not-allowed' : 'pointer',
+                    padding: '6px 12px', borderRadius: 6, border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)',
+                    color: 'var(--fo-text-on-solid)', fontSize: 12, fontWeight: 600, cursor: fileBusy ? 'not-allowed' : 'pointer',
                   }}
                 >
                   Upload
@@ -1792,14 +1792,14 @@ export function JobDetailView({
                 placeholder="Folder name"
                 autoFocus
                 onKeyDown={e => { if (e.key === 'Enter') void handleCreateFolder() }}
-                style={{ flex: 1, minWidth: 180, padding: '7px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }}
+                style={{ flex: 1, minWidth: 180, padding: '7px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }}
               />
               <button
                 type="button"
                 disabled={fileBusy || !newFolderName.trim()}
                 onClick={() => void handleCreateFolder()}
                 style={{
-                  padding: '7px 14px', borderRadius: 6, border: 'none', background: '#1565c0', color: '#fff',
+                  padding: '7px 14px', borderRadius: 6, border: 'none', background: 'var(--fo-info)', color: 'var(--fo-text-on-solid)',
                   fontSize: 12, fontWeight: 600, cursor: fileBusy || !newFolderName.trim() ? 'not-allowed' : 'pointer',
                 }}
               >
@@ -1808,7 +1808,7 @@ export function JobDetailView({
               <button
                 type="button"
                 onClick={() => { setShowNewFolder(false); setNewFolderName('') }}
-                style={{ padding: '7px 12px', borderRadius: 6, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', fontSize: 12, cursor: 'pointer' }}
+                style={{ padding: '7px 12px', borderRadius: 6, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', fontSize: 12, cursor: 'pointer' }}
               >
                 Cancel
               </button>
@@ -1816,7 +1816,7 @@ export function JobDetailView({
           )}
 
           {fileError && (
-            <div style={{ marginBottom: 12, padding: '8px 12px', borderRadius: 6, background: '#fce4ec', color: '#c62828', fontSize: 13 }}>
+            <div style={{ marginBottom: 12, padding: '8px 12px', borderRadius: 6, background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', fontSize: 13 }}>
               {fileError}
             </div>
           )}
@@ -1825,7 +1825,7 @@ export function JobDetailView({
             <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading files…</div>
           ) : (
             <>
-              <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden', marginBottom: 20 }}>
+              <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, overflow: 'hidden', marginBottom: 20 }}>
                 {fileFolders.length === 0 && jobFiles.length === 0 ? (
                   <div style={{ padding: 36, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>
                     {canEdit
@@ -1839,7 +1839,7 @@ export function JobDetailView({
                         key={folder.id}
                         style={{
                           padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12,
-                          borderBottom: (i < fileFolders.length - 1 || jobFiles.length > 0) ? '1px solid #f0f0f0' : undefined,
+                          borderBottom: (i < fileFolders.length - 1 || jobFiles.length > 0) ? '1px solid var(--fo-bg-muted)' : undefined,
                           cursor: 'pointer',
                         }}
                         onClick={() => void loadJobFiles(folder.id)}
@@ -1860,8 +1860,8 @@ export function JobDetailView({
                             disabled={fileBusy}
                             onClick={e => { e.stopPropagation(); void handleDeleteFolder(folder.id, folder.name) }}
                             style={{
-                              background: 'none', border: '1px solid #e5e7eb', borderRadius: 4, fontSize: 11,
-                              color: '#b91c1c', padding: '3px 8px', cursor: fileBusy ? 'not-allowed' : 'pointer',
+                              background: 'none', border: '1px solid var(--fo-border)', borderRadius: 4, fontSize: 11,
+                              color: 'var(--fo-danger)', padding: '3px 8px', cursor: fileBusy ? 'not-allowed' : 'pointer',
                             }}
                           >
                             Delete
@@ -1874,7 +1874,7 @@ export function JobDetailView({
                         key={file.id}
                         style={{
                           padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12,
-                          borderBottom: i < jobFiles.length - 1 ? '1px solid #f0f0f0' : undefined,
+                          borderBottom: i < jobFiles.length - 1 ? '1px solid var(--fo-bg-muted)' : undefined,
                         }}
                       >
                         <span style={{ fontSize: 18, width: 24, textAlign: 'center' }}>📄</span>
@@ -1917,8 +1917,8 @@ export function JobDetailView({
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{
-                              fontSize: 11, color: '#1565c0', textDecoration: 'none', fontWeight: 600,
-                              padding: '3px 8px', border: '1px solid #1565c0', borderRadius: 4,
+                              fontSize: 11, color: 'var(--fo-info)', textDecoration: 'none', fontWeight: 600,
+                              padding: '3px 8px', border: '1px solid var(--fo-info)', borderRadius: 4,
                             }}
                           >
                             Download
@@ -1930,7 +1930,7 @@ export function JobDetailView({
                             disabled={fileBusy}
                             onClick={() => void handleMoveFileToRoot(file.id)}
                             style={{
-                              background: 'none', border: '1px solid #e5e7eb', borderRadius: 4, fontSize: 11,
+                              background: 'none', border: '1px solid var(--fo-border)', borderRadius: 4, fontSize: 11,
                               color: 'var(--fo-text-secondary)', padding: '3px 8px', cursor: fileBusy ? 'not-allowed' : 'pointer',
                             }}
                             title="Move to job root"
@@ -1944,8 +1944,8 @@ export function JobDetailView({
                             disabled={fileBusy}
                             onClick={() => void handleDeleteFile(file.id, file.filename)}
                             style={{
-                              background: 'none', border: '1px solid #e5e7eb', borderRadius: 4, fontSize: 11,
-                              color: '#b91c1c', padding: '3px 8px', cursor: fileBusy ? 'not-allowed' : 'pointer',
+                              background: 'none', border: '1px solid var(--fo-border)', borderRadius: 4, fontSize: 11,
+                              color: 'var(--fo-danger)', padding: '3px 8px', cursor: fileBusy ? 'not-allowed' : 'pointer',
                             }}
                           >
                             Delete
@@ -1977,9 +1977,9 @@ export function JobDetailView({
                         }}
                         style={{
                           padding: '3px 10px', fontSize: 11, fontWeight: 500, borderRadius: 12,
-                          border: fileTypeFilter === key ? '1px solid #1a1a2e' : '1px solid #ddd',
-                          background: fileTypeFilter === key ? '#1a1a2e' : '#fff',
-                          color: fileTypeFilter === key ? '#fff' : 'var(--fo-text-secondary)', cursor: 'pointer',
+                          border: fileTypeFilter === key ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                          background: fileTypeFilter === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                          color: fileTypeFilter === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)', cursor: 'pointer',
                         }}
                       >
                         {label}
@@ -1988,7 +1988,7 @@ export function JobDetailView({
                     <select
                       value={docCategory}
                       onChange={(e) => setDocCategory(e.target.value as typeof docCategory)}
-                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid #ddd' }}
+                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid var(--fo-border)' }}
                     >
                       <option value="ALL">All document types</option>
                       <option value="DRAWINGS">Drawings / Specs</option>
@@ -2004,7 +2004,7 @@ export function JobDetailView({
                     <select
                       value={controlState}
                       onChange={(e) => setControlState(e.target.value as typeof controlState)}
-                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid #ddd' }}
+                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid var(--fo-border)' }}
                     >
                       <option value="ALL">All versions</option>
                       <option value="CURRENT">Current</option>
@@ -2015,7 +2015,7 @@ export function JobDetailView({
                       value={docSearch}
                       onChange={(e) => setDocSearch(e.target.value)}
                       placeholder="Search filename, number, title…"
-                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid #ddd', minWidth: 160 }}
+                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid var(--fo-border)', minWidth: 160 }}
                     />
                     <span style={{ flex: 1 }} />
                     <button
@@ -2023,9 +2023,9 @@ export function JobDetailView({
                       onClick={() => setImageReviewMode((v) => !v)}
                       style={{
                         padding: '3px 10px', fontSize: 11, fontWeight: 600, borderRadius: 6,
-                        border: imageReviewMode ? '1px solid #1a1a2e' : '1px solid #ddd',
-                        background: imageReviewMode ? '#1a1a2e' : '#fff',
-                        color: imageReviewMode ? '#fff' : 'var(--fo-text-secondary)', cursor: 'pointer',
+                        border: imageReviewMode ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                        background: imageReviewMode ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                        color: imageReviewMode ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)', cursor: 'pointer',
                       }}
                     >
                       {imageReviewMode ? 'Review on' : 'Review images'}
@@ -2033,7 +2033,7 @@ export function JobDetailView({
                     <select
                       value={fileSort}
                       onChange={(e) => setFileSort(e.target.value as typeof fileSort)}
-                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid #ddd' }}
+                      style={{ padding: '3px 8px', fontSize: 11, borderRadius: 6, border: '1px solid var(--fo-border)' }}
                     >
                       <option value="newest">Newest first</option>
                       <option value="oldest">Oldest first</option>
@@ -2058,8 +2058,8 @@ export function JobDetailView({
                           onClick={() => setImageRelevanceFilter(key)}
                           style={{
                             padding: '2px 8px', fontSize: 11, fontWeight: 500, borderRadius: 10,
-                            border: imageRelevanceFilter === key ? '1px solid #9ca3af' : '1px solid #e5e7eb',
-                            background: imageRelevanceFilter === key ? 'var(--fo-bg-muted)' : '#fff',
+                            border: imageRelevanceFilter === key ? '1px solid var(--fo-text-muted)' : '1px solid var(--fo-border)',
+                            background: imageRelevanceFilter === key ? 'var(--fo-bg-muted)' : 'var(--fo-text-on-solid)',
                             color: 'var(--fo-text-secondary)', cursor: 'pointer',
                           }}
                         >
@@ -2124,13 +2124,13 @@ export function JobDetailView({
                           <div
                             key={`${file.sourceType}-${file.id}`}
                             style={{
-                              border: showRelevanceChrome ? imageCardBorder(relevance) : '1px solid #e5e7eb',
+                              border: showRelevanceChrome ? imageCardBorder(relevance) : '1px solid var(--fo-border)',
                               borderRadius: 8,
                               padding: 10,
                               display: 'flex',
                               flexDirection: 'column',
                               gap: 8,
-                              background: showRelevanceChrome ? imageCardBackground(relevance) : '#fff',
+                              background: showRelevanceChrome ? imageCardBackground(relevance) : 'var(--fo-text-on-solid)',
                             }}
                           >
                             {thumbUrl ? (
@@ -2139,9 +2139,9 @@ export function JobDetailView({
                                 filename={file.filename}
                                 onOpen={openPreview}
                                 border={showRelevanceChrome && relevance?.relevance === 'NOISE'
-                                  ? '2px solid #f5b5b5'
+                                  ? '2px solid var(--fo-danger-bg)'
                                   : showRelevanceChrome && relevance?.relevance === 'UNCERTAIN'
-                                    ? '2px solid #d1d5db'
+                                    ? '2px solid var(--fo-border-strong)'
                                     : undefined}
                               />
                             ) : previewable ? (
@@ -2150,9 +2150,9 @@ export function JobDetailView({
                                 onClick={openPreview}
                                 title="Preview"
                                 style={{
-                                  height: 140, borderRadius: 6, background: 'var(--fo-bg-subtle)', border: '1px solid #e5e7eb',
+                                  height: 140, borderRadius: 6, background: 'var(--fo-bg-subtle)', border: '1px solid var(--fo-border)',
                                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                  fontSize: 13, fontWeight: 700, color: '#475569', cursor: 'pointer',
+                                  fontSize: 13, fontWeight: 700, color: 'var(--fo-text-secondary)', cursor: 'pointer',
                                   fontFamily: 'inherit',
                                 }}
                               >
@@ -2162,7 +2162,7 @@ export function JobDetailView({
                               <div style={{
                                 height: 72, borderRadius: 6, background: 'var(--fo-bg-subtle)',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                fontSize: 28, color: '#94a3b8',
+                                fontSize: 28, color: 'var(--fo-text-secondary)',
                               }}>
                                 {file.extension || 'FILE'}
                               </div>
@@ -2268,7 +2268,7 @@ export function JobDetailView({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
-                                  fontSize: 11, color: '#1565c0', fontWeight: 600, textDecoration: 'none',
+                                  fontSize: 11, color: 'var(--fo-info)', fontWeight: 600, textDecoration: 'none',
                                 }}
                               >
                                 Download
@@ -2332,12 +2332,12 @@ export function JobDetailView({
                   <div
                     key={entry.id}
                     style={{
-                      padding: '12px 0', borderBottom: i < activity.length - 1 ? '1px solid #f0f0f0' : undefined,
+                      padding: '12px 0', borderBottom: i < activity.length - 1 ? '1px solid var(--fo-bg-muted)' : undefined,
                       display: 'flex', gap: 12, alignItems: 'flex-start'
                     }}
                   >
                     <span style={{
-                      width: 8, height: 8, borderRadius: '50%', background: '#c7d2fe',
+                      width: 8, height: 8, borderRadius: '50%', background: 'var(--fo-info-bg)',
                       marginTop: 6, flexShrink: 0
                     }} />
                     <div style={{ flex: 1 }}>
@@ -2357,7 +2357,7 @@ export function JobDetailView({
                                 background: 'none',
                                 border: 'none',
                                 padding: 0,
-                                color: '#1565c0',
+                                color: 'var(--fo-info)',
                                 fontWeight: 600,
                                 cursor: 'pointer',
                                 fontSize: 13,
@@ -2375,9 +2375,9 @@ export function JobDetailView({
               </div>
               {activityTotalPages > 1 && (
                 <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12 }}>
-                  <button disabled={activityPage <= 1} onClick={() => setActivityPage(p => p - 1)} style={{ padding: '4px 10px', border: '1px solid #d0d5dd', borderRadius: 4, background: 'var(--fo-bg-card)', cursor: activityPage > 1 ? 'pointer' : 'not-allowed', opacity: activityPage <= 1 ? 0.5 : 1 }}>Prev</button>
+                  <button disabled={activityPage <= 1} onClick={() => setActivityPage(p => p - 1)} style={{ padding: '4px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, background: 'var(--fo-bg-card)', cursor: activityPage > 1 ? 'pointer' : 'not-allowed', opacity: activityPage <= 1 ? 0.5 : 1 }}>Prev</button>
                   <span style={{ fontSize: 12, alignSelf: 'center', color: 'var(--fo-text-secondary)' }}>Page {activityPage} of {activityTotalPages}</span>
-                  <button disabled={activityPage >= activityTotalPages} onClick={() => setActivityPage(p => p + 1)} style={{ padding: '4px 10px', border: '1px solid #d0d5dd', borderRadius: 4, background: 'var(--fo-bg-card)', cursor: activityPage < activityTotalPages ? 'pointer' : 'not-allowed', opacity: activityPage >= activityTotalPages ? 0.5 : 1 }}>Next</button>
+                  <button disabled={activityPage >= activityTotalPages} onClick={() => setActivityPage(p => p + 1)} style={{ padding: '4px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 4, background: 'var(--fo-bg-card)', cursor: activityPage < activityTotalPages ? 'pointer' : 'not-allowed', opacity: activityPage >= activityTotalPages ? 0.5 : 1 }}>Next</button>
                 </div>
               )}
             </>
@@ -2393,18 +2393,18 @@ export function JobDetailView({
               <div>
                 <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Name</label>
                 <input value={editName} onChange={e => setEditName(e.target.value)} disabled={!canEdit}
-                  style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                  style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Job Number</label>
                   <input value={editJobNumber} onChange={e => setEditJobNumber(e.target.value)} disabled={!canEdit}
-                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                 </div>
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Status</label>
                   <select value={editStatus} onChange={e => setEditStatus(e.target.value)} disabled={!canEdit}
-                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}>
+                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}>
                     { (STATUSES.includes(editStatus) ? STATUSES : [editStatus, ...STATUSES]).map(s => <option key={s} value={s}>{s.replace('_', ' ')}</option>) }
                   </select>
                 </div>
@@ -2413,20 +2413,20 @@ export function JobDetailView({
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Start Date</label>
                   <input type="date" value={editStartDate} onChange={e => setEditStartDate(e.target.value)} disabled={!canEdit}
-                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                 </div>
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Target Completion</label>
                   <input type="date" value={editTargetDate} onChange={e => setEditTargetDate(e.target.value)} disabled={!canEdit}
-                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                 </div>
               </div>
               <div>
                 <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Bid due</label>
                 <input type="date" value={editBidDue} onChange={e => setEditBidDue(e.target.value)} disabled={!canEdit}
-                  style={{ width: '100%', maxWidth: 240, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                  style={{ width: '100%', maxWidth: 240, padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
               </div>
-              <div style={{ borderTop: '1px solid #e5e7eb', paddingTop: 12, marginTop: 4 }}>
+              <div style={{ borderTop: '1px solid var(--fo-border)', paddingTop: 12, marginTop: 4 }}>
                 <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
                   Project site
                 </div>
@@ -2437,35 +2437,35 @@ export function JobDetailView({
                   <div>
                     <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Site name</label>
                     <input value={editSiteName} onChange={e => setEditSiteName(e.target.value)} disabled={!canEdit} placeholder="Project / site"
-                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                      style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                   </div>
                   <div>
                     <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Address</label>
                     <input value={editSiteAddress1} onChange={e => setEditSiteAddress1(e.target.value)} disabled={!canEdit} placeholder="Address line 1"
-                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, marginBottom: 6 }} />
+                      style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, marginBottom: 6 }} />
                     <input value={editSiteAddress2} onChange={e => setEditSiteAddress2(e.target.value)} disabled={!canEdit} placeholder="Address line 2"
-                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                      style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: isPhone ? '1fr' : '2fr 1fr 1fr', gap: 8 }}>
                     <div>
                       <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>City</label>
                       <input value={editSiteCity} onChange={e => setEditSiteCity(e.target.value)} disabled={!canEdit}
-                        style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                        style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                     </div>
                     <div>
                       <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>State</label>
                       <input value={editSiteState} onChange={e => setEditSiteState(e.target.value)} disabled={!canEdit}
-                        style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                        style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                     </div>
                     <div>
                       <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Postal</label>
                       <input value={editSitePostalCode} onChange={e => setEditSitePostalCode(e.target.value)} disabled={!canEdit}
-                        style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                        style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                     </div>
                   </div>
                 </div>
               </div>
-              <div style={{ borderTop: '1px solid #e5e7eb', paddingTop: 12, marginTop: 4 }}>
+              <div style={{ borderTop: '1px solid var(--fo-border)', paddingTop: 12, marginTop: 4 }}>
                 <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
                   Financial baselines
                 </div>
@@ -2473,12 +2473,12 @@ export function JobDetailView({
                   <div>
                     <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Original Contract Value</label>
                     <input value={editOriginalContractValue} onChange={e => setEditOriginalContractValue(e.target.value)} disabled={!canEdit} placeholder="Unknown"
-                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                      style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                   </div>
                   <div>
                     <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Original Estimated Cost</label>
                     <input value={editOriginalEstimatedCost} onChange={e => setEditOriginalEstimatedCost(e.target.value)} disabled={!canEdit} placeholder="Unknown"
-                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }} />
+                      style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }} />
                   </div>
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 6, lineHeight: 1.4 }}>
@@ -2488,7 +2488,7 @@ export function JobDetailView({
               <div>
                 <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>{TOTAL_COST_DISPLAY_LABEL}</label>
                 <input value={editTotalCost} onChange={e => setEditTotalCost(e.target.value)} disabled={!canEdit} placeholder="Not set"
-                  style={{ width: '100%', maxWidth: 240, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, color: 'var(--fo-text-secondary)' }} />
+                  style={{ width: '100%', maxWidth: 240, padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, color: 'var(--fo-text-secondary)' }} />
                 <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 4, lineHeight: 1.4 }}>
                   Ambiguous historical field — not used in the Financial snapshot.
                 </div>
@@ -2497,7 +2497,7 @@ export function JobDetailView({
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Estimator</label>
                   <select value={editEstimatorId} onChange={e => setEditEstimatorId(e.target.value)} disabled={!canEdit}
-                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}>
+                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}>
                     <option value="">Not assigned</option>
                     {partyMembers.map(member => (
                       <option key={member.id} value={member.id}>{member.name || member.email}</option>
@@ -2507,7 +2507,7 @@ export function JobDetailView({
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Customer</label>
                   <select value={editCustomerId} onChange={e => setEditCustomerId(e.target.value)} disabled={!canEdit}
-                    style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}>
+                    style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}>
                     <option value="">Not assigned</option>
                     {partyCustomers.map(customer => (
                       <option key={customer.id} value={customer.id}>{customer.name}</option>
@@ -2518,7 +2518,7 @@ export function JobDetailView({
               <div>
                 <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Description</label>
                 <textarea value={editDescription} onChange={e => setEditDescription(e.target.value)} disabled={!canEdit} rows={3}
-                  style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, resize: 'vertical' }} />
+                  style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, resize: 'vertical' }} />
                 <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.4 }}>
                   Used to match emails to this job. Matching checks the email subject and body against the job name and any alternate names listed here. Example: Also known as: Nova Academy, NOVA
                 </div>
@@ -2526,15 +2526,15 @@ export function JobDetailView({
               <div>
                 <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Notes</label>
                 <textarea value={editNotes} onChange={e => setEditNotes(e.target.value)} disabled={!canEdit} rows={3}
-                  style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, resize: 'vertical' }} />
+                  style={{ width: '100%', padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, resize: 'vertical' }} />
               </div>
               {canEdit && (
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                   <button onClick={handleSave} disabled={saving}
-                    style={{ padding: '8px 20px', background: '#1a1a2e', color: '#fff', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.6 : 1 }}>
+                    style={{ padding: '8px 20px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.6 : 1 }}>
                     {saving ? 'Saving...' : 'Save Changes'}
                   </button>
-                  {saveError && <span style={{ fontSize: 12, color: '#b42318' }}>{saveError}</span>}
+                  {saveError && <span style={{ fontSize: 12, color: 'var(--fo-danger)' }}>{saveError}</span>}
                 </div>
               )}
             </div>
@@ -2555,10 +2555,10 @@ export function JobDetailView({
             {canEdit && (
               <div style={{ display: 'flex', gap: 8 }}>
                 <input value={newAlias} onChange={e => setNewAlias(e.target.value)} placeholder="Add alias (e.g. job-123@company.com)"
-                  style={{ flex: 1, padding: '6px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }}
+                  style={{ flex: 1, padding: '6px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }}
                   onKeyDown={e => e.key === 'Enter' && handleAddAlias()} />
                 <button onClick={handleAddAlias}
-                  style={{ padding: '6px 14px', background: '#1a1a2e', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ padding: '6px 14px', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', border: 'none', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                   Add
                 </button>
               </div>
@@ -2575,9 +2575,9 @@ export function JobDetailView({
                   <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <span style={{
-                        width: 28, height: 28, borderRadius: '50%', background: '#e0e7ff',
+                        width: 28, height: 28, borderRadius: '50%', background: 'var(--fo-accent-soft)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: 11, fontWeight: 600, color: '#4338ca'
+                        fontSize: 11, fontWeight: 600, color: 'var(--fo-accent)'
                       }}>
                         {(m.name ?? m.email)[0].toUpperCase()}
                       </span>
@@ -2609,8 +2609,8 @@ export function JobDetailView({
                     </div>
                     <button type="button" onClick={handleArchive}
                       style={{
-                        padding: '8px 16px', border: '1px solid #dc2626', borderRadius: 6,
-                        background: job.archivedAt ? '#fff' : '#fef2f2', color: '#dc2626',
+                        padding: '8px 16px', border: '1px solid var(--fo-danger)', borderRadius: 6,
+                        background: job.archivedAt ? 'var(--fo-text-on-solid)' : 'var(--fo-danger-bg)', color: 'var(--fo-danger)',
                         fontSize: 13, fontWeight: 600, cursor: 'pointer'
                       }}>
                       {job.archivedAt ? 'Restore Job' : 'Archive Job'}
@@ -2618,8 +2618,8 @@ export function JobDetailView({
                   </div>
                 )}
                 {canDeleteJob && (
-                  <div style={{ borderTop: canEdit ? '1px solid #fee2e2' : undefined, paddingTop: canEdit ? 14 : 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 650, color: '#991b1b', marginBottom: 6 }}>
+                  <div style={{ borderTop: canEdit ? '1px solid var(--fo-danger-bg)' : undefined, paddingTop: canEdit ? 14 : 0 }}>
+                    <div style={{ fontSize: 13, fontWeight: 650, color: 'var(--fo-danger)', marginBottom: 6 }}>
                       Delete Job
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 10, lineHeight: 1.45 }}>
@@ -2627,15 +2627,15 @@ export function JobDetailView({
                       Vendors, and other shared records are not deleted.
                     </div>
                     {deleteError && (
-                      <div style={{ fontSize: 12, color: '#b42318', marginBottom: 8 }}>{deleteError}</div>
+                      <div style={{ fontSize: 12, color: 'var(--fo-danger)', marginBottom: 8 }}>{deleteError}</div>
                     )}
                     <button
                       type="button"
                       data-testid="job-settings-delete"
                       onClick={handleDeleteJob}
                       style={{
-                        padding: '8px 16px', border: '1px solid #991b1b', borderRadius: 6,
-                        background: '#991b1b', color: '#fff',
+                        padding: '8px 16px', border: '1px solid var(--fo-danger)', borderRadius: 6,
+                        background: 'var(--fo-danger)', color: 'var(--fo-text-on-solid)',
                         fontSize: 13, fontWeight: 600, cursor: 'pointer'
                       }}
                     >

@@ -295,9 +295,9 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
         fontWeight: sub === key ? 700 : 500,
         padding: '6px 12px',
         borderRadius: 6,
-        border: '1px solid #e5e7eb',
-        background: sub === key ? '#1a1a2e' : '#fff',
-        color: sub === key ? '#fff' : 'var(--fo-text-primary)',
+        border: '1px solid var(--fo-border)',
+        background: sub === key ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+        color: sub === key ? 'var(--fo-text-on-solid)' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -314,7 +314,7 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
         {chip('changeOrders', `Change Orders (${changeOrders.length})`)}
       </div>
       {error && (
-        <div style={{ marginBottom: 10, padding: '8px 12px', borderRadius: 6, background: '#fce4ec', color: '#c62828', fontSize: 13 }}>
+        <div style={{ marginBottom: 10, padding: '8px 12px', borderRadius: 6, background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -329,7 +329,7 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
           ) : (
             rfis.map((rfi) => (
               <Row key={rfi.id} isPhone={isPhone}>
-                <strong style={{ color: rfi.overdue ? '#b91c1c' : undefined }}>{rfi.number}</strong>
+                <strong style={{ color: rfi.overdue ? 'var(--fo-danger)' : undefined }}>{rfi.number}</strong>
                 <div>
                   <div style={{ fontWeight: 600 }}>{rfi.subject}</div>
                   <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
@@ -405,9 +405,9 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
                     {ch.changeOrder ? ` · ${ch.changeOrder.number}` : ''}
                   </div>
                   <div style={{ fontSize: 11, marginTop: 2 }}>
-                    Cost: <span style={{ color: ch.costImpact == null ? 'var(--fo-text-muted)' : '#111', fontStyle: ch.costImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.costImpact)}</span>
+                    Cost: <span style={{ color: ch.costImpact == null ? 'var(--fo-text-muted)' : 'var(--fo-text-primary)', fontStyle: ch.costImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.costImpact)}</span>
                     {' · '}
-                    Sell: <span style={{ color: ch.sellImpact == null ? 'var(--fo-text-muted)' : '#111', fontStyle: ch.sellImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.sellImpact)}</span>
+                    Sell: <span style={{ color: ch.sellImpact == null ? 'var(--fo-text-muted)' : 'var(--fo-text-primary)', fontStyle: ch.sellImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.sellImpact)}</span>
                     {ch.scheduleImpactDays != null ? ` · +${ch.scheduleImpactDays}d` : ''}
                   </div>
                 </div>
@@ -642,14 +642,14 @@ function Section({
             onClick={action.onClick}
             style={{
               padding: '6px 12px', fontSize: 12, fontWeight: 600, borderRadius: 6,
-              border: '1px solid #1a1a2e', background: '#1a1a2e', color: '#fff', cursor: 'pointer',
+              border: '1px solid var(--fo-btn-primary-bg)', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)', cursor: 'pointer',
             }}
           >
             {action.label}
           </button>
         )}
       </div>
-      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: '4px 12px' }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: '4px 12px' }}>
         {children}
       </div>
     </div>
@@ -667,7 +667,7 @@ function Row({ children, isPhone }: { children: ReactNode; isPhone: boolean }) {
       gridTemplateColumns: isPhone ? '1fr' : '90px 1fr auto',
       gap: 8,
       padding: '10px 0',
-      borderBottom: '1px solid #f3f4f6',
+      borderBottom: '1px solid var(--fo-bg-nested)',
       alignItems: 'center',
       fontSize: 13,
     }}>
@@ -682,7 +682,7 @@ function Btn({ children, onClick, disabled }: { children: ReactNode; onClick: ()
       type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
+      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
     >
       {children}
     </button>
@@ -702,7 +702,7 @@ export function ChangesOverviewSummary({
     summary.pendingChangeOrderCount === 0
   )
   return (
-    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Project Issues / Changes
@@ -712,7 +712,7 @@ export function ChangesOverviewSummary({
           <button
             type="button"
             onClick={onViewChanges}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)', cursor: 'pointer', color: 'var(--fo-info)', fontWeight: 600 }}
           >
             View Changes
           </button>
@@ -726,7 +726,7 @@ export function ChangesOverviewSummary({
             <div>
               {summary!.openRfiCount} open RFI{summary!.openRfiCount === 1 ? '' : 's'}
               {summary!.overdueRfiCount > 0 && (
-                <span style={{ color: '#b91c1c', fontWeight: 600 }}> · {summary!.overdueRfiCount} overdue</span>
+                <span style={{ color: 'var(--fo-danger)', fontWeight: 600 }}> · {summary!.overdueRfiCount} overdue</span>
               )}
             </div>
           )}

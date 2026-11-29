@@ -158,7 +158,7 @@ function IntelligenceControlCenter({
           canonical Intelligence Registry — metrics appear only when real evaluation data exists.
         </p>
 
-        <div style={{ display: 'flex', gap: 0, borderBottom: '2px solid #e5e5e5', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', gap: 0, borderBottom: '2px solid var(--fo-border)', overflowX: 'auto' }}>
           {INTELLIGENCE_CONTROL_SECTIONS.map((s) => (
             <button
               key={s.id}
@@ -177,7 +177,7 @@ function IntelligenceControlCenter({
             style={{
               display: 'flex',
               gap: 0,
-              borderBottom: '1px solid #e5e7eb',
+              borderBottom: '1px solid var(--fo-border)',
               marginTop: 0,
               overflowX: 'auto',
             }}
@@ -217,7 +217,7 @@ function IntelligenceControlCenter({
         }}
       >
         {error && (
-          <div role="alert" style={{ color: '#b42318', fontSize: 13, marginBottom: 12 }}>
+          <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 12 }}>
             {error}
           </div>
         )}
@@ -562,7 +562,7 @@ function EmailClassificationSection({
                 gap: 8,
                 fontSize: 13,
                 padding: '6px 0',
-                borderBottom: '1px solid #f3f4f6',
+                borderBottom: '1px solid var(--fo-bg-nested)',
               }}
             >
               <code style={{ fontSize: 12 }}>{opt.key}</code>
@@ -716,18 +716,18 @@ function JobMatcherSection({
               key={row.id}
               style={{
                 padding: 12,
-                border: '1px solid #e5e7eb',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 8,
-                background: row.productionDefault ? '#f0fdf4' : '#fff',
+                background: row.productionDefault ? 'var(--fo-success-bg)' : 'var(--fo-text-on-solid)',
               }}
             >
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                 <code style={{ fontSize: 13, fontWeight: 650 }}>{row.label}</code>
                 {row.productionDefault && (
-                  <span style={badge('#dcfce7', '#166534')}>Production</span>
+                  <span style={badge('var(--fo-success-bg)', 'var(--fo-success)')}>Production</span>
                 )}
                 {row.experimental && !row.productionDefault && (
-                  <span style={badge('#fef3c7', '#92400e')}>Experimental</span>
+                  <span style={badge('var(--fo-warning-bg)', 'var(--fo-warning)')}>Experimental</span>
                 )}
               </div>
               <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>id: {row.id}</div>
@@ -921,7 +921,7 @@ function IntelligenceDetail({
     return (
       <div>
         <button type="button" onClick={onBack} style={linkBtn}>← Intelligence</button>
-        <div role="alert" style={{ color: '#b42318', marginTop: 12, fontSize: 13 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', marginTop: 12, fontSize: 13 }}>
           {error ?? 'Intelligence not found'}
         </div>
       </div>
@@ -980,7 +980,7 @@ function IntelligenceDetail({
           {component.purpose}
         </div>
 
-        <div style={{ display: 'flex', gap: 0, borderBottom: '2px solid #e5e5e5', marginTop: 8, overflowX: 'auto' }}>
+        <div style={{ display: 'flex', gap: 0, borderBottom: '2px solid var(--fo-border)', marginTop: 8, overflowX: 'auto' }}>
           {tabs.map((t) => (
             <button
               key={t.key}
@@ -1258,12 +1258,12 @@ function TestSection({
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search subjects…"
-        style={{ width: '100%', maxWidth: 400, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, marginBottom: 8 }}
+        style={{ width: '100%', maxWidth: 400, padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, marginBottom: 8 }}
       />
       <select
         value={selectedId}
         onChange={(e) => setSelectedId(e.target.value)}
-        style={{ width: '100%', maxWidth: 560, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, display: 'block', marginBottom: 10 }}
+        style={{ width: '100%', maxWidth: 560, padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13, display: 'block', marginBottom: 10 }}
       >
         <option value="">Select email…</option>
         {emails.map((e) => (
@@ -1275,7 +1275,7 @@ function TestSection({
       <button type="button" disabled={!selectedId || busy} onClick={() => void run()} style={primaryBtn}>
         {busy ? 'Running…' : 'Run Matcher'}
       </button>
-      {error && <div role="alert" style={{ color: '#b42318', fontSize: 13, marginTop: 8 }}>{error}</div>}
+      {error && <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginTop: 8 }}>{error}</div>}
       {test && (
         <div style={{ marginTop: 16, fontSize: 13 }}>
           <KV label="Decision" value={test.result.decision} />
@@ -1296,7 +1296,7 @@ function TestSection({
           <KV label="Resolving marker" value={test.result.resolvingMarker || '—'} />
           <h3 style={{ ...sectionH, marginTop: 14 }}>Marker trace</h3>
           {(test.result.markerTrace ?? []).map((row) => (
-            <div key={row.marker} style={{ marginBottom: 10, padding: 10, border: '1px solid #e5e7eb', borderRadius: 8 }}>
+            <div key={row.marker} style={{ marginBottom: 10, padding: 10, border: '1px solid var(--fo-border)', borderRadius: 8 }}>
               <div style={{ fontWeight: 650 }}>{row.marker} · {row.status}</div>
               <div style={{ color: 'var(--fo-text-secondary)', fontSize: 12 }}>
                 Candidates: {(row.candidateJobIds ?? []).slice(0, 8).join(', ') || '—'}
@@ -1316,17 +1316,17 @@ function TestSection({
 }
 
 function TypeBadge({ type }: { type: string }) {
-  return <span style={badge('var(--fo-accent-soft)', '#3730a3')}>{intelligenceTypeLabel(type)}</span>
+  return <span style={badge('var(--fo-accent-soft)', 'var(--fo-accent)')}>{intelligenceTypeLabel(type)}</span>
 }
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, [string, string]> = {
-    ACTIVE: ['#dcfce7', '#166534'],
-    FEATURE_GATED: ['#fef3c7', '#92400e'],
-    SHADOW: ['#e0e7ff', '#3730a3'],
-    EVALUATION_ONLY: ['#f3e8ff', '#6b21a8'],
+    ACTIVE: ['var(--fo-success-bg)', 'var(--fo-success)'],
+    FEATURE_GATED: ['var(--fo-warning-bg)', 'var(--fo-warning)'],
+    SHADOW: ['var(--fo-accent-soft)', 'var(--fo-accent)'],
+    EVALUATION_ONLY: ['var(--fo-accent-soft)', 'var(--fo-accent)'],
     LEGACY: ['var(--fo-bg-muted)', 'var(--fo-text-secondary)'],
-    DISABLED: ['#fee2e2', '#991b1b'],
+    DISABLED: ['var(--fo-danger-bg)', 'var(--fo-danger)'],
   }
   const [bg, fg] = colors[status] ?? ['var(--fo-bg-muted)', 'var(--fo-text-primary)']
   return <span style={badge(bg, fg)}>{intelligenceStatusLabel(status)}</span>
@@ -1340,7 +1340,7 @@ function SessionEvalHistoryCard({ result }: { result: JobMatcherEvalResult }) {
     <div
       style={{
         padding: 12,
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         background: 'var(--fo-bg-card)',
       }}
@@ -1405,10 +1405,10 @@ function navTabStyle(active: boolean): CSSProperties {
     padding: '6px 12px',
     fontSize: 12,
     fontWeight: active ? 600 : 400,
-    color: active ? '#1a1a2e' : 'var(--fo-text-muted)',
+    color: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-muted)',
     background: 'none',
     border: 'none',
-    borderBottom: active ? '2px solid #1a1a2e' : '2px solid transparent',
+    borderBottom: active ? '2px solid var(--fo-btn-primary-bg)' : '2px solid transparent',
     marginBottom: -2,
     cursor: 'pointer',
     whiteSpace: 'nowrap',
@@ -1420,10 +1420,10 @@ function subNavTabStyle(active: boolean): CSSProperties {
     padding: '5px 10px',
     fontSize: 11,
     fontWeight: active ? 600 : 400,
-    color: active ? '#1d4ed8' : 'var(--fo-text-secondary)',
+    color: active ? 'var(--fo-info)' : 'var(--fo-text-secondary)',
     background: 'none',
     border: 'none',
-    borderBottom: active ? '2px solid #1d4ed8' : '2px solid transparent',
+    borderBottom: active ? '2px solid var(--fo-info)' : '2px solid transparent',
     marginBottom: -1,
     cursor: 'pointer',
     whiteSpace: 'nowrap',
@@ -1435,7 +1435,7 @@ const cardBtn: CSSProperties = {
   width: '100%',
   textAlign: 'left',
   padding: 14,
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 10,
   background: 'var(--fo-bg-card)',
   cursor: 'pointer',
@@ -1443,14 +1443,14 @@ const cardBtn: CSSProperties = {
 const linkBtn: CSSProperties = {
   border: 'none',
   background: 'none',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   cursor: 'pointer',
   fontSize: 13,
   padding: 0,
 }
 const secondaryBtn: CSSProperties = {
   padding: '6px 12px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   background: 'var(--fo-bg-card)',
   color: 'var(--fo-text-primary)',
@@ -1460,10 +1460,10 @@ const secondaryBtn: CSSProperties = {
 }
 const primaryBtn: CSSProperties = {
   padding: '8px 14px',
-  border: '1px solid #1a1a2e',
+  border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
-  background: '#1a1a2e',
-  color: '#fff',
+  background: 'var(--fo-btn-primary-bg)',
+  color: 'var(--fo-text-on-solid)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',
@@ -1473,7 +1473,7 @@ const preStyle: CSSProperties = {
   margin: '6px 0 0',
   padding: 12,
   background: 'var(--fo-bg-subtle)',
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 8,
   fontSize: 11,
   whiteSpace: 'pre-wrap',

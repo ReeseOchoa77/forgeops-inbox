@@ -136,7 +136,7 @@ export function SubtypeRecommendationReview({
   }
 
   return (
-    <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px dashed #d1d5db' }}>
+    <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px dashed var(--fo-border-strong)' }}>
       <h4 style={h4}>Review &amp; approval</h4>
       <p style={muted}>
         Approve creates a workspace BusinessType + taxonomy revision. It does not reclassify
@@ -237,13 +237,13 @@ export function SubtypeRecommendationReview({
           </div>
           <div>Reclassify historical emails: <strong>no</strong></div>
           {preview.duplicateOf && (
-            <div style={{ color: '#b42318' }}>Duplicate of existing key {preview.duplicateOf}</div>
+            <div style={{ color: 'var(--fo-danger)' }}>Duplicate of existing key {preview.duplicateOf}</div>
           )}
         </div>
       )}
 
-      {error && <div role="alert" style={{ color: '#b42318', fontSize: 13, marginTop: 8 }}>{error}</div>}
-      {message && <div style={{ color: '#166534', fontSize: 13, marginTop: 8 }}>{message}</div>}
+      {error && <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginTop: 8 }}>{error}</div>}
+      {message && <div style={{ color: 'var(--fo-success)', fontSize: 13, marginTop: 8 }}>{message}</div>}
 
       <TaxonomyEvalBlock
         workspaceId={workspaceId}
@@ -339,7 +339,7 @@ function TaxonomyEvalBlock({
       <button type="button" disabled={busy || selected.length === 0} onClick={() => void runEval()} style={secondaryBtn}>
         {busy ? 'Evaluating…' : 'Run comparison'}
       </button>
-      {error && <div role="alert" style={{ color: '#b42318', fontSize: 13, marginTop: 6 }}>{error}</div>}
+      {error && <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginTop: 6 }}>{error}</div>}
       {metrics && <EvalMetricsView metrics={metrics} evalId={evalId} />}
       {history.length > 0 && (
         <div style={{ marginTop: 10, fontSize: 12 }}>
@@ -396,7 +396,7 @@ export function TaxonomyRevisionsPanel({ workspaceId }: { workspaceId: string })
         Sequential workspace taxonomy versions. Rollback deactivates added subtypes without rewriting
         historical classifications.
       </p>
-      {error && <div role="alert" style={{ color: '#b42318', fontSize: 13 }}>{error}</div>}
+      {error && <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13 }}>{error}</div>}
       {revisions.length === 0 ? (
         <p style={muted}>No taxonomy revisions yet.</p>
       ) : (
@@ -545,30 +545,30 @@ const label: CSSProperties = {
 }
 const input: CSSProperties = {
   padding: '7px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   fontWeight: 400,
 }
 const card: CSSProperties = {
   padding: 12,
-  border: '1px solid #e5e7eb',
+  border: '1px solid var(--fo-border)',
   borderRadius: 8,
   background: 'var(--fo-bg-subtle)',
 }
 const primaryBtn: CSSProperties = {
   padding: '7px 12px',
-  border: '1px solid #1a1a2e',
+  border: '1px solid var(--fo-btn-primary-bg)',
   borderRadius: 6,
-  background: '#1a1a2e',
-  color: '#fff',
+  background: 'var(--fo-btn-primary-bg)',
+  color: 'var(--fo-text-on-solid)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',
 }
 const secondaryBtn: CSSProperties = {
   padding: '7px 12px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   background: 'var(--fo-bg-card)',
   color: 'var(--fo-text-primary)',
@@ -579,7 +579,7 @@ const secondaryBtn: CSSProperties = {
 const linkBtn: CSSProperties = {
   border: 'none',
   background: 'none',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   cursor: 'pointer',
   fontSize: 12,
   padding: 0,

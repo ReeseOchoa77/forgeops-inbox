@@ -42,7 +42,7 @@ export function EmailAnalysisView({
           display: 'flex',
           gap: 0,
           marginBottom: 14,
-          borderBottom: '2px solid #e5e5e5',
+          borderBottom: '2px solid var(--fo-border)',
           flexWrap: 'wrap',
         }}
       >
@@ -60,10 +60,10 @@ export function EmailAnalysisView({
               padding: '7px 18px',
               fontSize: 13,
               fontWeight: mode === t.id ? 600 : 400,
-              color: mode === t.id ? '#1a1a2e' : 'var(--fo-text-muted)',
+              color: mode === t.id ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-muted)',
               background: 'none',
               border: 'none',
-              borderBottom: mode === t.id ? '2px solid #1a1a2e' : '2px solid transparent',
+              borderBottom: mode === t.id ? '2px solid var(--fo-btn-primary-bg)' : '2px solid transparent',
               marginBottom: -2,
               cursor: 'pointer',
             }}

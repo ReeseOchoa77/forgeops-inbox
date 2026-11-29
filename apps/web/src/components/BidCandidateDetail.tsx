@@ -230,14 +230,14 @@ export function BidCandidateDetail({
           </>
         )}
         {editing && (
-          <span style={{ fontSize: 12, color: '#b45309' }}>Unsaved changes</span>
+          <span style={{ fontSize: 12, color: 'var(--fo-warning)' }}>Unsaved changes</span>
         )}
         {saveOk && !editing && (
-          <span style={{ fontSize: 12, color: '#2e7d32' }}>Saved</span>
+          <span style={{ fontSize: 12, color: 'var(--fo-success)' }}>Saved</span>
         )}
       </div>
       {saveError && (
-        <div role="alert" style={{ color: '#b42318', fontSize: 13 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13 }}>
           {saveError}
         </div>
       )}
@@ -650,7 +650,7 @@ function EmailsPanel({
             gap: 8,
             alignItems: 'flex-start',
             padding: '8px 0',
-            borderBottom: '1px solid #f3f4f6',
+            borderBottom: '1px solid var(--fo-bg-nested)',
           }}
         >
           <button
@@ -667,7 +667,7 @@ function EmailsPanel({
               cursor: onOpenMessage ? 'pointer' : 'default',
             }}
           >
-            <div style={{ fontSize: 12, fontWeight: 650, color: '#1d4ed8' }}>
+            <div style={{ fontSize: 12, fontWeight: 650, color: 'var(--fo-info)' }}>
               {e.role}
               {e.isPrimary ? ' · primary' : ''}
             </div>
@@ -736,7 +736,7 @@ function EmailsPanel({
                 display: 'flex',
                 gap: 8,
                 padding: '8px 0',
-                borderBottom: '1px solid #f3f4f6',
+                borderBottom: '1px solid var(--fo-bg-nested)',
               }}
             >
               <div style={{ flex: 1 }}>
@@ -760,7 +760,7 @@ function EmailsPanel({
         </div>
       )}
       {error && (
-        <div role="alert" style={{ color: '#b42318', fontSize: 13, marginTop: 8 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginTop: 8 }}>
           {error}
         </div>
       )}
@@ -834,7 +834,7 @@ function QuotesPanel({
       {quotes.map((q, idx) => (
         <div
           key={q.id}
-          style={{ padding: '10px 0', borderBottom: '1px solid #f3f4f6' }}
+          style={{ padding: '10px 0', borderBottom: '1px solid var(--fo-bg-nested)' }}
         >
           {editingId === q.id ? (
             <>
@@ -922,7 +922,7 @@ function QuotesPanel({
         </div>
       ))}
       {error && (
-        <div role="alert" style={{ color: '#b42318', fontSize: 13, marginTop: 8 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginTop: 8 }}>
           {error}
         </div>
       )}
@@ -1005,7 +1005,7 @@ function DocumentsPanel({
             href={api.getStoredAttachmentDownloadUrl(workspaceId, att.id)}
             target="_blank"
             rel="noreferrer"
-            style={{ color: '#1d4ed8', fontWeight: 600, textDecoration: 'none' }}
+            style={{ color: 'var(--fo-info)', fontWeight: 600, textDecoration: 'none' }}
           >
             Open
           </a>
@@ -1041,7 +1041,7 @@ function CandidateScopePanel({
         style={{
           fontSize: 12,
           fontWeight: 650,
-          color: complete ? '#2e7d32' : '#b45309',
+          color: complete ? 'var(--fo-success)' : 'var(--fo-warning)',
           marginBottom: 8,
         }}
       >
@@ -1107,7 +1107,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section
       style={{
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         padding: 14,
         background: 'var(--fo-bg-card)',
@@ -1253,7 +1253,7 @@ function ConvertToJobDialog({
   return (
     <div
       style={{
-        border: '1px solid #bfdbfe',
+        border: '1px solid var(--fo-info-bg)',
         borderRadius: 8,
         padding: 14,
         background: 'var(--fo-bg-subtle)',
@@ -1268,7 +1268,7 @@ function ConvertToJobDialog({
       </div>
       {loading && <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>Loading preview…</div>}
       {error && (
-        <div style={{ color: '#b42318', fontSize: 13, marginBottom: 8 }}>{error}</div>
+        <div style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 8 }}>{error}</div>
       )}
       {!loading && (
         <>
@@ -1429,7 +1429,7 @@ const fieldLabel: CSSProperties = {
 
 const inputStyle: CSSProperties = {
   padding: '8px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   background: 'var(--fo-bg-card)',
@@ -1440,9 +1440,9 @@ const inputStyle: CSSProperties = {
 const primaryBtn: CSSProperties = {
   padding: '8px 12px',
   borderRadius: 6,
-  border: '1px solid #1d4ed8',
-  background: '#1d4ed8',
-  color: '#fff',
+  border: '1px solid var(--fo-info)',
+  background: 'var(--fo-info)',
+  color: 'var(--fo-text-on-solid)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',
@@ -1451,7 +1451,7 @@ const primaryBtn: CSSProperties = {
 const secondaryBtn: CSSProperties = {
   padding: '8px 12px',
   borderRadius: 6,
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   background: 'var(--fo-bg-card)',
   color: 'var(--fo-text-primary)',
   fontSize: 13,
@@ -1463,7 +1463,7 @@ const linkBtn: CSSProperties = {
   padding: 0,
   border: 'none',
   background: 'transparent',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',
@@ -1475,15 +1475,15 @@ const chipStyle: CSSProperties = {
   gap: 4,
   padding: '2px 8px',
   borderRadius: 999,
-  background: '#eff6ff',
-  color: '#1e3a8a',
+  background: 'var(--fo-info-bg)',
+  color: 'var(--fo-info)',
   fontSize: 12,
 }
 
 const chipRemove: CSSProperties = {
   border: 'none',
   background: 'transparent',
-  color: '#1e3a8a',
+  color: 'var(--fo-info)',
   cursor: 'pointer',
   fontSize: 14,
   lineHeight: 1,

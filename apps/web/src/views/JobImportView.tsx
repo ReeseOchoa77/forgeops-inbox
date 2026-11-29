@@ -15,12 +15,12 @@ type RowEdit = {
 
 function statusColor(status: string): { bg: string; color: string } {
   switch (status) {
-    case 'READY': return { bg: '#dcfce7', color: '#166534' }
+    case 'READY': return { bg: 'var(--fo-success-bg)', color: 'var(--fo-success)' }
     case 'EXISTING': return { bg: 'var(--fo-border)', color: 'var(--fo-text-primary)' }
-    case 'CONFLICT': return { bg: '#fee2e2', color: '#991b1b' }
+    case 'CONFLICT': return { bg: 'var(--fo-danger-bg)', color: 'var(--fo-danger)' }
     case 'CUSTOMER_NOT_FOUND':
-    case 'CUSTOMER_AMBIGUOUS': return { bg: '#fef3c7', color: '#92400e' }
-    default: return { bg: '#ffe4e6', color: '#9f1239' }
+    case 'CUSTOMER_AMBIGUOUS': return { bg: 'var(--fo-warning-bg)', color: 'var(--fo-warning)' }
+    default: return { bg: 'var(--fo-danger-bg)', color: 'var(--fo-danger)' }
   }
 }
 
@@ -138,12 +138,12 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ position: 'fixed', inset: 0, background: 'var(--fo-bg-overlay)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{
         width: 'min(1100px, 96vw)', maxHeight: '90vh', background: 'var(--fo-bg-card)', borderRadius: 12,
-        boxShadow: '0 8px 32px rgba(0,0,0,0.2)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
+        boxShadow: 'var(--fo-shadow-lg)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>
-        <div style={{ padding: '14px 18px', borderBottom: '1px solid #e5e5e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--fo-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Import Jobs</h3>
             <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--fo-text-muted)' }}>
@@ -155,13 +155,13 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
 
         <div style={{ padding: 18, overflow: 'auto', flex: 1 }}>
           {error && (
-            <div style={{ marginBottom: 12, padding: '8px 12px', background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 6, fontSize: 13 }}>
+            <div style={{ marginBottom: 12, padding: '8px 12px', background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 6, fontSize: 13 }}>
               {error}
             </div>
           )}
 
           {step === 'upload' && (
-            <div style={{ border: '1px dashed #ccc', borderRadius: 8, padding: 32, textAlign: 'center' }}>
+            <div style={{ border: '1px dashed var(--fo-border-strong)', borderRadius: 8, padding: 32, textAlign: 'center' }}>
               <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--fo-text-secondary)' }}>
                 Columns: Date, Job Number, Job Name, Customer (header aliases supported).
                 Job numbers stay as text (e.g. 2164B). Historical dates map to Job start date.
@@ -184,14 +184,14 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
             <>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 12, fontSize: 13 }}>
                 <span><strong>{preview.summary.total}</strong> rows</span>
-                <span style={{ color: '#166534' }}>{preview.summary.ready} ready</span>
+                <span style={{ color: 'var(--fo-success)' }}>{preview.summary.ready} ready</span>
                 <span style={{ color: 'var(--fo-text-primary)' }}>{preview.summary.existing} existing</span>
-                <span style={{ color: '#991b1b' }}>{preview.summary.conflict} conflict</span>
-                <span style={{ color: '#92400e' }}>{preview.summary.customerReview} customer review</span>
-                <span style={{ color: '#9f1239' }}>{preview.summary.invalid} invalid</span>
+                <span style={{ color: 'var(--fo-danger)' }}>{preview.summary.conflict} conflict</span>
+                <span style={{ color: 'var(--fo-warning)' }}>{preview.summary.customerReview} customer review</span>
+                <span style={{ color: 'var(--fo-danger)' }}>{preview.summary.invalid} invalid</span>
               </div>
               {preview.warnings.length > 0 && (
-                <div style={{ marginBottom: 10, fontSize: 12, color: '#92400e' }}>
+                <div style={{ marginBottom: 10, fontSize: 12, color: 'var(--fo-warning)' }}>
                   {preview.warnings.map((w, i) => <div key={i}>{w}</div>)}
                 </div>
               )}
@@ -200,7 +200,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
                 <button type="button" className="btn btn-sm btn-outline" onClick={() => setAllImportable(false)}>Clear selection</button>
                 <button type="button" className="btn btn-sm btn-outline" onClick={() => setStep('upload')}>Upload different file</button>
               </div>
-              <div style={{ overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 8, maxHeight: '55vh' }}>
+              <div style={{ overflow: 'auto', border: '1px solid var(--fo-border)', borderRadius: 8, maxHeight: '55vh' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 900 }}>
                   <thead>
                     <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left', position: 'sticky', top: 0 }}>
@@ -219,7 +219,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
                       const sc = statusColor(row.status)
                       const blocked = row.status === 'EXISTING' || row.status === 'CONFLICT' || row.status === 'INVALID'
                       return (
-                        <tr key={row.rowIndex} style={{ borderTop: '1px solid #f0f0f0', opacity: blocked && !edit.import ? 0.75 : 1 }}>
+                        <tr key={row.rowIndex} style={{ borderTop: '1px solid var(--fo-bg-muted)', opacity: blocked && !edit.import ? 0.75 : 1 }}>
                           <td style={{ padding: '7px 10px' }}>
                             <input
                               type="checkbox"
@@ -292,7 +292,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
                               {row.status}
                             </span>
                             {row.errors[0] && (
-                              <div style={{ fontSize: 10, color: '#b91c1c', marginTop: 2 }}>{row.errors[0]}</div>
+                              <div style={{ fontSize: 10, color: 'var(--fo-danger)', marginTop: 2 }}>{row.errors[0]}</div>
                             )}
                           </td>
                         </tr>
@@ -313,7 +313,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
                 {' · '}Errors <strong>{result.errorCount}</strong>
               </p>
               {result.errors.length > 0 && (
-                <div style={{ marginTop: 16, textAlign: 'left', maxWidth: 520, marginInline: 'auto', fontSize: 12, color: '#991b1b' }}>
+                <div style={{ marginTop: 16, textAlign: 'left', maxWidth: 520, marginInline: 'auto', fontSize: 12, color: 'var(--fo-danger)' }}>
                   {result.errors.slice(0, 10).map((e, i) => (
                     <div key={i}>Row {e.rowIndex}: {e.error}</div>
                   ))}
@@ -323,7 +323,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
           )}
         </div>
 
-        <div style={{ padding: '12px 18px', borderTop: '1px solid #e5e5e5', display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+        <div style={{ padding: '12px 18px', borderTop: '1px solid var(--fo-border)', display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
           <button type="button" className="btn btn-outline" onClick={onClose} disabled={busy}>
             {step === 'done' ? 'Close' : 'Cancel'}
           </button>

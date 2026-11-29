@@ -106,7 +106,7 @@ export function JobMatcherEvalRestorePanel(props: {
       style={{
         marginTop: 10,
         padding: '10px 12px',
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         borderRadius: 8,
         background: 'var(--fo-bg-card)',
         fontSize: 12,
@@ -167,14 +167,14 @@ export function JobMatcherEvalRestorePanel(props: {
         </button>
       </div>
       {error ? (
-        <div role="alert" style={{ color: '#b91c1c', marginBottom: 6 }}>
+        <div role="alert" style={{ color: 'var(--fo-danger)', marginBottom: 6 }}>
           {error}
         </div>
       ) : null}
       {resultMsg ? (
         <div
           data-testid="job-matcher-restore-result"
-          style={{ color: '#065f46', marginBottom: 6 }}
+          style={{ color: 'var(--fo-success)', marginBottom: 6 }}
         >
           {resultMsg}
         </div>
@@ -237,8 +237,8 @@ export function JobMatcherEvalRestorePanel(props: {
               <div
                 data-testid="job-matcher-restore-confirm"
                 style={{
-                  border: '1px solid #f59e0b',
-                  background: '#fffbeb',
+                  border: '1px solid var(--fo-warning)',
+                  background: 'var(--fo-warning-bg)',
                   borderRadius: 6,
                   padding: 10,
                 }}
@@ -254,7 +254,7 @@ export function JobMatcherEvalRestorePanel(props: {
                     data-testid="job-matcher-restore-confirm-yes"
                     disabled={busy}
                     onClick={() => void runRestore()}
-                    style={{ ...btn, background: '#b45309', color: '#fff', borderColor: '#b45309' }}
+                    style={{ ...btn, background: 'var(--fo-warning)', color: 'var(--fo-text-on-solid)', borderColor: 'var(--fo-warning)' }}
                   >
                     Confirm restore
                   </button>
@@ -288,7 +288,7 @@ export function JobMatcherEvalRestorePanel(props: {
 
 const btn: CSSProperties = {
   padding: '4px 10px',
-  border: '1px solid #d1d5db',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   background: 'var(--fo-bg-card)',
   fontSize: 12,
@@ -298,13 +298,13 @@ const btn: CSSProperties = {
 const th: CSSProperties = {
   textAlign: 'left',
   padding: '3px 6px',
-  borderBottom: '1px solid #e5e7eb',
+  borderBottom: '1px solid var(--fo-border)',
   color: 'var(--fo-text-secondary)',
   fontWeight: 650,
 }
 
 const td: CSSProperties = {
   padding: '3px 6px',
-  borderBottom: '1px solid #f3f4f6',
+  borderBottom: '1px solid var(--fo-bg-nested)',
   verticalAlign: 'top',
 }

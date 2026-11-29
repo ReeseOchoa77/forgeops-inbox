@@ -195,7 +195,7 @@ export function WorkerJobsView(props: {
         </span>
       </div>
       {error && (
-        <div style={{ padding: '8px 12px', marginBottom: 12, background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4, fontSize: 13 }}>
+        <div style={{ padding: '8px 12px', marginBottom: 12, background: 'var(--fo-danger-bg)', border: '1px solid var(--fo-danger-bg)', borderRadius: 4, fontSize: 13 }}>
           {error}
         </div>
       )}
@@ -209,7 +209,7 @@ export function WorkerJobsView(props: {
             ['Paused', summary?.paused],
           ] as const
         ).map(([label, value]) => (
-          <div key={label} style={{ minWidth: 88, padding: '8px 10px', border: '1px solid #e6e6e6', borderRadius: 6 }}>
+          <div key={label} style={{ minWidth: 88, padding: '8px 10px', border: '1px solid var(--fo-border)', borderRadius: 6 }}>
             <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{label}</div>
             <div style={{ fontSize: 18 }}>{value ?? '—'}</div>
           </div>
@@ -246,9 +246,9 @@ export function WorkerJobsView(props: {
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         {(data?.queues ?? []).map((item) => (
-          <div key={item.name} style={{ fontSize: 12, border: '1px solid #eee', borderRadius: 6, padding: '6px 8px' }}>
+          <div key={item.name} style={{ fontSize: 12, border: '1px solid var(--fo-border-subtle)', borderRadius: 6, padding: '6px 8px' }}>
             <strong>{item.displayName}</strong>
-            <span style={{ color: '#777' }}> · {item.counts.active} active · {item.counts.queued} waiting</span>
+            <span style={{ color: 'var(--fo-text-muted)' }}> · {item.counts.active} active · {item.counts.queued} waiting</span>
             <button
               type="button"
               disabled={Boolean(busy)}
@@ -292,9 +292,9 @@ export function WorkerJobsView(props: {
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
           <thead>
-            <tr style={{ textAlign: 'left', color: '#777' }}>
+            <tr style={{ textAlign: 'left', color: 'var(--fo-text-muted)' }}>
               {['Status', 'Job', 'Queue', 'Progress', 'Last progress', 'Resource', 'Queued', 'Started', 'Duration', 'Attempts', 'Actions'].map((col) => (
-                <th key={col} style={{ padding: '6px 8px', borderBottom: '1px solid #eee' }}>{col}</th>
+                <th key={col} style={{ padding: '6px 8px', borderBottom: '1px solid var(--fo-border-subtle)' }}>{col}</th>
               ))}
             </tr>
           </thead>
@@ -303,8 +303,8 @@ export function WorkerJobsView(props: {
               <tr key={`${row.queue}:${row.jobId}`}>
                 <td style={cell}>
                   {row.displayState}
-                  {row.attention === 'INCONSISTENT' && <div style={{ color: '#9b1c1c' }}>STALE / ORPHANED</div>}
-                  {row.attention === 'LONG_RUNNING' && <div style={{ color: '#9a6700' }}>Running a long time</div>}
+                  {row.attention === 'INCONSISTENT' && <div style={{ color: 'var(--fo-danger)' }}>STALE / ORPHANED</div>}
+                  {row.attention === 'LONG_RUNNING' && <div style={{ color: 'var(--fo-warning)' }}>Running a long time</div>}
                   <div style={{ color: 'var(--fo-text-secondary)' }}>App: {row.runState ?? '—'}</div>
                   <div style={{ color: 'var(--fo-text-secondary)' }}>BullMQ: {bullLabel(row)}</div>
                 </td>
@@ -362,7 +362,7 @@ export function WorkerJobsView(props: {
         <button type="button" style={btn} disabled={!data || page * data.pageSize >= data.total} onClick={() => setPage((n) => n + 1)}>Next</button>
       </div>
       {detail && (
-        <div style={{ position: 'fixed', top: 0, right: 0, width: 420, maxWidth: '100%', height: '100%', background: 'var(--fo-bg-card)', borderLeft: '1px solid #ddd', padding: 16, overflow: 'auto', zIndex: 20 }}>
+        <div style={{ position: 'fixed', top: 0, right: 0, width: 420, maxWidth: '100%', height: '100%', background: 'var(--fo-bg-card)', borderLeft: '1px solid var(--fo-border)', padding: 16, overflow: 'auto', zIndex: 20 }}>
           <button type="button" style={btn} onClick={() => setDetail(null)}>Close</button>
           <h3 style={{ fontSize: 16 }}>{detail.job.displayName}</h3>
           <DetailLine label="Job ID" value={detail.job.jobId} />
@@ -384,7 +384,7 @@ export function WorkerJobsView(props: {
           {detail.job.capabilities.cancel && (
             <button
               type="button"
-              style={{ ...btn, color: '#9b1c1c', marginBottom: 8 }}
+              style={{ ...btn, color: 'var(--fo-danger)', marginBottom: 8 }}
               disabled={Boolean(busy)}
               onClick={() => {
                 if (!window.confirm('Abort this job? It stops at the next checkpoint. Mail already saved stays saved.')) return
@@ -401,9 +401,9 @@ export function WorkerJobsView(props: {
               : 'Per-job pause is unavailable. Use Pause queue above to stop new work on a queue.'}
           </p>
           {detail.stack.length > 0 && (
-            <pre style={{ fontSize: 11, whiteSpace: 'pre-wrap', background: '#f7f7f7', padding: 8 }}>{detail.stack.join('\n')}</pre>
+            <pre style={{ fontSize: 11, whiteSpace: 'pre-wrap', background: 'var(--fo-bg-subtle)', padding: 8 }}>{detail.stack.join('\n')}</pre>
           )}
-          <pre style={{ fontSize: 11, whiteSpace: 'pre-wrap', background: '#f7f7f7', padding: 8 }}>{JSON.stringify(detail.payload, null, 2)}</pre>
+          <pre style={{ fontSize: 11, whiteSpace: 'pre-wrap', background: 'var(--fo-bg-subtle)', padding: 8 }}>{JSON.stringify(detail.payload, null, 2)}</pre>
         </div>
       )}
     </div>
@@ -428,14 +428,14 @@ function RowActions(props: {
     <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
       <button
         type="button"
-        style={{ ...btn, ...(primary.label === 'Abort' ? { color: '#9b1c1c' } : {}) }}
+        style={{ ...btn, ...(primary.label === 'Abort' ? { color: 'var(--fo-danger)' } : {}) }}
         disabled={Boolean(props.busy)}
         onClick={primary.run}
       >
         {primary.label}
       </button>
       {row.capabilities.cancel && primary.label !== 'Abort' && (
-        <button type="button" style={{ ...btn, color: '#9b1c1c' }} disabled={Boolean(props.busy)} onClick={props.onCancel}>
+        <button type="button" style={{ ...btn, color: 'var(--fo-danger)' }} disabled={Boolean(props.busy)} onClick={props.onCancel}>
           Abort
         </button>
       )}
@@ -444,7 +444,7 @@ function RowActions(props: {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
           <button type="button" style={btn} onClick={props.onDetails}>Details</button>
           {row.capabilities.remove && (
-            <button type="button" style={{ ...btn, color: '#9b1c1c' }} onClick={props.onRemove}>Remove record</button>
+            <button type="button" style={{ ...btn, color: 'var(--fo-danger)' }} onClick={props.onRemove}>Remove record</button>
           )}
         </div>
       </details>
@@ -463,7 +463,7 @@ function DetailLine(props: { label: string; value: string }) {
 
 const field: CSSProperties = {
   padding: '5px 8px',
-  border: '1px solid #ddd',
+  border: '1px solid var(--fo-border)',
   borderRadius: 4,
   fontSize: 13,
 }
@@ -471,7 +471,7 @@ const field: CSSProperties = {
 const btn: CSSProperties = {
   fontSize: 12,
   padding: '3px 8px',
-  border: '1px solid #ccc',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 4,
   background: 'var(--fo-bg-card)',
   cursor: 'pointer',
@@ -483,11 +483,11 @@ const linkBtn: CSSProperties = {
   marginTop: 4,
   border: 'none',
   padding: 0,
-  color: '#1d4e89',
+  color: 'var(--fo-info)',
 }
 
 const cell: CSSProperties = {
   padding: '8px',
-  borderBottom: '1px solid #f2f2f2',
+  borderBottom: '1px solid var(--fo-bg-muted)',
   verticalAlign: 'top',
 }

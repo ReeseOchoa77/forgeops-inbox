@@ -47,7 +47,7 @@ export function JobTabLoadError({
         alignItems: 'center',
       }}
     >
-      <div style={{ color: '#b91c1c', fontSize: 13 }}>{message}</div>
+      <div style={{ color: 'var(--fo-danger)', fontSize: 13 }}>{message}</div>
       <button
         type="button"
         onClick={onRetry}
@@ -56,7 +56,7 @@ export function JobTabLoadError({
           fontWeight: 600,
           padding: '8px 14px',
           borderRadius: 6,
-          border: '1px solid #d1d5db',
+          border: '1px solid var(--fo-border-strong)',
           background: 'var(--fo-bg-card)',
           color: 'var(--fo-text-primary)',
           cursor: 'pointer',

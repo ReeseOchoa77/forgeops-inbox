@@ -337,7 +337,7 @@ export function EmailJobAssignmentDialog({
     <div
       onClick={onClose}
       style={{
-        position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.35)',
+        position: 'fixed', inset: 0, background: 'var(--fo-bg-overlay)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 40, padding: 16,
       }}
     >
@@ -348,7 +348,7 @@ export function EmailJobAssignmentDialog({
         onClick={(e) => e.stopPropagation()}
         style={{
           width: 'min(480px, 100%)', background: 'var(--fo-bg-card)', borderRadius: 10,
-          border: '1px solid #e5e7eb', padding: 18, boxShadow: '0 16px 40px rgba(15,23,42,0.12)',
+          border: '1px solid var(--fo-border)', padding: 18, boxShadow: 'var(--fo-shadow-lg)',
           maxHeight: 'min(90vh, 720px)', display: 'flex', flexDirection: 'column',
         }}
       >
@@ -365,7 +365,7 @@ export function EmailJobAssignmentDialog({
             {currentJob && (
               <div style={{
                 fontSize: 12, marginBottom: 10, padding: '8px 10px', borderRadius: 6,
-                background: 'var(--fo-bg-subtle)', border: '1px solid #e5e7eb', color: 'var(--fo-text-primary)',
+                background: 'var(--fo-bg-subtle)', border: '1px solid var(--fo-border)', color: 'var(--fo-text-primary)',
               }}>
                 Currently assigned to <strong>{currentJob.name}</strong>
                 {currentJob.jobNumber ? ` (#${currentJob.jobNumber})` : ''}
@@ -379,7 +379,7 @@ export function EmailJobAssignmentDialog({
               data-testid="inbox-create-bid-candidate"
               style={{
                 ...quietButton, width: '100%', textAlign: 'left', marginBottom: 8,
-                fontWeight: 650, color: '#1d4ed8', borderColor: '#bfdbfe', background: '#eff6ff',
+                fontWeight: 650, color: 'var(--fo-info)', borderColor: 'var(--fo-info-bg)', background: 'var(--fo-info-bg)',
               }}
             >
               Create Bid
@@ -391,7 +391,7 @@ export function EmailJobAssignmentDialog({
               data-testid="inbox-assign-bid-candidate"
               style={{
                 ...quietButton, width: '100%', textAlign: 'left', marginBottom: 10,
-                fontWeight: 600, color: '#0f766e', borderColor: '#99f6e4', background: '#f0fdfa',
+                fontWeight: 600, color: 'var(--fo-success)', borderColor: 'var(--fo-success-bg)', background: 'var(--fo-success-bg)',
               }}
             >
               Assign to Job
@@ -408,7 +408,7 @@ export function EmailJobAssignmentDialog({
               />
             </div>
             {assignError && (
-              <div style={{ marginTop: 10, fontSize: 12, color: '#b42318', lineHeight: 1.4 }}>{assignError}</div>
+              <div style={{ marginTop: 10, fontSize: 12, color: 'var(--fo-danger)', lineHeight: 1.4 }}>{assignError}</div>
             )}
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 14 }}>
               <button type="button" onClick={onClose} style={quietButton}>Cancel</button>
@@ -433,7 +433,7 @@ export function EmailJobAssignmentDialog({
               aria-label="Search Bid Candidates"
               style={{ ...fieldStyle, marginBottom: 8 }}
             />
-            <div style={{ flex: 1, minHeight: 120, overflow: 'auto', border: '1px solid #e5e7eb', borderRadius: 6 }}>
+            <div style={{ flex: 1, minHeight: 120, overflow: 'auto', border: '1px solid var(--fo-border)', borderRadius: 6 }}>
               {candidatesLoading && (
                 <div style={{ padding: 12, fontSize: 12, color: 'var(--fo-text-secondary)' }}>Loading…</div>
               )}
@@ -448,7 +448,7 @@ export function EmailJobAssignmentDialog({
                   onClick={() => void handleAssignCandidate(c.id)}
                   style={{
                     display: 'block', width: '100%', textAlign: 'left', padding: '10px 12px',
-                    border: 'none', borderBottom: '1px solid #f3f4f6', background: 'var(--fo-bg-card)',
+                    border: 'none', borderBottom: '1px solid var(--fo-bg-nested)', background: 'var(--fo-bg-card)',
                     cursor: candidateBusy ? 'not-allowed' : 'pointer', fontSize: 13,
                   }}
                 >
@@ -462,7 +462,7 @@ export function EmailJobAssignmentDialog({
               ))}
             </div>
             {candidateError && (
-              <div style={{ marginTop: 10, fontSize: 12, color: '#b42318', lineHeight: 1.4 }}>{candidateError}</div>
+              <div style={{ marginTop: 10, fontSize: 12, color: 'var(--fo-danger)', lineHeight: 1.4 }}>{candidateError}</div>
             )}
             <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 14 }}>
               <button type="button" onClick={onClose} style={quietButton}>Cancel</button>
@@ -485,7 +485,7 @@ export function EmailJobAssignmentDialog({
                 <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>Preparing suggestions…</div>
               )}
               <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
-                Lifecycle: <strong style={{ color: '#1d4ed8' }}>OPEN</strong>
+                Lifecycle: <strong style={{ color: 'var(--fo-info)' }}>OPEN</strong>
               </div>
               <label style={labelStyle}>
                 Project name
@@ -577,7 +577,7 @@ export function EmailJobAssignmentDialog({
             </div>
 
             {createError && (
-              <div style={{ marginTop: 10, fontSize: 12, color: '#b42318', lineHeight: 1.4 }}>{createError}</div>
+              <div style={{ marginTop: 10, fontSize: 12, color: 'var(--fo-danger)', lineHeight: 1.4 }}>{createError}</div>
             )}
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 14 }}>
@@ -601,18 +601,18 @@ export function EmailJobAssignmentDialog({
 
 function primaryButton(busy: boolean): CSSProperties {
   return {
-    padding: '8px 12px', borderRadius: 6, border: 'none', background: '#1a1a2e', color: '#fff',
+    padding: '8px 12px', borderRadius: 6, border: 'none', background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-text-on-solid)',
     fontSize: 13, fontWeight: 600, cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.6 : 1,
   }
 }
 
 const quietButton: CSSProperties = {
-  padding: '8px 12px', borderRadius: 6, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)',
+  padding: '8px 12px', borderRadius: 6, border: '1px solid var(--fo-border-strong)', background: 'var(--fo-bg-card)',
   fontSize: 13, cursor: 'pointer',
 }
 
 const fieldStyle: CSSProperties = {
-  width: '100%', marginTop: 4, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13,
+  width: '100%', marginTop: 4, padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13,
 }
 
 const labelStyle: CSSProperties = { fontSize: 12, color: 'var(--fo-text-primary)', fontWeight: 600 }

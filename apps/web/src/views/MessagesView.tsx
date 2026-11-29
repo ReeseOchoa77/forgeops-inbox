@@ -83,8 +83,8 @@ function EmailOriginTag({ origin }: { origin: MessageSummary['emailOrigin'] }) {
         padding: '1px 6px',
         borderRadius: 10,
         whiteSpace: 'nowrap',
-        background: '#f3e8ff',
-        color: '#6b21a8',
+        background: 'var(--fo-accent-soft)',
+        color: 'var(--fo-accent)',
       }}
     >
       Imported
@@ -154,11 +154,11 @@ function InboxAttachmentsButton({
         onClick={onToggle}
         style={{
           background: open ? 'var(--fo-accent-soft)' : 'none',
-          border: open ? '1px solid #c7d2fe' : '1px solid transparent',
+          border: open ? '1px solid var(--fo-info-bg)' : '1px solid transparent',
           borderRadius: 4,
           cursor: 'pointer',
           fontSize: 13,
-          color: open ? '#4338ca' : 'var(--fo-text-secondary)',
+          color: open ? 'var(--fo-accent)' : 'var(--fo-text-secondary)',
           padding: '2px 5px',
           lineHeight: 1,
           minHeight: 28,
@@ -170,18 +170,18 @@ function InboxAttachmentsButton({
         <div
           style={{
             position: 'absolute', top: '100%', left: 0, zIndex: 30,
-            background: 'var(--fo-bg-card)', border: '1px solid #ddd', borderRadius: 8,
-            boxShadow: '0 6px 18px rgba(0,0,0,0.14)', width: 280, maxHeight: 240,
+            background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8,
+            boxShadow: 'var(--fo-shadow-lg)', width: 280, maxHeight: 240,
             overflowY: 'auto', marginTop: 4,
           }}
           onClick={e => e.stopPropagation()}
         >
-          <div style={{ padding: '8px 10px', fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #f0f0f0' }}>
+          <div style={{ padding: '8px 10px', fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid var(--fo-bg-muted)' }}>
             Attachments
           </div>
           {loading && <div style={{ padding: '12px 10px', fontSize: 12, color: 'var(--fo-text-muted)' }}>Loading…</div>}
           {!loading && error && (
-            <div style={{ padding: '12px 10px', fontSize: 12, color: '#c62828' }}>Failed to load attachments</div>
+            <div style={{ padding: '12px 10px', fontSize: 12, color: 'var(--fo-danger)' }}>Failed to load attachments</div>
           )}
           {!loading && !error && downloadable.length === 0 && (
             <div style={{ padding: '12px 10px', fontSize: 12, color: 'var(--fo-text-muted)' }}>
@@ -193,7 +193,7 @@ function InboxAttachmentsButton({
               key={att.id}
               style={{
                 display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px',
-                borderBottom: '1px solid #f5f5f5', fontSize: 12,
+                borderBottom: '1px solid var(--fo-border-subtle)', fontSize: 12,
               }}
             >
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -238,8 +238,8 @@ function InboxAttachmentsButton({
                     rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
                     style={{
-                      fontSize: 11, color: '#1565c0', textDecoration: 'none', fontWeight: 600,
-                      padding: '3px 8px', border: '1px solid #90caf9', borderRadius: 4, flexShrink: 0,
+                      fontSize: 11, color: 'var(--fo-info)', textDecoration: 'none', fontWeight: 600,
+                      padding: '3px 8px', border: '1px solid var(--fo-info-bg)', borderRadius: 4, flexShrink: 0,
                     }}
                   >
                     Download
@@ -251,7 +251,7 @@ function InboxAttachmentsButton({
                   />
                 </>
               ) : (
-                <span style={{ fontSize: 10, color: '#bbb', flexShrink: 0 }}>Unavailable</span>
+                <span style={{ fontSize: 10, color: 'var(--fo-text-muted)', flexShrink: 0 }}>Unavailable</span>
               )}
             </div>
           ))}
@@ -1062,23 +1062,23 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   const unclassifiedStatusBadge = (m: MessageSummary) => {
     const status = m.classificationStatus
     if (status === 'PENDING') {
-      return { label: 'Pending', bg: '#e3f2fd', color: '#1565c0', title: 'Queued for classification' }
+      return { label: 'Pending', bg: 'var(--fo-info-bg)', color: 'var(--fo-info)', title: 'Queued for classification' }
     }
     if (status === 'PROCESSING') {
-      return { label: 'Processing', bg: '#fff3e0', color: '#ef6c00', title: 'Classification in progress' }
+      return { label: 'Processing', bg: 'var(--fo-warning-bg)', color: 'var(--fo-warning)', title: 'Classification in progress' }
     }
     if (status === 'FAILED') {
       return {
         label: 'Failed',
-        bg: '#ffebee',
-        color: '#c62828',
+        bg: 'var(--fo-danger-bg)',
+        color: 'var(--fo-danger)',
         title: m.classificationError ?? 'Classification failed',
       }
     }
     return {
       label: 'Unclassified',
-      bg: '#fff8e1',
-      color: '#f57f17',
+      bg: 'var(--fo-warning-bg)',
+      color: 'var(--fo-warning)',
       title: 'Waiting for classification, or classify job never ran',
     }
   }
@@ -1118,8 +1118,8 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   const renderPhoneCard = (m: MessageSummary) => {
     const status = autoResponseStatus[m.id] ?? 'idle'
     const cardBg = massDeleteMode
-      ? (m.isRead ? '#fff5f5' : '#ffe8e8')
-      : (m.isPinned ? '#fffde7' : m.isRead ? '#fff' : 'var(--fo-accent-soft)')
+      ? (m.isRead ? 'var(--fo-danger-bg)' : 'var(--fo-danger-bg)')
+      : (m.isPinned ? 'var(--fo-warning-bg)' : m.isRead ? 'var(--fo-text-on-solid)' : 'var(--fo-accent-soft)')
     return (
       <div
         key={m.id}
@@ -1129,9 +1129,9 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         title={massDeleteMode ? 'Click to move to Trash' : undefined}
         style={{
           padding: '12px 16px',
-          borderBottom: '1px solid #f0f0f0',
+          borderBottom: '1px solid var(--fo-bg-muted)',
           background: cardBg,
-          borderLeft: massDeleteMode ? '3px solid #ef5350' : m.isPinned ? '3px solid #f5a623' : 'none',
+          borderLeft: massDeleteMode ? '3px solid var(--fo-danger)' : m.isPinned ? '3px solid var(--fo-warning)' : 'none',
           cursor: 'pointer',
           minHeight: 44,
         }}
@@ -1144,7 +1144,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 onClick={e => { e.stopPropagation(); handlePin(m.id, !!m.isPinned) }}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer', padding: '2px 4px', fontSize: 11,
-                  color: m.isPinned ? '#e09400' : '#d0d0d0', flexShrink: 0, minHeight: 28,
+                  color: m.isPinned ? 'var(--fo-warning)' : 'var(--fo-border-strong)', flexShrink: 0, minHeight: 28,
                   opacity: m.isPinned ? 1 : 0.4, lineHeight: 1,
                 }}
               >●</button>
@@ -1153,7 +1153,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               <div style={{ fontWeight: 700, fontSize: 14 }}>{m.senderName ?? m.senderEmail}</div>
               {m.senderName && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{m.senderEmail}</div>}
               {isAllMailboxes && mailboxEmailFor(m) && (
-                <div style={{ fontSize: 10, color: '#7c6a00', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
+                <div style={{ fontSize: 10, color: 'var(--fo-warning)', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
               )}
             </div>
           </div>
@@ -1211,8 +1211,8 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 fontWeight: 500,
                 padding: '4px 9px',
                 borderRadius: 6,
-                background: '#fff8e1',
-                color: '#f57f17',
+                background: 'var(--fo-warning-bg)',
+                color: 'var(--fo-warning)',
                 whiteSpace: 'nowrap',
               }}
               title="No Classification row yet — EmailMessage.mailboxCategory alone is not trustworthy"
@@ -1246,7 +1246,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
 
         {SHOW_INBOX_SUGGESTED_RESPONSE && showBusinessChrome && m.classification?.priority === 'LOW' && (() => {
           if (status === 'sent') return (
-            <div style={{ marginTop: 6, fontSize: 11, color: '#2e7d32', fontWeight: 600 }}>Sent ✓</div>
+            <div style={{ marginTop: 6, fontSize: 11, color: 'var(--fo-success)', fontWeight: 600 }}>Sent ✓</div>
           )
           if (status === 'sending') return (
             <div style={{ marginTop: 6, fontSize: 11, color: 'var(--fo-text-muted)' }}>Sending...</div>
@@ -1255,9 +1255,9 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', gap: 6 }} onClick={e => e.stopPropagation()}>
               <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)', fontStyle: 'italic' }}>Suggested response</span>
               <button onClick={() => handleAutoResponse(m, true)}
-                style={{ fontSize: 10, padding: '4px 10px', borderRadius: 4, border: '1px solid #4caf50', background: '#e8f5e9', color: '#2e7d32', cursor: 'pointer', fontWeight: 600, minHeight: 28 }}>Yes</button>
+                style={{ fontSize: 10, padding: '4px 10px', borderRadius: 4, border: '1px solid var(--fo-success)', background: 'var(--fo-success-bg)', color: 'var(--fo-success)', cursor: 'pointer', fontWeight: 600, minHeight: 28 }}>Yes</button>
               <button onClick={() => handleAutoResponse(m, false)}
-                style={{ fontSize: 10, padding: '4px 10px', borderRadius: 4, border: '1px solid #ef5350', background: '#ffebee', color: '#c62828', cursor: 'pointer', fontWeight: 600, minHeight: 28 }}>No</button>
+                style={{ fontSize: 10, padding: '4px 10px', borderRadius: 4, border: '1px solid var(--fo-danger)', background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', cursor: 'pointer', fontWeight: 600, minHeight: 28 }}>No</button>
             </div>
           )
         })()}
@@ -1283,7 +1283,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 onClick={() => void handleRetryClassificationOne(m.id)}
                 style={{
                   fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 10,
-                  border: '1px solid #c5cae9', background: '#e8eaf6', color: '#3949ab',
+                  border: '1px solid var(--fo-info-bg)', background: 'var(--fo-accent-soft)', color: 'var(--fo-info)',
                   cursor: reclassifyBusy ? 'not-allowed' : 'pointer', minHeight: 28, opacity: reclassifyBusy ? 0.6 : 1,
                 }}
               >
@@ -1293,7 +1293,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             <span style={{ flex: 1 }} />
             {inboxTab !== 'TRASH' ? (
               <button title="Trash" onClick={() => handleTrash(m.id, false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#bbb', padding: 2, minHeight: 28, fontWeight: 500 }}>✕</button>
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--fo-text-muted)', padding: 2, minHeight: 28, fontWeight: 500 }}>✕</button>
             ) : (
               <button title="Restore" onClick={() => handleTrash(m.id, true)}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--fo-text-muted)', padding: 2, minHeight: 28 }}>{'\u21A9'}</button>
@@ -1306,9 +1306,9 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
 
   const renderTableRow = (m: MessageSummary) => {
     const rowBg = massDeleteMode
-      ? (m.isRead ? '#fff5f5' : '#ffe8e8')
-      : (m.isPinned ? '#fffde7' : m.isRead ? '' : 'var(--fo-accent-soft)')
-    const hoverBg = massDeleteMode ? '#ffebee' : 'var(--fo-bg-hover)'
+      ? (m.isRead ? 'var(--fo-danger-bg)' : 'var(--fo-danger-bg)')
+      : (m.isPinned ? 'var(--fo-warning-bg)' : m.isRead ? '' : 'var(--fo-accent-soft)')
+    const hoverBg = massDeleteMode ? 'var(--fo-danger-bg)' : 'var(--fo-bg-hover)'
     return (
     <tr key={m.id}
       onClick={() => handleMessageActivate(m.id)}
@@ -1316,10 +1316,10 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
       onMouseEnter={() => handleMessagePrefetch(m.id)}
       title={massDeleteMode ? 'Click to move to Trash' : undefined}
       style={{
-        borderBottom: '1px solid #f0f0f0',
+        borderBottom: '1px solid var(--fo-bg-muted)',
         cursor: 'pointer',
         background: rowBg,
-        borderLeft: massDeleteMode ? '3px solid #ef5350' : m.isPinned ? '3px solid #f5a623' : 'none',
+        borderLeft: massDeleteMode ? '3px solid var(--fo-danger)' : m.isPinned ? '3px solid var(--fo-warning)' : 'none',
       }}
       onMouseOver={e => (e.currentTarget.style.background = hoverBg)}
       onMouseOut={e => (e.currentTarget.style.background = rowBg)}>
@@ -1330,7 +1330,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             onClick={() => handlePin(m.id, !!m.isPinned)}
             style={{
               background: 'none', border: 'none', cursor: 'pointer', padding: '2px 4px', fontSize: 10,
-              color: m.isPinned ? '#e09400' : '#d0d0d0', lineHeight: 1,
+              color: m.isPinned ? 'var(--fo-warning)' : 'var(--fo-border-strong)', lineHeight: 1,
               opacity: m.isPinned ? 1 : 0.35,
             }}
           >●</button>
@@ -1338,14 +1338,14 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
       </td>
       {showBusinessChrome && (
         <td style={{ padding: '7px 6px', textAlign: 'center', fontSize: 14 }}>
-          {m.isImportant && <span title="Important" style={{ color: '#f5a623' }}>{'\u2605'}</span>}
+          {m.isImportant && <span title="Important" style={{ color: 'var(--fo-warning)' }}>{'\u2605'}</span>}
         </td>
       )}
       <td style={{ padding: '7px 12px' }}>
         <div style={{ fontWeight: m.isRead ? 500 : 700, fontSize: 13 }}>{m.senderName ?? m.senderEmail}</div>
         {m.senderName && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{m.senderEmail}</div>}
         {isAllMailboxes && mailboxEmailFor(m) && (
-          <div style={{ fontSize: 10, color: '#7c6a00', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
+          <div style={{ fontSize: 10, color: 'var(--fo-warning)', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
         )}
       </td>
       <td style={{ padding: '7px 12px' }}>
@@ -1363,11 +1363,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             />
           )}
         </div>
-        {m.snippet && <div style={{ fontSize: 11, color: '#bbb', marginTop: 1 }}>{m.snippet.slice(0, 60)}</div>}
+        {m.snippet && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 1 }}>{m.snippet.slice(0, 60)}</div>}
         {SHOW_INBOX_SUGGESTED_RESPONSE && showBusinessChrome && m.classification?.priority === 'LOW' && (() => {
           const status = autoResponseStatus[m.id] ?? 'idle'
           if (status === 'sent') return (
-            <div style={{ marginTop: 4, fontSize: 11, color: '#2e7d32', fontWeight: 600 }}>Sent ✓</div>
+            <div style={{ marginTop: 4, fontSize: 11, color: 'var(--fo-success)', fontWeight: 600 }}>Sent ✓</div>
           )
           if (status === 'sending') return (
             <div style={{ marginTop: 4, fontSize: 11, color: 'var(--fo-text-muted)' }}>Sending...</div>
@@ -1376,9 +1376,9 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }} onClick={e => e.stopPropagation()}>
               <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)', fontStyle: 'italic' }}>Suggested response available</span>
               <button onClick={() => handleAutoResponse(m, true)}
-                style={{ fontSize: 10, padding: '2px 8px', borderRadius: 4, border: '1px solid #4caf50', background: '#e8f5e9', color: '#2e7d32', cursor: 'pointer', fontWeight: 600 }}>Yes</button>
+                style={{ fontSize: 10, padding: '2px 8px', borderRadius: 4, border: '1px solid var(--fo-success)', background: 'var(--fo-success-bg)', color: 'var(--fo-success)', cursor: 'pointer', fontWeight: 600 }}>Yes</button>
               <button onClick={() => handleAutoResponse(m, false)}
-                style={{ fontSize: 10, padding: '2px 8px', borderRadius: 4, border: '1px solid #ef5350', background: '#ffebee', color: '#c62828', cursor: 'pointer', fontWeight: 600 }}>No</button>
+                style={{ fontSize: 10, padding: '2px 8px', borderRadius: 4, border: '1px solid var(--fo-danger)', background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', cursor: 'pointer', fontWeight: 600 }}>No</button>
             </div>
           )
         })()}
@@ -1416,8 +1416,8 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 fontWeight: 500,
                 padding: '4px 9px',
                 borderRadius: 6,
-                background: '#fff8e1',
-                color: '#f57f17',
+                background: 'var(--fo-warning-bg)',
+                color: 'var(--fo-warning)',
                 whiteSpace: 'nowrap',
               }}
               title="No Classification row yet"
@@ -1498,7 +1498,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 onClick={() => void handleRetryClassificationOne(m.id)}
                 style={{
                   fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 10,
-                  border: '1px solid #c5cae9', background: '#e8eaf6', color: '#3949ab',
+                  border: '1px solid var(--fo-info-bg)', background: 'var(--fo-accent-soft)', color: 'var(--fo-info)',
                   cursor: reclassifyBusy ? 'not-allowed' : 'pointer', opacity: reclassifyBusy ? 0.6 : 1,
                 }}
               >
@@ -1507,7 +1507,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             )}
             {inboxTab !== 'TRASH' ? (
               <button title="Trash" onClick={() => handleTrash(m.id, false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#bbb', padding: 2, fontWeight: 500 }}>✕</button>
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--fo-text-muted)', padding: 2, fontWeight: 500 }}>✕</button>
             ) : (
               <button title="Restore" onClick={() => handleTrash(m.id, true)}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--fo-text-muted)', padding: 2 }}>{'\u21A9'}</button>
@@ -1542,7 +1542,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               disabled={deletingAllPersonal}
               style={{
                 padding: '5px 12px', fontSize: 12, fontWeight: 500, borderRadius: 5,
-                border: '1px solid #fca5a5', background: 'var(--fo-bg-card)', color: '#dc2626',
+                border: '1px solid var(--fo-danger-bg)', background: 'var(--fo-bg-card)', color: 'var(--fo-danger)',
                 cursor: deletingAllPersonal ? 'not-allowed' : 'pointer',
                 opacity: deletingAllPersonal ? 0.6 : 1, whiteSpace: 'nowrap',
               }}
@@ -1558,7 +1558,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 onClick={() => void handleRetryClassificationBulk('selected')}
                 style={{
                   padding: '5px 10px', fontSize: 12, fontWeight: 500, borderRadius: 5,
-                  border: '1px solid #c5cae9', background: '#e8eaf6', color: '#3949ab',
+                  border: '1px solid var(--fo-info-bg)', background: 'var(--fo-accent-soft)', color: 'var(--fo-info)',
                   cursor: reclassifyBusy || reclassifySelected.size === 0 ? 'not-allowed' : 'pointer',
                   opacity: reclassifyBusy || reclassifySelected.size === 0 ? 0.55 : 1,
                   whiteSpace: 'nowrap',
@@ -1572,7 +1572,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 onClick={() => void handleRetryClassificationBulk('all')}
                 style={{
                   padding: '5px 10px', fontSize: 12, fontWeight: 500, borderRadius: 5,
-                  border: '1px solid #9fa8da', background: 'var(--fo-bg-card)', color: '#303f9f',
+                  border: '1px solid var(--fo-info-bg)', background: 'var(--fo-bg-card)', color: 'var(--fo-info)',
                   cursor: reclassifyBusy ? 'not-allowed' : 'pointer',
                   opacity: reclassifyBusy ? 0.6 : 1,
                   whiteSpace: 'nowrap',
@@ -1590,9 +1590,9 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               onClick={() => setMassDeleteMode(prev => !prev)}
               style={{
                 padding: '5px 10px', fontSize: 14, fontWeight: 600, borderRadius: 5, lineHeight: 1,
-                border: massDeleteMode ? '1px solid #ef5350' : '1px solid #ddd',
-                background: massDeleteMode ? '#ffebee' : '#fff',
-                color: massDeleteMode ? '#c62828' : 'var(--fo-text-muted)',
+                border: massDeleteMode ? '1px solid var(--fo-danger)' : '1px solid var(--fo-border)',
+                background: massDeleteMode ? 'var(--fo-danger-bg)' : 'var(--fo-text-on-solid)',
+                color: massDeleteMode ? 'var(--fo-danger)' : 'var(--fo-text-muted)',
                 cursor: 'pointer', whiteSpace: 'nowrap',
               }}
             >
@@ -1625,11 +1625,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 letterSpacing: '0.01em',
                 borderRadius: 6,
                 border: 'none',
-                background: '#1a1a1a',
-                color: '#fff',
+                background: 'var(--fo-text-primary)',
+                color: 'var(--fo-text-on-solid)',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
-                boxShadow: '0 1px 2px rgba(0,0,0,0.12)',
+                boxShadow: 'var(--fo-shadow)',
                 flexShrink: 0,
               }}
             >
@@ -1644,7 +1644,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
           role="status"
           style={{
             marginBottom: 8, padding: '8px 12px', borderRadius: 6, fontSize: 12, fontWeight: 500,
-            background: '#ffebee', color: '#b71c1c', border: '1px solid #ef9a9a',
+            background: 'var(--fo-danger-bg)', color: 'var(--fo-danger)', border: '1px solid var(--fo-danger-bg)',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
           }}
         >
@@ -1654,7 +1654,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             onClick={() => setMassDeleteMode(false)}
             style={{
               padding: '3px 10px', fontSize: 11, fontWeight: 600, borderRadius: 4,
-              border: '1px solid #ef9a9a', background: 'var(--fo-bg-card)', color: '#c62828', cursor: 'pointer',
+              border: '1px solid var(--fo-danger-bg)', background: 'var(--fo-bg-card)', color: 'var(--fo-danger)', cursor: 'pointer',
             }}
           >
             Done
@@ -1667,7 +1667,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
           role="status"
           style={{
             marginBottom: 8, padding: '8px 12px', borderRadius: 6, fontSize: 12, fontWeight: 500,
-            background: '#e8eaf6', color: '#283593', border: '1px solid #c5cae9',
+            background: 'var(--fo-accent-soft)', color: 'var(--fo-info)', border: '1px solid var(--fo-info-bg)',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
           }}
         >
@@ -1677,7 +1677,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             onClick={() => setReclassifyNotice(null)}
             style={{
               padding: '3px 10px', fontSize: 11, fontWeight: 600, borderRadius: 4,
-              border: '1px solid #c5cae9', background: 'var(--fo-bg-card)', color: '#3949ab', cursor: 'pointer',
+              border: '1px solid var(--fo-info-bg)', background: 'var(--fo-bg-card)', color: 'var(--fo-info)', cursor: 'pointer',
             }}
           >
             Dismiss
@@ -1852,16 +1852,16 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 : 'Emails will appear here after syncing and classification.'}</p>
           </div>
         ) : isPhone ? (
-          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)' }}>
+          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid var(--fo-border)', borderRadius: 6, background: 'var(--fo-bg-card)' }}>
             {filteredMessages.map(renderPhoneCard)}
             {loadingMore && <div style={{ padding: 12, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading more...</div>}
-            {!hasMore && filteredMessages.length > 0 && <div style={{ padding: 10, textAlign: 'center', color: '#ccc', fontSize: 12 }}>End of list</div>}
+            {!hasMore && filteredMessages.length > 0 && <div style={{ padding: 10, textAlign: 'center', color: 'var(--fo-border-strong)', fontSize: 12 }}>End of list</div>}
           </div>
         ) : (
-          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)' }}>
+          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid var(--fo-border)', borderRadius: 6, background: 'var(--fo-bg-card)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0, zIndex: 1 }}>
+                <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid var(--fo-border)', textAlign: 'left', position: 'sticky', top: 0, zIndex: 1 }}>
                   <th style={{ padding: '8px 4px', width: 28 }}></th>
                   {showBusinessChrome && <th style={{ padding: '8px 6px', width: 28 }}></th>}
                   <th style={{ padding: '8px 12px', fontWeight: 600 }}>From</th>
@@ -1886,7 +1886,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               </tbody>
             </table>
             {loadingMore && <div style={{ padding: 12, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading more...</div>}
-            {!hasMore && filteredMessages.length > 0 && <div style={{ padding: 10, textAlign: 'center', color: '#ccc', fontSize: 12 }}>End of list</div>}
+            {!hasMore && filteredMessages.length > 0 && <div style={{ padding: 10, textAlign: 'center', color: 'var(--fo-border-strong)', fontSize: 12 }}>End of list</div>}
           </div>
         )}
       </div>

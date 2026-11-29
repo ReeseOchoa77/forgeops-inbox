@@ -144,7 +144,7 @@ export function JobFabricationScope({
   )
 
   return (
-    <section style={{ marginTop: 20, background: "var(--fo-bg-card)", border: "1px solid #e5e7eb", borderRadius: 8, padding: isPhone ? 12 : 16 }}>
+    <section style={{ marginTop: 20, background: "var(--fo-bg-card)", border: "1px solid var(--fo-border)", borderRadius: 8, padding: isPhone ? 12 : 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12 }}>
         <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "var(--fo-text-primary)" }}>FABRICATION SCOPE</div>
         {canEdit && !adding && (
@@ -176,7 +176,7 @@ export function JobFabricationScope({
       {items.length > 0 && (isPhone ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {items.map((item, index) => (
-            <div key={item.id} style={{ border: "1px solid #f0f0f0", borderRadius: 8, padding: 10 }}>
+            <div key={item.id} style={{ border: "1px solid var(--fo-bg-muted)", borderRadius: 8, padding: 10 }}>
               {editingId === item.id ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {draftFields(editDraft, setEditDraft)}
@@ -208,7 +208,7 @@ export function JobFabricationScope({
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 640 }}>
             <thead>
-              <tr style={{ borderBottom: "1px solid #e5e7eb", textAlign: "left", color: "var(--fo-text-secondary)" }}>
+              <tr style={{ borderBottom: "1px solid var(--fo-border)", textAlign: "left", color: "var(--fo-text-secondary)" }}>
                 <th style={th}>Item</th>
                 <th style={{ ...th, textAlign: "right" }}>Qty</th>
                 <th style={{ ...th, textAlign: "right" }}>Hrs / Piece</th>
@@ -218,7 +218,7 @@ export function JobFabricationScope({
             </thead>
             <tbody>
               {items.map((item, index) => (
-                <tr key={item.id} style={{ borderBottom: "1px solid #f3f4f6" }}>
+                <tr key={item.id} style={{ borderBottom: "1px solid var(--fo-bg-nested)" }}>
                   {editingId === item.id ? (
                     <td colSpan={canEdit ? 5 : 4} style={{ padding: "8px 0" }}>
                       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -264,26 +264,26 @@ export function JobFabricationScope({
           {formatQuantity(pieceCount)} pieces · {formatHoursNumber(hours)} total hrs
         </div>
       )}
-      {error && <div style={{ marginTop: 8, fontSize: 12, color: "#b42318" }}>{error}</div>}
+      {error && <div style={{ marginTop: 8, fontSize: 12, color: "var(--fo-danger)" }}>{error}</div>}
     </section>
   )
 }
 
 const fieldStyle: CSSProperties = {
   padding: "6px 8px",
-  border: "1px solid #d0d5dd",
+  border: "1px solid var(--fo-border-strong)",
   borderRadius: 6,
   fontSize: 13,
   minWidth: 140,
 }
 const th: CSSProperties = { padding: "8px 8px 8px 0", fontWeight: 600, fontSize: 11, letterSpacing: 0.3 }
-const td: CSSProperties = { padding: "8px 8px 8px 0", color: "#111" }
+const td: CSSProperties = { padding: "8px 8px 8px 0", color: "var(--fo-text-primary)" }
 const addButton: CSSProperties = {
   padding: "6px 10px",
   borderRadius: 6,
-  border: "1px solid #1a1a2e",
-  background: "#1a1a2e",
-  color: "#fff",
+  border: "1px solid var(--fo-btn-primary-bg)",
+  background: "var(--fo-btn-primary-bg)",
+  color: "var(--fo-text-on-solid)",
   fontSize: 12,
   fontWeight: 600,
   cursor: "pointer",

@@ -129,13 +129,13 @@ export function RecipientField({
       <label style={{ fontSize: 12, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>{label}</label>
       <div style={{
         display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center',
-        border: '1px solid #ddd', borderRadius: 6, padding: '6px 8px', background: disabled ? '#f7f7f7' : '#fff',
+        border: '1px solid var(--fo-border)', borderRadius: 6, padding: '6px 8px', background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-text-on-solid)',
         position: 'relative', minHeight: 38,
       }}>
         {emails.map((email, i) => (
           <span key={`${email}-${i}`} style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
-            background: 'var(--fo-accent-soft)', color: '#334', borderRadius: 999,
+            background: 'var(--fo-accent-soft)', color: 'var(--fo-text-secondary)', borderRadius: 999,
             padding: '3px 8px', fontSize: 12, fontWeight: 500,
           }}>
             {email}
@@ -143,7 +143,7 @@ export function RecipientField({
               <button
                 type="button"
                 onClick={() => removeAt(i)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#889', padding: 0, lineHeight: 1, fontSize: 14 }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--fo-text-muted)', padding: 0, lineHeight: 1, fontSize: 14 }}
                 aria-label={`Remove ${email}`}
               >&times;</button>
             )}
@@ -167,7 +167,7 @@ export function RecipientField({
         {open && suggestions.length > 0 && (
           <div style={{
             position: 'absolute', left: 0, right: 0, top: '100%', marginTop: 4, zIndex: 20,
-            background: 'var(--fo-bg-card)', border: '1px solid #e5e5e5', borderRadius: 8,
+            background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8,
             boxShadow: '0 8px 24px rgba(0,0,0,0.12)', maxHeight: 220, overflowY: 'auto',
           }}>
             {suggestions.map((s, i) => (
@@ -178,11 +178,11 @@ export function RecipientField({
                 style={{
                   display: 'block', width: '100%', textAlign: 'left',
                   padding: '8px 12px', border: 'none', cursor: 'pointer',
-                  background: i === activeIndex ? '#f3f6ff' : '#fff', fontSize: 13,
+                  background: i === activeIndex ? 'var(--fo-accent-soft)' : 'var(--fo-text-on-solid)', fontSize: 13,
                 }}
               >
                 <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{s.name || s.email}</div>
-                <div style={{ fontSize: 12, color: '#777' }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>
                   {s.email}{s.organization ? ` · ${s.organization}` : ''}
                 </div>
               </button>
@@ -190,7 +190,7 @@ export function RecipientField({
           </div>
         )}
       </div>
-      {error && <div style={{ color: '#c62828', fontSize: 11, marginTop: 4 }}>{error}</div>}
+      {error && <div style={{ color: 'var(--fo-danger)', fontSize: 11, marginTop: 4 }}>{error}</div>}
     </div>
   )
 }

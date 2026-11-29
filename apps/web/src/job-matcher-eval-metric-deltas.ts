@@ -258,8 +258,8 @@ export function areMetricSetsComparable(
 }
 
 export function deltaToneColor(tone: MetricDeltaTone): string {
-  if (tone === 'improve') return '#166534'
-  if (tone === 'regress') return '#991b1b'
+  if (tone === 'improve') return 'var(--fo-success)'
+  if (tone === 'regress') return 'var(--fo-danger)'
   return 'var(--fo-text-secondary)'
 }
 

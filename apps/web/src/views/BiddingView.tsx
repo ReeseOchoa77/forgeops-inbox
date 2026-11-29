@@ -249,7 +249,7 @@ export function BiddingView({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search project or customer"
-            style={{ flex: 1, minWidth: 180, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13 }}
+            style={{ flex: 1, minWidth: 180, padding: '8px 10px', border: '1px solid var(--fo-border-strong)', borderRadius: 6, fontSize: 13 }}
           />
           <select
             value={quoteFilter}
@@ -294,7 +294,7 @@ export function BiddingView({
         />
       )}
       <div style={{ flex: 1, overflow: 'auto', padding: isPhone ? '0 14px 16px' : '0 22px 18px' }}>
-        {error && <div style={{ color: '#b42318', fontSize: 13, marginBottom: 8 }}>{error}</div>}
+        {error && <div style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 8 }}>{error}</div>}
         {loading && rows.length === 0 ? (
           <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13 }}>Loading Active Bids…</div>
         ) : rows.length === 0 ? (
@@ -302,7 +302,7 @@ export function BiddingView({
             No Active Bids yet. Create one manually or run Bidding Analysis under Email Analysis.
           </div>
         ) : (
-          <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden', background: 'var(--fo-bg-card)' }}>
+          <div style={{ border: '1px solid var(--fo-border)', borderRadius: 8, overflow: 'hidden', background: 'var(--fo-bg-card)' }}>
             {!isPhone && (
               <div
                 style={{
@@ -313,7 +313,7 @@ export function BiddingView({
                   fontSize: 11,
                   fontWeight: 650,
                   color: 'var(--fo-text-secondary)',
-                  borderBottom: '1px solid #f3f4f6',
+                  borderBottom: '1px solid var(--fo-bg-nested)',
                   background: 'var(--fo-bg-subtle)',
                 }}
               >
@@ -348,7 +348,7 @@ export function BiddingView({
                     textAlign: 'left',
                     padding: '12px 14px',
                     border: 'none',
-                    borderBottom: '1px solid #f3f4f6',
+                    borderBottom: '1px solid var(--fo-bg-nested)',
                     background: isQuoted ? quotedCandidateRowStyle.background : 'var(--fo-bg-card)',
                     borderLeft: isQuoted
                       ? quotedCandidateRowStyle.borderLeft
@@ -386,7 +386,7 @@ export function BiddingView({
                     </div>
                   )}
                   {!isPhone && (
-                    <div style={{ fontSize: 13, color: dueLabel.past ? '#b42318' : 'var(--fo-text-primary)', fontWeight: 600 }}>
+                    <div style={{ fontSize: 13, color: dueLabel.past ? 'var(--fo-danger)' : 'var(--fo-text-primary)', fontWeight: 600 }}>
                       {dueLabel.label}
                     </div>
                   )}
@@ -418,7 +418,7 @@ export function BiddingView({
                       {row.scopeSummary || '—'}
                     </div>
                   )}
-                  <div style={{ fontSize: 12, fontWeight: 650, color: '#1d4ed8' }}>
+                  <div style={{ fontSize: 12, fontWeight: 650, color: 'var(--fo-info)' }}>
                     {lifecycleLabel(row.lifecycle)}
                   </div>
                 </button>
@@ -479,7 +479,7 @@ function CreateBidModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(15, 23, 42, 0.35)',
+        background: 'var(--fo-bg-overlay)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -500,9 +500,9 @@ function CreateBidModal({
           width: 'min(400px, 100%)',
           background: 'var(--fo-bg-card)',
           borderRadius: 10,
-          border: '1px solid #e5e7eb',
+          border: '1px solid var(--fo-border)',
           padding: 18,
-          boxShadow: '0 16px 40px rgba(15,23,42,0.12)',
+          boxShadow: 'var(--fo-shadow-lg)',
         }}
       >
         <div
@@ -555,7 +555,7 @@ function CreateBidModal({
           />
         </div>
         {error && (
-          <div role="alert" style={{ color: '#b42318', fontSize: 13, marginBottom: 10 }}>
+          <div role="alert" style={{ color: 'var(--fo-danger)', fontSize: 13, marginBottom: 10 }}>
             {error}
           </div>
         )}
@@ -599,7 +599,7 @@ function SummaryChip({ label, value }: { label: string; value: number }) {
         padding: '6px 10px',
         borderRadius: 8,
         background: 'var(--fo-bg-subtle)',
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--fo-border)',
         minWidth: 88,
       }}
     >
@@ -611,7 +611,7 @@ function SummaryChip({ label, value }: { label: string; value: number }) {
 
 const selectStyle: CSSProperties = {
   padding: '8px 10px',
-  border: '1px solid #d0d5dd',
+  border: '1px solid var(--fo-border-strong)',
   borderRadius: 6,
   fontSize: 13,
   background: 'var(--fo-bg-card)',
@@ -620,9 +620,9 @@ const selectStyle: CSSProperties = {
 const primaryBtn: CSSProperties = {
   padding: '8px 12px',
   borderRadius: 6,
-  border: '1px solid #1d4ed8',
-  background: '#1d4ed8',
-  color: '#fff',
+  border: '1px solid var(--fo-info)',
+  background: 'var(--fo-info)',
+  color: 'var(--fo-text-on-solid)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',
@@ -632,7 +632,7 @@ const linkBtn: CSSProperties = {
   padding: 0,
   border: 'none',
   background: 'transparent',
-  color: '#1d4ed8',
+  color: 'var(--fo-info)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',

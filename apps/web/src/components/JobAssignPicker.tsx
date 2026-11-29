@@ -73,9 +73,9 @@ export function InboxJobTag({
         fontWeight: 600,
         padding: '5px 11px',
         borderRadius: 8,
-        border: assigned ? '1px solid #b2dfdb' : '1px solid #e5e7eb',
-        background: assigned ? '#e0f2f1' : 'var(--fo-bg-muted)',
-        color: assigned ? '#004d40' : 'var(--fo-text-secondary)',
+        border: assigned ? '1px solid var(--fo-success-bg)' : '1px solid var(--fo-border)',
+        background: assigned ? 'var(--fo-success-bg)' : 'var(--fo-bg-muted)',
+        color: assigned ? 'var(--fo-success)' : 'var(--fo-text-secondary)',
         whiteSpace: 'nowrap',
         cursor: disabled ? 'default' : 'pointer',
         maxWidth,
@@ -165,9 +165,9 @@ export function JobAssignPicker({
           left: 0,
           zIndex: 30,
           background: 'var(--fo-bg-card)',
-          border: '1px solid #ddd',
+          border: '1px solid var(--fo-border)',
           borderRadius: 6,
-          boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+          boxShadow: 'var(--fo-shadow-lg)',
           width: 280,
           maxHeight: 280,
           display: 'flex',
@@ -175,7 +175,7 @@ export function JobAssignPicker({
           overflow: 'hidden',
         }
       : {
-          border: '1px solid #e5e7eb',
+          border: '1px solid var(--fo-border)',
           borderRadius: 8,
           background: 'var(--fo-bg-card)',
           maxHeight: 320,
@@ -186,7 +186,7 @@ export function JobAssignPicker({
 
   return (
     <div style={shellStyle} onClick={(e) => e.stopPropagation()}>
-      <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
+      <div style={{ padding: 8, borderBottom: '1px solid var(--fo-bg-muted)' }}>
         <input
           ref={inputRef}
           value={query}
@@ -198,7 +198,7 @@ export function JobAssignPicker({
             boxSizing: 'border-box',
             padding: '6px 8px',
             fontSize: 12,
-            border: '1px solid #ddd',
+            border: '1px solid var(--fo-border)',
             borderRadius: 4,
           }}
           onKeyDown={(e) => {
@@ -217,9 +217,9 @@ export function JobAssignPicker({
             style={{
               padding: '8px 10px',
               fontSize: 11,
-              color: '#c62828',
+              color: 'var(--fo-danger)',
               cursor: disabled ? 'not-allowed' : 'pointer',
-              borderBottom: '1px solid #f0f0f0',
+              borderBottom: '1px solid var(--fo-bg-muted)',
             }}
           >
             {removeLabel ?? 'Remove job'}
@@ -229,7 +229,7 @@ export function JobAssignPicker({
           <div style={{ padding: '10px', fontSize: 11, color: 'var(--fo-text-muted)' }}>Searching…</div>
         )}
         {error && (
-          <div style={{ padding: '10px', fontSize: 11, color: '#c62828' }}>{error}</div>
+          <div style={{ padding: '10px', fontSize: 11, color: 'var(--fo-danger)' }}>{error}</div>
         )}
         {!loading && !error && jobs.length === 0 && (
           <div style={{ padding: '10px', fontSize: 11, color: 'var(--fo-text-muted)' }}>
@@ -251,8 +251,8 @@ export function JobAssignPicker({
               style={{
                 padding: '8px 10px',
                 cursor: disabled ? 'not-allowed' : 'pointer',
-                background: active ? '#e0f2f1' : 'transparent',
-                borderBottom: '1px solid #fafafa',
+                background: active ? 'var(--fo-success-bg)' : 'transparent',
+                borderBottom: '1px solid var(--fo-bg-nested)',
               }}
               onMouseOver={(e) => {
                 if (!active) e.currentTarget.style.background = 'var(--fo-border-subtle)'
@@ -399,9 +399,9 @@ export function JobFilterSelect({
                 padding: '3px 8px',
                 fontSize: 11,
                 borderRadius: 6,
-                border: active ? '1px solid #1a1a2e' : '1px solid #ddd',
-                background: active ? '#1a1a2e' : '#fff',
-                color: active ? '#fff' : '#444',
+                border: active ? '1px solid var(--fo-btn-primary-bg)' : '1px solid var(--fo-border)',
+                background: active ? 'var(--fo-btn-primary-bg)' : 'var(--fo-text-on-solid)',
+                color: active ? 'var(--fo-text-on-solid)' : 'var(--fo-text-secondary)',
                 cursor: 'pointer',
                 maxWidth: 180,
                 overflow: 'hidden',
@@ -421,9 +421,9 @@ export function JobFilterSelect({
             zIndex: 40,
             marginTop: 4,
             background: 'var(--fo-bg-card)',
-            border: '1px solid #ddd',
+            border: '1px solid var(--fo-border)',
             borderRadius: 6,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+            boxShadow: 'var(--fo-shadow-lg)',
             width: 280,
             maxHeight: 300,
             display: 'flex',
@@ -432,7 +432,7 @@ export function JobFilterSelect({
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
+          <div style={{ padding: 8, borderBottom: '1px solid var(--fo-bg-muted)' }}>
             <input
               ref={inputRef}
               value={query}
@@ -443,7 +443,7 @@ export function JobFilterSelect({
                 boxSizing: 'border-box',
                 padding: '6px 8px',
                 fontSize: 12,
-                border: '1px solid #ddd',
+                border: '1px solid var(--fo-border)',
                 borderRadius: 4,
               }}
               onKeyDown={(e) => {
@@ -517,14 +517,14 @@ function JobFilterRow({
       style={{
         padding: '8px 10px',
         cursor: 'pointer',
-        background: active ? '#e8eaf6' : 'transparent',
-        borderBottom: '1px solid #fafafa',
+        background: active ? 'var(--fo-accent-soft)' : 'transparent',
+        borderBottom: '1px solid var(--fo-bg-nested)',
       }}
       onMouseOver={(e) => {
         if (!active) e.currentTarget.style.background = 'var(--fo-border-subtle)'
       }}
       onMouseOut={(e) => {
-        e.currentTarget.style.background = active ? '#e8eaf6' : 'transparent'
+        e.currentTarget.style.background = active ? 'var(--fo-accent-soft)' : 'transparent'
       }}
     >
       <div style={{ fontSize: 12, fontWeight: active ? 700 : 500, color: 'var(--fo-text-brand)' }}>
