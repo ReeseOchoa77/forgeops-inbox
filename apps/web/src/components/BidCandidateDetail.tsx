@@ -184,12 +184,12 @@ export function BidCandidateDetail({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {detail.lifecycle === 'CONVERTED' && detail.canonicalJob && (
         <Section title="Converted to Job">
-          <div style={{ fontSize: 14, fontWeight: 650, color: '#111827' }}>
+          <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--fo-text-primary)' }}>
             {detail.canonicalJob.jobNumber
               ? `${detail.canonicalJob.jobNumber} — ${detail.canonicalJob.name}`
               : detail.canonicalJob.name}
           </div>
-          <div style={{ fontSize: 12, color: '#6b7280', marginTop: 6 }}>
+          <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 6 }}>
             Job remains canonical. Candidate edits do not update the Job.
           </div>
           {onOpenJob && detail.canonicalJobId && (
@@ -314,7 +314,7 @@ export function BidCandidateDetail({
             </Field>
             <Field label="Lifecycle">
               {detail.lifecycle === 'CONVERTED' ? (
-                <div style={{ color: '#111827' }}>
+                <div style={{ color: 'var(--fo-text-primary)' }}>
                   {lifecycleLabel(detail.lifecycle)} — Convert to Job only
                 </div>
               ) : (
@@ -439,7 +439,7 @@ function CandidateScopeEditor({
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ fontSize: 12, color: '#6b7280' }}>
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
         Candidate scope is requested / anticipated project scope — not Quote scope.
       </div>
       <Field label="Trade / category">
@@ -507,7 +507,7 @@ function ChipList({
   }
   return (
     <div>
-      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>{label}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
         {values.map((v) => (
           <span key={`${label}-${v}`} style={chipStyle}>
@@ -633,12 +633,12 @@ function EmailsPanel({
 
   return (
     <Section title="Emails">
-      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 8 }}>
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
         Linking and unlinking changes Active Bid membership only. The email itself is
         not deleted.
       </div>
       {emails.length === 0 && (
-        <div style={{ fontSize: 13, color: '#6b7280', marginBottom: 8 }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
           No emails linked yet.
         </div>
       )}
@@ -671,10 +671,10 @@ function EmailsPanel({
               {e.role}
               {e.isPrimary ? ' · primary' : ''}
             </div>
-            <div style={{ fontSize: 13, color: '#111827' }}>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-primary)' }}>
               {e.message.subject || '(no subject)'}
             </div>
-            <div style={{ fontSize: 12, color: '#6b7280' }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
               {e.message.senderName || e.message.senderEmail}
             </div>
           </button>
@@ -740,10 +740,10 @@ function EmailsPanel({
               }}
             >
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 13, color: '#111827' }}>
+                <div style={{ fontSize: 13, color: 'var(--fo-text-primary)' }}>
                   {m.subject || '(no subject)'}
                 </div>
-                <div style={{ fontSize: 12, color: '#6b7280' }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                   {m.senderName || m.senderEmail}
                 </div>
               </div>
@@ -829,7 +829,7 @@ function QuotesPanel({
   return (
     <Section title="Quotes">
       {quotes.length === 0 && (
-        <div style={{ fontSize: 13, color: '#6b7280' }}>No quotes linked yet.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>No quotes linked yet.</div>
       )}
       {quotes.map((q, idx) => (
         <div
@@ -892,12 +892,12 @@ function QuotesPanel({
               <div style={{ fontSize: 13, fontWeight: 650 }}>
                 Rev {idx + 1}: {q.displayName || q.message.subject || 'Quote'}
               </div>
-              <div style={{ fontSize: 12, color: '#374151', marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-primary)', marginTop: 2 }}>
                 {q.amount != null ? formatMoney(q.amount, q.currency) : 'No amount'}
                 {q.isDurable ? ' · durable' : ''}
               </div>
               {q.scopeSummary && (
-                <div style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                   {q.scopeSummary}
                 </div>
               )}
@@ -981,13 +981,13 @@ function DocumentsPanel({
 
   return (
     <Section title="Documents">
-      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 6 }}>
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 6 }}>
         From linked emails (canonical attachments — not duplicated). Direct
         Candidate-owned uploads are not available without a document schema.
       </div>
-      {loading && <div style={{ fontSize: 13, color: '#6b7280' }}>Loading files…</div>}
+      {loading && <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>Loading files…</div>}
       {!loading && rows.length === 0 && (
-        <div style={{ fontSize: 13, color: '#6b7280' }}>No email attachments.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>No email attachments.</div>
       )}
       {rows.map((att) => (
         <div
@@ -1000,7 +1000,7 @@ function DocumentsPanel({
             fontSize: 13,
           }}
         >
-          <span style={{ color: '#111827' }}>{att.filename}</span>
+          <span style={{ color: 'var(--fo-text-primary)' }}>{att.filename}</span>
           <a
             href={api.getStoredAttachmentDownloadUrl(workspaceId, att.id)}
             target="_blank"
@@ -1048,18 +1048,18 @@ function CandidateScopePanel({
         {complete ? 'Complete' : 'Needs review'}
       </div>
       {!complete && items.length === 0 && (
-        <div style={{ color: '#6b7280', marginBottom: 10 }}>
+        <div style={{ color: 'var(--fo-text-secondary)', marginBottom: 10 }}>
           Specific scope items were not identified in the available evidence.
         </div>
       )}
       {summaryText && (
         <div style={{ marginBottom: 10 }}>
-          <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 2 }}>Summary</div>
-          <div style={{ color: '#111827', whiteSpace: 'pre-wrap' }}>{summaryText}</div>
+          <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 2 }}>Summary</div>
+          <div style={{ color: 'var(--fo-text-primary)', whiteSpace: 'pre-wrap' }}>{summaryText}</div>
         </div>
       )}
       {parsed?.tradeCategory && (
-        <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 8 }}>
+        <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
           Trade / category: {parsed.tradeCategory}
         </div>
       )}
@@ -1084,7 +1084,7 @@ function CandidateScopePanel({
         />
       )}
       {!parsed && !summaryText && items.length === 0 && work.length === 0 && (
-        <div style={{ color: '#6b7280' }}>No scope extracted yet.</div>
+        <div style={{ color: 'var(--fo-text-secondary)' }}>No scope extracted yet.</div>
       )}
     </div>
   )
@@ -1093,8 +1093,8 @@ function CandidateScopePanel({
 function ScopeList({ title, rows }: { title: string; rows: string[] }) {
   return (
     <div style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 2 }}>{title}</div>
-      <ul style={{ margin: 0, paddingLeft: 18, color: '#111827' }}>
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 2 }}>{title}</div>
+      <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--fo-text-primary)' }}>
         {rows.map((name) => (
           <li key={`${title}-${name}`}>{name}</li>
         ))}
@@ -1110,7 +1110,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         border: '1px solid #e5e7eb',
         borderRadius: 8,
         padding: 14,
-        background: '#fff',
+        background: 'var(--fo-bg-card)',
       }}
     >
       <div style={{ fontSize: 13, fontWeight: 680, marginBottom: 10 }}>{title}</div>
@@ -1122,8 +1122,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function KV({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'flex', gap: 12, padding: '4px 0', fontSize: 13 }}>
-      <div style={{ width: 140, color: '#6b7280', flexShrink: 0 }}>{label}</div>
-      <div style={{ color: '#111827', whiteSpace: 'pre-wrap' }}>{value}</div>
+      <div style={{ width: 140, color: 'var(--fo-text-secondary)', flexShrink: 0 }}>{label}</div>
+      <div style={{ color: 'var(--fo-text-primary)', whiteSpace: 'pre-wrap' }}>{value}</div>
     </div>
   )
 }
@@ -1131,7 +1131,7 @@ function KV({ label, value }: { label: string; value: string }) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label style={{ display: 'block', marginBottom: 8, fontSize: 13 }}>
-      <div style={{ width: 140, color: '#6b7280', marginBottom: 4 }}>{label}</div>
+      <div style={{ width: 140, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>{label}</div>
       {children}
     </label>
   )
@@ -1256,17 +1256,17 @@ function ConvertToJobDialog({
         border: '1px solid #bfdbfe',
         borderRadius: 8,
         padding: 14,
-        background: '#f8fafc',
+        background: 'var(--fo-bg-subtle)',
       }}
     >
       <div style={{ fontSize: 14, fontWeight: 680, marginBottom: 8 }}>
         Convert to Job — review
       </div>
-      <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 12 }}>
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 12 }}>
         Opening this dialog does not create a Job or reserve a number. Confirm to
         assign the Job number and create an ACTIVE Job.
       </div>
-      {loading && <div style={{ fontSize: 13, color: '#6b7280' }}>Loading preview…</div>}
+      {loading && <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>Loading preview…</div>}
       {error && (
         <div style={{ color: '#b42318', fontSize: 13, marginBottom: 8 }}>{error}</div>
       )}
@@ -1344,7 +1344,7 @@ function ConvertToJobDialog({
             />
           </label>
           {carry && (
-            <div style={{ fontSize: 12, color: '#374151', margin: '8px 0 12px' }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-primary)', margin: '8px 0 12px' }}>
               Will carry forward: {carry.emailCount} email
               {carry.emailCount === 1 ? '' : 's'}, {carry.quoteCount} quote
               {carry.quoteCount === 1 ? '' : 's'}, attachments via emails, aliases
@@ -1423,7 +1423,7 @@ function isoFromDateInput(value: string): string | null {
 const fieldLabel: CSSProperties = {
   display: 'block',
   fontSize: 12,
-  color: '#374151',
+  color: 'var(--fo-text-primary)',
   marginBottom: 8,
 }
 
@@ -1432,7 +1432,7 @@ const inputStyle: CSSProperties = {
   border: '1px solid #d0d5dd',
   borderRadius: 6,
   fontSize: 13,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   width: '100%',
   boxSizing: 'border-box',
 }
@@ -1452,8 +1452,8 @@ const secondaryBtn: CSSProperties = {
   padding: '8px 12px',
   borderRadius: 6,
   border: '1px solid #d0d5dd',
-  background: '#fff',
-  color: '#111827',
+  background: 'var(--fo-bg-card)',
+  color: 'var(--fo-text-primary)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',

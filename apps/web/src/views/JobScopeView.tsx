@@ -37,7 +37,7 @@ const STATUS_OPTIONS: Array<{ value: JobWorkPackageStatus; label: string }> = [
 ]
 
 const statusColor: Record<JobWorkPackageStatus, { bg: string; fg: string }> = {
-  NOT_STARTED: { bg: '#f3f4f6', fg: '#6b7280' },
+  NOT_STARTED: { bg: 'var(--fo-bg-muted)', fg: 'var(--fo-text-secondary)' },
   DETAILING: { bg: '#e0e7ff', fg: '#3730a3' },
   AWAITING_APPROVAL: { bg: '#fef3c7', fg: '#92400e' },
   FIELD_MEASURE: { bg: '#ffedd5', fg: '#9a3412' },
@@ -46,7 +46,7 @@ const statusColor: Record<JobWorkPackageStatus, { bg: string; fg: string }> = {
   READY_TO_SHIP: { bg: '#d1fae5', fg: '#065f46' },
   DELIVERED: { bg: '#dcfce7', fg: '#166534' },
   INSTALLING: { bg: '#ccfbf1', fg: '#0f766e' },
-  COMPLETE: { bg: '#e5e7eb', fg: '#374151' },
+  COMPLETE: { bg: 'var(--fo-border)', fg: 'var(--fo-text-primary)' },
   ON_HOLD: { bg: '#fee2e2', fg: '#991b1b' },
 }
 
@@ -306,7 +306,7 @@ export function JobScopeView({
   const renderItems = (packageId: string | null) => {
     const rows = itemsByPackage.get(packageId) ?? []
     if (rows.length === 0 && addingItemFor !== (packageId ?? 'unassigned')) {
-      return <div style={{ fontSize: 12, color: '#9ca3af', padding: '4px 0 8px' }}>No fabrication items</div>
+      return <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', padding: '4px 0 8px' }}>No fabrication items</div>
     }
     return (
       <div style={{ marginTop: 6 }}>
@@ -316,7 +316,7 @@ export function JobScopeView({
             gridTemplateColumns: '1.4fr 70px 90px 80px 1fr auto',
             gap: 8,
             fontSize: 10,
-            color: '#9ca3af',
+            color: 'var(--fo-text-muted)',
             fontWeight: 600,
             padding: '0 0 4px',
           }}>
@@ -358,7 +358,7 @@ export function JobScopeView({
                 ))}
               </select>
             ) : (
-              <div style={{ color: '#6b7280' }}>
+              <div style={{ color: 'var(--fo-text-secondary)' }}>
                 {packages.find((p) => p.id === item.workPackageId)?.name ?? 'Unassigned'}
               </div>
             )}
@@ -387,7 +387,7 @@ export function JobScopeView({
           border: '1px solid #e5e7eb',
           borderRadius: 8,
           padding: 12,
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
         }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             <div style={{ fontSize: 14, fontWeight: 700, flex: 1, minWidth: 120 }}>{pkg.name}</div>
@@ -418,13 +418,13 @@ export function JobScopeView({
                 {pkg.statusLabel}
               </span>
             )}
-            <span style={{ fontSize: 11, color: '#6b7280' }}>
+            <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
               {pkg.itemCount} item{pkg.itemCount === 1 ? '' : 's'} · {formatHoursNumber(pkg.estimatedHours)} hrs
             </span>
             {(pkg.procurementItemCount ?? 0) > 0 && (
               <span style={{
                 fontSize: 11,
-                color: (pkg.procurementAtRiskCount ?? 0) > 0 ? '#b91c1c' : '#6b7280',
+                color: (pkg.procurementAtRiskCount ?? 0) > 0 ? '#b91c1c' : 'var(--fo-text-secondary)',
                 fontWeight: (pkg.procurementAtRiskCount ?? 0) > 0 ? 600 : 400,
               }}>
                 {pkg.procurementItemCount} procurement
@@ -434,7 +434,7 @@ export function JobScopeView({
               </span>
             )}
             {(pkg.deliveryCount ?? 0) > 0 && (
-              <span style={{ fontSize: 11, color: '#6b7280' }}>
+              <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                 {pkg.deliveryCount} deliver{pkg.deliveryCount === 1 ? 'y' : 'ies'}
                 {pkg.lastDeliveryDate
                   ? ` · Last ${formatOverviewDate(pkg.lastDeliveryDate)}`
@@ -444,7 +444,7 @@ export function JobScopeView({
             {pkg.nextMilestone && (
               <span style={{
                 fontSize: 11,
-                color: pkg.nextMilestone.overdue ? '#b91c1c' : '#6b7280',
+                color: pkg.nextMilestone.overdue ? '#b91c1c' : 'var(--fo-text-secondary)',
                 fontWeight: pkg.nextMilestone.overdue ? 600 : 400,
               }}>
                 Next: {pkg.nextMilestone.name}
@@ -459,7 +459,7 @@ export function JobScopeView({
                   type="button"
                   disabled={busy}
                   onClick={() => setRenameTarget({ pkg, name: pkg.name })}
-                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                 >
                   Rename
                 </button>
@@ -467,7 +467,7 @@ export function JobScopeView({
                   type="button"
                   disabled={busy}
                   onClick={() => void movePackage(pkg.id, -1)}
-                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                   title="Move up"
                 >
                   ↑
@@ -476,7 +476,7 @@ export function JobScopeView({
                   type="button"
                   disabled={busy}
                   onClick={() => void movePackage(pkg.id, 1)}
-                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                   title="Move down"
                 >
                   ↓
@@ -488,7 +488,7 @@ export function JobScopeView({
                     setAddingItemFor(pkg.id)
                     setItemDraft(emptyDraft())
                   }}
-                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                 >
                   + Item
                 </button>
@@ -496,7 +496,7 @@ export function JobScopeView({
                   type="button"
                   disabled={busy}
                   onClick={() => openDeletePackage(pkg)}
-                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #e5e7eb', color: '#b91c1c', background: '#fff', cursor: 'pointer' }}
+                  style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #e5e7eb', color: '#b91c1c', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                 >
                   Delete
                 </button>
@@ -533,7 +533,7 @@ export function JobScopeView({
   return (
     <div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12, flexWrap: 'wrap' }}>
-        <div style={{ fontSize: 13, color: '#6b7280' }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
           {packages.length} package{packages.length === 1 ? '' : 's'} · {items.length} item{items.length === 1 ? '' : 's'} · {formatHoursNumber(jobHours)} est. hrs
         </div>
         <span style={{ flex: 1 }} />
@@ -559,7 +559,7 @@ export function JobScopeView({
       )}
 
       {addingPackage && (
-        <div style={{ marginBottom: 12, padding: 12, border: '1px solid #e5e7eb', borderRadius: 8, background: '#fafafa' }}>
+        <div style={{ marginBottom: 12, padding: 12, border: '1px solid #e5e7eb', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <input
               value={packageName}
@@ -593,17 +593,17 @@ export function JobScopeView({
       )}
 
       {roots.length === 0 && (
-        <div style={{ padding: 28, textAlign: 'center', color: '#888', fontSize: 13, border: '1px dashed #e5e7eb', borderRadius: 8, marginBottom: 12 }}>
+        <div style={{ padding: 28, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13, border: '1px dashed #e5e7eb', borderRadius: 8, marginBottom: 12 }}>
           No work packages yet. Create packages to organize fabrication scope by area, stair, rails, etc.
         </div>
       )}
 
       {roots.map((pkg) => renderPackage(pkg, 0))}
 
-      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 12, background: '#fafafa' }}>
+      <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 12, background: 'var(--fo-bg-subtle)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
           <div style={{ fontSize: 13, fontWeight: 700 }}>Unassigned</div>
-          <span style={{ fontSize: 11, color: '#6b7280' }}>
+          <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
             {unassigned.length} item{unassigned.length === 1 ? '' : 's'} · {formatHoursNumber(totalEstimatedHours(unassigned))} hrs
           </span>
           <span style={{ flex: 1 }} />
@@ -615,7 +615,7 @@ export function JobScopeView({
                 setAddingItemFor('unassigned')
                 setItemDraft(emptyDraft())
               }}
-              style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+              style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
             >
               + Item
             </button>
@@ -718,7 +718,7 @@ function ItemDraft({
       <button type="button" disabled={busy} onClick={onSave} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: 'none', background: '#1565c0', color: '#fff', cursor: 'pointer' }}>
         Add
       </button>
-      <button type="button" onClick={onCancel} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}>
+      <button type="button" onClick={onCancel} style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}>
         Cancel
       </button>
     </div>
@@ -732,17 +732,17 @@ export function WorkPackageOverviewSummary({
 }) {
   if (!summary || summary.total === 0) {
     return (
-      <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
           Work Packages
         </div>
-        <div style={{ fontSize: 13, color: '#888' }}>No work packages yet. Manage them on the Scope tab.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>No work packages yet. Manage them on the Scope tab.</div>
       </div>
     )
   }
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
-      <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
         Work Packages ({summary.total})
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: summary.active.length ? 10 : 0 }}>
@@ -763,11 +763,11 @@ export function WorkPackageOverviewSummary({
         ))}
       </div>
       {summary.active.length > 0 && (
-        <div style={{ fontSize: 12, color: '#374151', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 12, color: 'var(--fo-text-primary)', lineHeight: 1.5 }}>
           {summary.active.map((row) => (
             <div key={row.id}>
               <strong>{row.name}</strong>
-              <span style={{ color: '#6b7280' }}> — {row.statusLabel}</span>
+              <span style={{ color: 'var(--fo-text-secondary)' }}> — {row.statusLabel}</span>
             </div>
           ))}
         </div>

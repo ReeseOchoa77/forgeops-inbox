@@ -95,7 +95,7 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
         <div>
           <h2 style={{ fontSize: 17, margin: '0 0 2px' }}>Connections</h2>
-          <p style={{ fontSize: 12, color: '#999', margin: 0 }}>Manage connected email accounts.</p>
+          <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>Manage connected email accounts.</p>
         </div>
       </div>
 
@@ -116,17 +116,17 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ fontWeight: 600, fontSize: 14 }}>{c.email}</span>
-                  <span style={{ fontSize: 10, background: '#f0f0f0', padding: '1px 6px', borderRadius: 3, color: '#666' }}>{providerLabel(c.provider)}</span>
+                  <span style={{ fontSize: 10, background: 'var(--fo-border-subtle)', padding: '1px 6px', borderRadius: 3, color: 'var(--fo-text-secondary)' }}>{providerLabel(c.provider)}</span>
                 </div>
-                <div style={{ fontSize: 11, color: '#999', marginTop: 1 }}>
+                <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 1 }}>
                   <span className={`status-dot ${statusDotClass(c.status)}`} />{statusLabel(c.status)}
-                  <span style={{ color: '#ddd' }}> · </span>
+                  <span style={{ color: 'var(--fo-border)' }}> · </span>
                   {mailboxAuthorizationLabel({
                     authorizationStatus: c.authorizationStatus,
                     emailSending: c.capabilities.emailSending,
                   })}
-                  <span style={{ color: '#ddd' }}> · </span>{c.counts.messages} msgs
-                  <span style={{ color: '#ddd' }}> · </span>Synced {formatDate(c.lastSyncedAt)}
+                  <span style={{ color: 'var(--fo-border)' }}> · </span>{c.counts.messages} msgs
+                  <span style={{ color: 'var(--fo-border)' }}> · </span>Synced {formatDate(c.lastSyncedAt)}
                 </div>
               </div>
             </div>
@@ -185,7 +185,7 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
       )}
 
       <div style={{ marginTop: 16 }}>
-        <h3 style={{ fontSize: 14, marginBottom: 8, color: '#666' }}>Add an Inbox</h3>
+        <h3 style={{ fontSize: 14, marginBottom: 8, color: 'var(--fo-text-secondary)' }}>Add an Inbox</h3>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <button
             onClick={async () => {
@@ -197,13 +197,13 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
               }
             }}
             className="card" style={{ flex: '1 1 240px', cursor: 'pointer', border: '1px dashed #ccc', textAlign: 'left', padding: '12px 14px' }}
-            onMouseOver={e => (e.currentTarget.style.borderColor = '#999')}
+            onMouseOver={e => (e.currentTarget.style.borderColor = 'var(--fo-text-muted)')}
             onMouseOut={e => (e.currentTarget.style.borderColor = '#ccc')}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
               <span style={{ fontSize: 20 }}>&#x1F4E7;</span>
               <span style={{ fontWeight: 600, fontSize: 14 }}>Connect Gmail</span>
             </div>
-            <div style={{ fontSize: 12, color: '#888', lineHeight: 1.4 }}>Google Workspace or personal Gmail account.</div>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', lineHeight: 1.4 }}>Google Workspace or personal Gmail account.</div>
           </button>
 
           <button
@@ -216,13 +216,13 @@ export function ConnectionsView({ workspaceId, connections, onRefresh }: Props) 
               }
             }}
             className="card" style={{ flex: '1 1 240px', cursor: 'pointer', border: '1px dashed #ccc', textAlign: 'left', padding: '12px 14px' }}
-            onMouseOver={e => (e.currentTarget.style.borderColor = '#999')}
+            onMouseOver={e => (e.currentTarget.style.borderColor = 'var(--fo-text-muted)')}
             onMouseOut={e => (e.currentTarget.style.borderColor = '#ccc')}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
               <span style={{ fontSize: 20 }}>&#x1F4EC;</span>
               <span style={{ fontWeight: 600, fontSize: 14 }}>Connect Outlook</span>
             </div>
-            <div style={{ fontSize: 12, color: '#888', lineHeight: 1.4 }}>Microsoft 365 or Outlook.com account.</div>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', lineHeight: 1.4 }}>Microsoft 365 or Outlook.com account.</div>
           </button>
         </div>
       </div>

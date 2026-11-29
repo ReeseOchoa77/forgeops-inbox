@@ -195,18 +195,18 @@ export function BiddingView({
               marginTop: 8,
             }}
           >
-            <div style={{ fontSize: 20, fontWeight: 680, color: '#111827' }}>
+            <div style={{ fontSize: 20, fontWeight: 680, color: 'var(--fo-text-primary)' }}>
               {detail?.projectName ?? 'Bid Candidate'}
             </div>
             {detail &&
               hasQuotedPrice({ quotes: detail.quotes }) && <QuotedBadge />}
           </div>
-          <div style={{ fontSize: 13, color: '#6b7280', marginTop: 4 }}>
+          <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
             Permanent opportunity — not a Job until Convert to Job.
           </div>
         </div>
         <div style={{ flex: 1, overflow: 'auto', padding: isPhone ? '0 14px 16px' : '0 22px 18px' }}>
-          {detailLoading && <div style={{ color: '#6b7280', fontSize: 13 }}>Loading…</div>}
+          {detailLoading && <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13 }}>Loading…</div>}
           {!detailLoading && detail && (
             <BidCandidateDetail
               workspaceId={workspaceId}
@@ -229,8 +229,8 @@ export function BiddingView({
       <div style={{ padding: isPhone ? '14px 14px 8px' : '18px 22px 10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'flex-start' }}>
           <div>
-            <div style={{ fontSize: 20, fontWeight: 680, color: '#111827' }}>Active Bids</div>
-            <div style={{ fontSize: 13, color: '#6b7280', marginTop: 4 }}>
+            <div style={{ fontSize: 20, fontWeight: 680, color: 'var(--fo-text-primary)' }}>Active Bids</div>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
               Permanent opportunities before they become Jobs. No Job number until Convert to Job.
             </div>
           </div>
@@ -260,11 +260,11 @@ export function BiddingView({
             <option value="with">With Quote</option>
             <option value="without">Without Quote</option>
           </select>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#374151' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--fo-text-primary)' }}>
             <input type="checkbox" checked={dueSoon} onChange={(e) => setDueSoon(e.target.checked)} />
             Due soon
           </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#374151' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--fo-text-primary)' }}>
             <input
               type="checkbox"
               checked={includeArchived}
@@ -296,13 +296,13 @@ export function BiddingView({
       <div style={{ flex: 1, overflow: 'auto', padding: isPhone ? '0 14px 16px' : '0 22px 18px' }}>
         {error && <div style={{ color: '#b42318', fontSize: 13, marginBottom: 8 }}>{error}</div>}
         {loading && rows.length === 0 ? (
-          <div style={{ color: '#6b7280', fontSize: 13 }}>Loading Active Bids…</div>
+          <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13 }}>Loading Active Bids…</div>
         ) : rows.length === 0 ? (
-          <div style={{ color: '#6b7280', fontSize: 13, padding: '24px 0' }}>
+          <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13, padding: '24px 0' }}>
             No Active Bids yet. Create one manually or run Bidding Analysis under Email Analysis.
           </div>
         ) : (
-          <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden', background: '#fff' }}>
+          <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden', background: 'var(--fo-bg-card)' }}>
             {!isPhone && (
               <div
                 style={{
@@ -312,9 +312,9 @@ export function BiddingView({
                   padding: '8px 14px',
                   fontSize: 11,
                   fontWeight: 650,
-                  color: '#6b7280',
+                  color: 'var(--fo-text-secondary)',
                   borderBottom: '1px solid #f3f4f6',
-                  background: '#fafafa',
+                  background: 'var(--fo-bg-subtle)',
                 }}
               >
                 <div>Bid Candidate</div>
@@ -349,7 +349,7 @@ export function BiddingView({
                     padding: '12px 14px',
                     border: 'none',
                     borderBottom: '1px solid #f3f4f6',
-                    background: isQuoted ? quotedCandidateRowStyle.background : '#fff',
+                    background: isQuoted ? quotedCandidateRowStyle.background : 'var(--fo-bg-card)',
                     borderLeft: isQuoted
                       ? quotedCandidateRowStyle.borderLeft
                       : '3px solid transparent',
@@ -366,13 +366,13 @@ export function BiddingView({
                         flexWrap: 'wrap',
                       }}
                     >
-                      <div style={{ fontSize: 14, fontWeight: 650, color: '#111827' }}>
+                      <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--fo-text-primary)' }}>
                         {row.projectName || 'Untitled'}
                       </div>
                       {isQuoted && <QuotedBadge />}
                     </div>
                     {isPhone && (
-                      <div style={{ fontSize: 12, color: '#6b7280', marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                         {row.customerName || 'No customer'} · {lifecycleLabel(row.lifecycle)}
                         {row.quoteCount > 0
                           ? ` · ${row.quoteCount} quote${row.quoteCount === 1 ? '' : 's'}`
@@ -381,25 +381,25 @@ export function BiddingView({
                     )}
                   </div>
                   {!isPhone && (
-                    <div style={{ fontSize: 13, color: '#374151' }}>
+                    <div style={{ fontSize: 13, color: 'var(--fo-text-primary)' }}>
                       {row.customerName || '—'}
                     </div>
                   )}
                   {!isPhone && (
-                    <div style={{ fontSize: 13, color: dueLabel.past ? '#b42318' : '#111827', fontWeight: 600 }}>
+                    <div style={{ fontSize: 13, color: dueLabel.past ? '#b42318' : 'var(--fo-text-primary)', fontWeight: 600 }}>
                       {dueLabel.label}
                     </div>
                   )}
                   {!isPhone && (
-                    <div style={{ fontSize: 12, color: '#374151' }}>{startLabel.label}</div>
+                    <div style={{ fontSize: 12, color: 'var(--fo-text-primary)' }}>{startLabel.label}</div>
                   )}
                   {!isPhone && (
-                    <div style={{ fontSize: 12, color: '#374151' }}>
+                    <div style={{ fontSize: 12, color: 'var(--fo-text-primary)' }}>
                       {row.quoteCount > 0 ? row.quoteCount : '—'}
                     </div>
                   )}
                   {!isPhone && (
-                    <div style={{ fontSize: 12, color: '#374151' }}>
+                    <div style={{ fontSize: 12, color: 'var(--fo-text-primary)' }}>
                       {row.quoteAmount != null
                         ? formatMoney(row.quoteAmount, row.quoteCurrency)
                         : '—'}
@@ -409,7 +409,7 @@ export function BiddingView({
                     <div
                       style={{
                         fontSize: 12,
-                        color: '#6b7280',
+                        color: 'var(--fo-text-secondary)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
@@ -498,7 +498,7 @@ function CreateBidModal({
         }}
         style={{
           width: 'min(400px, 100%)',
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           borderRadius: 10,
           border: '1px solid #e5e7eb',
           padding: 18,
@@ -513,7 +513,7 @@ function CreateBidModal({
             marginBottom: 14,
           }}
         >
-          <div style={{ fontSize: 16, fontWeight: 650, color: '#111827' }}>Create Bid</div>
+          <div style={{ fontSize: 16, fontWeight: 650, color: 'var(--fo-text-primary)' }}>Create Bid</div>
           <button
             type="button"
             onClick={onClose}
@@ -523,14 +523,14 @@ function CreateBidModal({
               border: 'none',
               background: 'none',
               cursor: busy ? 'not-allowed' : 'pointer',
-              color: '#6b7280',
+              color: 'var(--fo-text-secondary)',
               fontSize: 18,
             }}
           >
             ×
           </button>
         </div>
-        <label style={{ display: 'block', fontSize: 12, color: '#374151', marginBottom: 10 }}>
+        <label style={{ display: 'block', fontSize: 12, color: 'var(--fo-text-primary)', marginBottom: 10 }}>
           Project name
           <input
             ref={nameRef}
@@ -543,7 +543,7 @@ function CreateBidModal({
           />
         </label>
         <div style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 12, color: '#374151', marginBottom: 4 }}>Customer / GC (optional)</div>
+          <div style={{ fontSize: 12, color: 'var(--fo-text-primary)', marginBottom: 4 }}>Customer / GC (optional)</div>
           <CustomerSelectOrCreate
             workspaceId={workspaceId}
             customers={customers}
@@ -598,13 +598,13 @@ function SummaryChip({ label, value }: { label: string; value: number }) {
       style={{
         padding: '6px 10px',
         borderRadius: 8,
-        background: '#f8fafc',
+        background: 'var(--fo-bg-subtle)',
         border: '1px solid #e5e7eb',
         minWidth: 88,
       }}
     >
-      <div style={{ fontSize: 11, color: '#6b7280' }}>{label}</div>
-      <div style={{ fontSize: 16, fontWeight: 700, color: '#111827' }}>{value}</div>
+      <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>{label}</div>
+      <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--fo-text-primary)' }}>{value}</div>
     </div>
   )
 }
@@ -614,7 +614,7 @@ const selectStyle: CSSProperties = {
   border: '1px solid #d0d5dd',
   borderRadius: 6,
   fontSize: 13,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
 }
 
 const primaryBtn: CSSProperties = {

@@ -123,7 +123,7 @@ function DeleteXButton({
         padding: 0,
         border: '1px solid #e5e5e5',
         borderRadius: 6,
-        background: '#fff',
+        background: 'var(--fo-bg-card)',
         color: '#c62828',
         fontSize: 16,
         lineHeight: 1,
@@ -311,7 +311,7 @@ export function ReferenceDataView({
     return (
       <div>
         <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Company Data</h2>
-        <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px' }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px' }}>
           Customer detail — Jobs and Active Bids use canonical customerId links.
         </p>
         <CustomerDetailView
@@ -332,7 +332,7 @@ export function ReferenceDataView({
   return (
     <div>
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Company Data</h2>
-      <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px' }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px' }}>
         Customers, vendors, jobs, contacts, documents, and classification knowledge for this workspace.
       </p>
 
@@ -347,7 +347,7 @@ export function ReferenceDataView({
         {TABS.map(t => (
           <button key={t.key} type="button" onClick={() => selectTab(t.key)} style={{
             padding: '7px 14px', fontSize: 12, fontWeight: tab === t.key ? 600 : 400,
-            color: tab === t.key ? '#1a1a2e' : '#888', background: 'none', border: 'none',
+            color: tab === t.key ? '#1a1a2e' : 'var(--fo-text-muted)', background: 'none', border: 'none',
             borderBottom: tab === t.key ? '2px solid #1a1a2e' : '2px solid transparent',
             marginBottom: -2, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0
           }}>{t.label} {t.key !== 'documents' && data[t.key] ? `(${(data[t.key] as unknown[]).length})` : ''}</button>
@@ -359,7 +359,7 @@ export function ReferenceDataView({
           {!isViewer && (
             <div className="card" style={{ marginBottom: 16 }}>
               <h3 style={{ fontSize: 14, margin: '0 0 4px', fontWeight: 600 }}>Upload Document</h3>
-              <p style={{ fontSize: 12, color: '#888', margin: '0 0 12px', lineHeight: 1.45 }}>
+              <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: '0 0 12px', lineHeight: 1.45 }}>
                 Store the original file, extract text/tables, and optionally run AI analysis.
                 Supports PDF, DOCX, XLSX/XLS, CSV, TXT, JSON, and common images. Google Sheets is not a local file type — connect Drive later.
               </p>
@@ -398,7 +398,7 @@ export function ReferenceDataView({
                     }}
                   />
                 </label>
-                <label style={{ fontSize: 12, color: '#555', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <label style={{ fontSize: 12, color: 'var(--fo-text-secondary)', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <input
                     type="checkbox"
                     checked={runDocAi}
@@ -417,16 +417,16 @@ export function ReferenceDataView({
           <div style={{ marginTop: 20 }}>
             <h3 style={{ fontSize: 14, margin: '0 0 8px', fontWeight: 600 }}>Stored documents</h3>
             {loading ? (
-              <p style={{ color: '#888', fontSize: 13 }}>Loading...</p>
+              <p style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading...</p>
             ) : items.length === 0 ? (
-              <p style={{ color: '#aaa', fontSize: 12, margin: 0 }}>
+              <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, margin: 0 }}>
                 No stored documents yet. Upload above to store originals and extraction status.
               </p>
             ) : (
-              <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: '#fff', overflow: 'auto', maxHeight: 400, WebkitOverflowScrolling: 'touch' as never }}>
+              <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)', overflow: 'auto', maxHeight: 400, WebkitOverflowScrolling: 'touch' as never }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 720 }}>
                   <thead>
-                    <tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0 }}>
+                    <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0 }}>
                       <th style={{ padding: '7px 10px' }}>Filename</th>
                       <th style={{ padding: '7px 10px' }}>Status</th>
                       <th style={{ padding: '7px 10px' }}>AI</th>
@@ -444,15 +444,15 @@ export function ReferenceDataView({
                         <td style={{ padding: '6px 10px' }}>{String(item.processingStatus ?? item.status ?? '')}</td>
                         <td style={{ padding: '6px 10px', fontSize: 11 }}>{String(item.aiAnalysisStatus ?? '—')}</td>
                         <td style={{ padding: '6px 10px', fontSize: 11 }}>{item.extractedTextAvailable ? 'Yes' : 'No'}</td>
-                        <td style={{ padding: '6px 10px', fontSize: 11, color: '#666' }}>
+                        <td style={{ padding: '6px 10px', fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                           {item.linkedJob
                             ? String((item.linkedJob as { jobNumber?: string; name?: string }).jobNumber
                               ?? (item.linkedJob as { name?: string }).name
                               ?? '')
                             : '—'}
                         </td>
-                        <td style={{ padding: '6px 10px', color: '#888', fontSize: 11 }}>{item.fileSize ? `${Math.round((item.fileSize as number) / 1024)} KB` : '—'}</td>
-                        <td style={{ padding: '6px 10px', color: '#888', fontSize: 11 }}>{formatDate(String(item.uploadedAt ?? item.createdAt ?? ''))}</td>
+                        <td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)', fontSize: 11 }}>{item.fileSize ? `${Math.round((item.fileSize as number) / 1024)} KB` : '—'}</td>
+                        <td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)', fontSize: 11 }}>{formatDate(String(item.uploadedAt ?? item.createdAt ?? ''))}</td>
                         {!isViewer && (
                           <td style={{ padding: '6px 10px', textAlign: 'right' }}>
                             <DeleteXButton
@@ -537,7 +537,7 @@ export function ReferenceDataView({
         <div style={{ marginBottom: 16, padding: 12, background: '#f8f9fa', borderRadius: 6, border: '1px solid #eee' }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', marginBottom: 8 }}>
             <div>
-              <label style={{ fontSize: 11, color: '#888', display: 'block' }}>Type</label>
+              <label style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block' }}>Type</label>
               <select value={importType} onChange={e => setImportType(e.target.value as 'CUSTOMER' | 'VENDOR')}
                 style={{ padding: '4px 8px', border: '1px solid #ddd', borderRadius: 4, fontSize: 12 }}>
                 <option value="CUSTOMER">Customer</option>
@@ -557,7 +557,7 @@ export function ReferenceDataView({
           <h3 style={{ fontSize: 14, margin: '0 0 8px' }}>Import Preview — {previewRows.length} rows</h3>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, marginBottom: 8 }}>
             <thead>
-              <tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
+              <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
                 <th style={{ padding: '6px 10px' }}>Name</th>
                 <th style={{ padding: '6px 10px' }}>Normalized</th>
                 <th style={{ padding: '6px 10px' }}>Duplicates</th>
@@ -570,7 +570,7 @@ export function ReferenceDataView({
                 return (
                   <tr key={i} style={{ borderBottom: '1px solid #f0f0f0' }}>
                     <td style={{ padding: '5px 10px' }}>{r.name as string}</td>
-                    <td style={{ padding: '5px 10px', color: '#888', fontFamily: 'monospace', fontSize: 11 }}>{r.normalizedName as string}</td>
+                    <td style={{ padding: '5px 10px', color: 'var(--fo-text-muted)', fontFamily: 'monospace', fontSize: 11 }}>{r.normalizedName as string}</td>
                     <td style={{ padding: '5px 10px' }}>
                       {dupes.length > 0 ? (
                         <span style={{ color: '#e65100', fontSize: 11 }}>
@@ -593,7 +593,7 @@ export function ReferenceDataView({
         </div>
       )}
 
-      {importStep === 'importing' && <p style={{ color: '#888', fontSize: 13 }}>Importing...</p>}
+      {importStep === 'importing' && <p style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>Importing...</p>}
 
       {importStep === 'done' && importResult && (
         <div style={{ marginBottom: 16, padding: 12, background: '#e6f4ea', border: '1px solid #a8d5a2', borderRadius: 6, fontSize: 13 }}>
@@ -607,16 +607,16 @@ export function ReferenceDataView({
         <SenderEvidenceView workspaceId={workspaceId} userRole={userRole} />
       )}
 
-      {showEntityTable && (loading ? <p style={{ color: '#888', fontSize: 13 }}>Loading...</p> : (tab === 'customers' ? customerItems : items).length === 0 ? (
+      {showEntityTable && (loading ? <p style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading...</p> : (tab === 'customers' ? customerItems : items).length === 0 ? (
         <div className="empty-state" style={{ padding: 24 }}>
           <h3>No {tab} yet</h3>
           <p>{tab === 'customers' || tab === 'vendors' ? 'Import from CSV, create a Customer, or paste names above.' : `${tab} will appear here as data is imported.`}</p>
         </div>
       ) : (
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: '#fff', overflow: 'auto', maxHeight: 500, WebkitOverflowScrolling: 'touch' as never }}>
+        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)', overflow: 'auto', maxHeight: 500, WebkitOverflowScrolling: 'touch' as never }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 600 }}>
             <thead>
-              <tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0 }}>
+              <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0 }}>
                 {tab === 'customers' && <><th style={{ padding: '7px 10px' }}>Name</th><th style={{ padding: '7px 10px' }}>Email</th><th style={{ padding: '7px 10px' }}>Domain</th><th style={{ padding: '7px 10px' }}>Phone</th><th style={{ padding: '7px 10px' }}>Contacts</th><th style={{ padding: '7px 10px' }}>Jobs</th><th style={{ padding: '7px 10px' }}>Bids</th></>}
                 {tab === 'vendors' && <><th style={{ padding: '7px 10px' }}>Name</th><th style={{ padding: '7px 10px' }}>Email</th><th style={{ padding: '7px 10px' }}>Domain</th><th style={{ padding: '7px 10px' }}>Phone</th><th style={{ padding: '7px 10px' }}>Aliases</th><th style={{ padding: '7px 10px' }}>Contacts</th></>}
                 {tab === 'jobs' && <><th style={{ padding: '7px 10px' }}>Name</th><th style={{ padding: '7px 10px' }}>Job #</th><th style={{ padding: '7px 10px' }}>Customer</th><th style={{ padding: '7px 10px' }}>Status</th><th style={{ padding: '7px 10px' }}>Aliases</th></>}
@@ -638,12 +638,12 @@ export function ReferenceDataView({
                     if (tab === 'customers' && item.id) setSelectedCustomerId(String(item.id))
                   }}
                 >
-                  {tab === 'customers' && <><td style={{ padding: '6px 10px', fontWeight: 500, color: '#1d4ed8' }}>{item.name as string}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.primaryEmail as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.domain as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.phone as string) ?? '—'}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.contacts) ?? 0}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.jobs) ?? 0}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.bidCandidates) ?? 0}</td></>}
-                  {tab === 'vendors' && <><td style={{ padding: '6px 10px', fontWeight: 500 }}>{item.name as string}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.primaryEmail as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.domain as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.phone as string) ?? '—'}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.aliases) ?? 0}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.contacts) ?? 0}</td></>}
-                  {tab === 'jobs' && <><td style={{ padding: '6px 10px', fontWeight: 500 }}>{item.name as string}</td><td style={{ padding: '6px 10px', fontFamily: 'monospace', fontSize: 11 }}>{(item.jobNumber as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.customer as Record<string, string>)?.name ?? '—'}</td><td style={{ padding: '6px 10px' }}>{item.status as string}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.aliases) ?? 0}</td></>}
-                  {tab === 'contacts' && <><td style={{ padding: '6px 10px' }}>{(item.name as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.email as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.domain as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: '#888' }}>{(item.phone as string) ?? '—'}</td><td style={{ padding: '6px 10px', fontSize: 11 }}>{(item.customer as Record<string, string>)?.name ?? (item.vendor as Record<string, string>)?.name ?? '—'}</td><td style={{ padding: '6px 10px', fontSize: 11, color: '#888' }}>{item.source as string}</td></>}
-                  {tab === 'aliases' && <><td style={{ padding: '6px 10px' }}>{item.alias as string}</td><td style={{ padding: '6px 10px', fontFamily: 'monospace', fontSize: 11 }}>{item.normalizedAlias as string}</td><td style={{ padding: '6px 10px', fontSize: 11 }}>{item.entityType as string}</td><td style={{ padding: '6px 10px', fontSize: 11 }}>{(item.customer as Record<string, string>)?.name ?? (item.vendor as Record<string, string>)?.name ?? (item.job as Record<string, string>)?.name ?? '—'}</td><td style={{ padding: '6px 10px', fontSize: 11, color: '#888' }}>{item.source as string}</td></>}
-                  {tab === 'imports' && <><td style={{ padding: '6px 10px' }}>{item.importType as string}</td><td style={{ padding: '6px 10px' }}>{item.status as string}</td><td style={{ padding: '6px 10px' }}>{item.rowsRead as number}</td><td style={{ padding: '6px 10px' }}>{item.createdCount as number}</td><td style={{ padding: '6px 10px' }}>{item.skippedCount as number}</td><td style={{ padding: '6px 10px', color: (item.errorCount as number) > 0 ? '#c62828' : '#888' }}>{item.errorCount as number}</td><td style={{ padding: '6px 10px', color: '#888', fontSize: 11 }}>{formatDate(item.createdAt as string)}</td></>}
+                  {tab === 'customers' && <><td style={{ padding: '6px 10px', fontWeight: 500, color: '#1d4ed8' }}>{item.name as string}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.primaryEmail as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.domain as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.phone as string) ?? '—'}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.contacts) ?? 0}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.jobs) ?? 0}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.bidCandidates) ?? 0}</td></>}
+                  {tab === 'vendors' && <><td style={{ padding: '6px 10px', fontWeight: 500 }}>{item.name as string}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.primaryEmail as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.domain as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.phone as string) ?? '—'}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.aliases) ?? 0}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.contacts) ?? 0}</td></>}
+                  {tab === 'jobs' && <><td style={{ padding: '6px 10px', fontWeight: 500 }}>{item.name as string}</td><td style={{ padding: '6px 10px', fontFamily: 'monospace', fontSize: 11 }}>{(item.jobNumber as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.customer as Record<string, string>)?.name ?? '—'}</td><td style={{ padding: '6px 10px' }}>{item.status as string}</td><td style={{ padding: '6px 10px' }}>{((item._count as Record<string, number>)?.aliases) ?? 0}</td></>}
+                  {tab === 'contacts' && <><td style={{ padding: '6px 10px' }}>{(item.name as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.email as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.domain as string) ?? '—'}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{(item.phone as string) ?? '—'}</td><td style={{ padding: '6px 10px', fontSize: 11 }}>{(item.customer as Record<string, string>)?.name ?? (item.vendor as Record<string, string>)?.name ?? '—'}</td><td style={{ padding: '6px 10px', fontSize: 11, color: 'var(--fo-text-muted)' }}>{item.source as string}</td></>}
+                  {tab === 'aliases' && <><td style={{ padding: '6px 10px' }}>{item.alias as string}</td><td style={{ padding: '6px 10px', fontFamily: 'monospace', fontSize: 11 }}>{item.normalizedAlias as string}</td><td style={{ padding: '6px 10px', fontSize: 11 }}>{item.entityType as string}</td><td style={{ padding: '6px 10px', fontSize: 11 }}>{(item.customer as Record<string, string>)?.name ?? (item.vendor as Record<string, string>)?.name ?? (item.job as Record<string, string>)?.name ?? '—'}</td><td style={{ padding: '6px 10px', fontSize: 11, color: 'var(--fo-text-muted)' }}>{item.source as string}</td></>}
+                  {tab === 'imports' && <><td style={{ padding: '6px 10px' }}>{item.importType as string}</td><td style={{ padding: '6px 10px' }}>{item.status as string}</td><td style={{ padding: '6px 10px' }}>{item.rowsRead as number}</td><td style={{ padding: '6px 10px' }}>{item.createdCount as number}</td><td style={{ padding: '6px 10px' }}>{item.skippedCount as number}</td><td style={{ padding: '6px 10px', color: (item.errorCount as number) > 0 ? '#c62828' : 'var(--fo-text-muted)' }}>{item.errorCount as number}</td><td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)', fontSize: 11 }}>{formatDate(item.createdAt as string)}</td></>}
                   {canDeleteTab && (
                     <td style={{ padding: '6px 10px', textAlign: 'right' }}>
                       <DeleteXButton

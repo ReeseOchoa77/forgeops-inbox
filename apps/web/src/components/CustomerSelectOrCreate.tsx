@@ -166,7 +166,7 @@ export function CustomerSelectOrCreate({
             borderRadius: 6,
             fontSize: 13,
             boxSizing: 'border-box',
-            background: disabled ? '#f9fafb' : '#fff',
+            background: disabled ? 'var(--fo-bg-subtle)' : '#fff',
           }}
         />
         {allowClear && (value.customerId || query) && !disabled && (
@@ -177,12 +177,12 @@ export function CustomerSelectOrCreate({
             aria-label="Clear customer"
             style={{
               border: '1px solid #d0d5dd',
-              background: '#fff',
+              background: 'var(--fo-bg-card)',
               borderRadius: 6,
               padding: '6px 10px',
               fontSize: 12,
               cursor: 'pointer',
-              color: '#6b7280',
+              color: 'var(--fo-text-secondary)',
             }}
           >
             Clear
@@ -204,7 +204,7 @@ export function CustomerSelectOrCreate({
             marginTop: 4,
             maxHeight: 240,
             overflow: 'auto',
-            background: '#fff',
+            background: 'var(--fo-bg-card)',
             border: '1px solid #e5e7eb',
             borderRadius: 8,
             boxShadow: '0 10px 24px rgba(15,23,42,0.12)',
@@ -223,7 +223,7 @@ export function CustomerSelectOrCreate({
               style={optionStyle}
             >
               {preferredExisting.name}
-              <span style={{ color: '#6b7280', marginLeft: 8, fontSize: 11 }}>existing</span>
+              <span style={{ color: 'var(--fo-text-secondary)', marginLeft: 8, fontSize: 11 }}>existing</span>
             </button>
           )}
           {filtered
@@ -255,7 +255,7 @@ export function CustomerSelectOrCreate({
               style={{
                 ...optionStyle,
                 fontWeight: 600,
-                color: '#1a1a2e',
+                color: 'var(--fo-text-brand)',
                 borderTop: filtered.length || preferredExisting ? '1px solid #f3f4f6' : undefined,
               }}
             >
@@ -263,7 +263,7 @@ export function CustomerSelectOrCreate({
             </button>
           )}
           {!filtered.length && !offerCreate && !preferredExisting && (
-            <div style={{ padding: '10px 12px', fontSize: 12, color: '#9ca3af' }}>
+            <div style={{ padding: '10px 12px', fontSize: 12, color: 'var(--fo-text-muted)' }}>
               {query.trim() ? 'No matching customers' : 'Type to search customers'}
             </div>
           )}
@@ -276,7 +276,7 @@ export function CustomerSelectOrCreate({
         </div>
       )}
       {value.customerId && (
-        <div style={{ fontSize: 11, color: '#6b7280', marginTop: 4 }}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
           Selected · {value.customerName}
         </div>
       )}
@@ -293,5 +293,5 @@ const optionStyle: CSSProperties = {
   background: 'none',
   cursor: 'pointer',
   fontSize: 13,
-  color: '#111827',
+  color: 'var(--fo-text-primary)',
 }

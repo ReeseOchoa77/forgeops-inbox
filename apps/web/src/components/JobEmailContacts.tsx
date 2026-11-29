@@ -17,16 +17,16 @@ type Props = {
 
 export function JobEmailContacts({ contacts, isPhone }: Props) {
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
-      <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 }}>
         Email Contacts
       </div>
       {contacts.length === 0 ? (
-        <div style={{ fontSize: 13, color: '#6b7280' }}>No email contacts saved yet.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>No email contacts saved yet.</div>
       ) : (
         <div>
           {!isPhone && (
-            <div style={{ ...rowStyle, color: '#9ca3af', fontWeight: 600, borderBottom: '1px solid #e5e7eb' }}>
+            <div style={{ ...rowStyle, color: 'var(--fo-text-muted)', fontWeight: 600, borderBottom: '1px solid #e5e7eb' }}>
               <div>Name</div>
               <div>Email</div>
               <div />
@@ -34,10 +34,10 @@ export function JobEmailContacts({ contacts, isPhone }: Props) {
           )}
           {contacts.map((c) => (
             <div key={c.id} style={isPhone ? { ...rowStyle, gridTemplateColumns: '1fr' } : rowStyle}>
-              <div style={{ fontWeight: 600, color: '#111827' }}>{c.name?.trim() || '—'}</div>
-              <div style={{ color: '#374151' }}>{c.email || '—'}</div>
+              <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{c.name?.trim() || '—'}</div>
+              <div style={{ color: 'var(--fo-text-primary)' }}>{c.email || '—'}</div>
               {c.source === 'LEARNED_FROM_EMAIL' && (
-                <div style={{ fontSize: 11, color: '#9ca3af' }}>Saved from email</div>
+                <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>Saved from email</div>
               )}
             </div>
           ))}

@@ -68,12 +68,12 @@ const btnStyle = (active: boolean): React.CSSProperties => ({
   padding: '4px 8px',
   border: active ? '1px solid #999' : '1px solid #ddd',
   borderRadius: 3,
-  background: active ? '#eee' : '#fff',
+  background: active ? 'var(--fo-border-subtle)' : '#fff',
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: active ? 600 : 400,
   lineHeight: 1,
-  color: '#333'
+  color: 'var(--fo-text-primary)'
 })
 
 const BLOCKED_EXT = new Set([
@@ -334,9 +334,9 @@ export function ComposeEditor({
     >
       {!hideFrom && (
         <div style={{ marginBottom: 10 }}>
-          <label style={{ fontSize: 12, color: '#888', display: 'block', marginBottom: 4 }}>From</label>
+          <label style={{ fontSize: 12, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>From</label>
           {mailboxesLoading ? (
-            <div style={{ fontSize: 13, color: '#999' }}>Loading authorized mailboxes…</div>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>Loading authorized mailboxes…</div>
           ) : noMailbox ? (
             <div style={{
               padding: '10px 12px', borderRadius: 6, background: '#fff8e1', border: '1px solid #ffe082',
@@ -348,7 +348,7 @@ export function ComposeEditor({
           ) : sendableMailboxes.length === 1 ? (
             <div style={{
               padding: '8px 10px', border: '1px solid #e5e5e5', borderRadius: 6,
-              background: '#fafafa', fontSize: 13, color: '#333',
+              background: 'var(--fo-bg-subtle)', fontSize: 13, color: 'var(--fo-text-primary)',
             }}>
               {selectedMailbox?.displayName
                 ? `${selectedMailbox.displayName} <${selectedMailbox.email}>`
@@ -409,7 +409,7 @@ export function ComposeEditor({
             </button>
           )}
           <div style={{ marginBottom: 10 }}>
-            <label style={{ fontSize: 12, color: '#888', display: 'block', marginBottom: 4 }}>Subject</label>
+            <label style={{ fontSize: 12, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>Subject</label>
             <input
               type="text"
               value={subject}
@@ -424,7 +424,7 @@ export function ComposeEditor({
       <div style={{ marginBottom: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <label
           htmlFor="compose-email-type"
-          style={{ fontSize: 12, color: '#888', fontWeight: 600 }}
+          style={{ fontSize: 12, color: 'var(--fo-text-muted)', fontWeight: 600 }}
         >
           Email Type
         </label>
@@ -442,7 +442,7 @@ export function ComposeEditor({
             border: '1px solid #ddd',
             borderRadius: 6,
             fontSize: 13,
-            background: '#fff',
+            background: 'var(--fo-bg-card)',
           }}
         >
           {composeTypeOptions.map((o) => (
@@ -455,11 +455,11 @@ export function ComposeEditor({
         <button type="button" style={btnStyle(editor.isActive('bold'))} onClick={() => editor.chain().focus().toggleBold().run()} title="Bold"><b>B</b></button>
         <button type="button" style={btnStyle(editor.isActive('italic'))} onClick={() => editor.chain().focus().toggleItalic().run()} title="Italic"><i>I</i></button>
         <button type="button" style={btnStyle(editor.isActive('underline'))} onClick={() => editor.chain().focus().toggleUnderline().run()} title="Underline"><u>U</u></button>
-        <div style={{ width: 1, background: '#ddd', margin: '0 4px' }} />
+        <div style={{ width: 1, background: 'var(--fo-border)', margin: '0 4px' }} />
         <button type="button" style={btnStyle(editor.isActive('bulletList'))} onClick={() => editor.chain().focus().toggleBulletList().run()} title="Bullet list">&#8226; List</button>
         <button type="button" style={btnStyle(editor.isActive('orderedList'))} onClick={() => editor.chain().focus().toggleOrderedList().run()} title="Numbered list">1. List</button>
         <button type="button" style={btnStyle(editor.isActive('blockquote'))} onClick={() => editor.chain().focus().toggleBlockquote().run()} title="Blockquote">&ldquo; Quote</button>
-        <div style={{ width: 1, background: '#ddd', margin: '0 4px' }} />
+        <div style={{ width: 1, background: 'var(--fo-border)', margin: '0 4px' }} />
         <button type="button" style={btnStyle(editor.isActive('link'))} onClick={addLink} title="Insert link">{'\u{1F517}'} Link</button>
         <button type="button" style={btnStyle(false)} onClick={() => fileInputRef.current?.click()} title="Attach file" disabled={noMailbox || sending}>{'📎'} Attach</button>
         {clipboardCount > 0 && (
@@ -492,7 +492,7 @@ export function ComposeEditor({
         style={{
           border: '1px solid #ddd',
           borderRadius: '0 0 6px 6px',
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           marginBottom: 8,
           // Grow with content; scroll only when the drafting area gets very tall.
           maxHeight: 'min(55vh, 520px)',
@@ -512,7 +512,7 @@ export function ComposeEditor({
 
       {allExistingForUi.length > 0 && (
         <div style={{ marginBottom: 8 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#555', marginBottom: 6 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6 }}>
             Attachments
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -524,17 +524,17 @@ export function ComposeEditor({
                   key={att.id}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px',
-                    border: `1px solid ${included ? '#c5cae9' : '#e5e5e5'}`,
+                    border: `1px solid ${included ? '#c5cae9' : 'var(--fo-border)'}`,
                     borderRadius: 4,
-                    background: included ? '#eef2ff' : '#fafafa',
+                    background: included ? 'var(--fo-accent-soft)' : 'var(--fo-bg-subtle)',
                     fontSize: 12,
                     opacity: included ? 1 : 0.55,
                   }}
                 >
                   📎 {att.filename}
-                  <span style={{ color: '#999' }}>({formatBytes(att.sizeBytes)})</span>
+                  <span style={{ color: 'var(--fo-text-muted)' }}>({formatBytes(att.sizeBytes)})</span>
                   {!fromForward && (
-                    <span style={{ color: '#888', fontSize: 10 }}>Copied</span>
+                    <span style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Copied</span>
                   )}
                   <button
                     type="button"
@@ -571,15 +571,15 @@ export function ComposeEditor({
           {files.map((f, i) => (
             <div key={`${f.name}-${i}`} style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px',
-              border: '1px solid #e5e5e5', borderRadius: 4, background: '#fafafa', fontSize: 12
+              border: '1px solid #e5e5e5', borderRadius: 4, background: 'var(--fo-bg-subtle)', fontSize: 12
             }}>
               📎 {f.name}
-              <span style={{ color: '#999' }}>({formatBytes(f.size)})</span>
+              <span style={{ color: 'var(--fo-text-muted)' }}>({formatBytes(f.size)})</span>
               <button
                 type="button"
                 onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
                 disabled={sending}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 14, color: '#999', padding: 0 }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 14, color: 'var(--fo-text-muted)', padding: 0 }}
               >
                 &times;
               </button>

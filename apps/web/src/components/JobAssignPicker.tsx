@@ -74,8 +74,8 @@ export function InboxJobTag({
         padding: '5px 11px',
         borderRadius: 8,
         border: assigned ? '1px solid #b2dfdb' : '1px solid #e5e7eb',
-        background: assigned ? '#e0f2f1' : '#f3f4f6',
-        color: assigned ? '#004d40' : '#6b7280',
+        background: assigned ? '#e0f2f1' : 'var(--fo-bg-muted)',
+        color: assigned ? '#004d40' : 'var(--fo-text-secondary)',
         whiteSpace: 'nowrap',
         cursor: disabled ? 'default' : 'pointer',
         maxWidth,
@@ -164,7 +164,7 @@ export function JobAssignPicker({
           top: '100%',
           left: 0,
           zIndex: 30,
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           border: '1px solid #ddd',
           borderRadius: 6,
           boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
@@ -177,7 +177,7 @@ export function JobAssignPicker({
       : {
           border: '1px solid #e5e7eb',
           borderRadius: 8,
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           maxHeight: 320,
           display: 'flex',
           flexDirection: 'column',
@@ -226,13 +226,13 @@ export function JobAssignPicker({
           </div>
         )}
         {loading && jobs.length === 0 && (
-          <div style={{ padding: '10px', fontSize: 11, color: '#999' }}>Searching…</div>
+          <div style={{ padding: '10px', fontSize: 11, color: 'var(--fo-text-muted)' }}>Searching…</div>
         )}
         {error && (
           <div style={{ padding: '10px', fontSize: 11, color: '#c62828' }}>{error}</div>
         )}
         {!loading && !error && jobs.length === 0 && (
-          <div style={{ padding: '10px', fontSize: 11, color: '#999' }}>
+          <div style={{ padding: '10px', fontSize: 11, color: 'var(--fo-text-muted)' }}>
             {query.trim() ? 'No matching jobs' : 'No jobs available'}
           </div>
         )}
@@ -255,17 +255,17 @@ export function JobAssignPicker({
                 borderBottom: '1px solid #fafafa',
               }}
               onMouseOver={(e) => {
-                if (!active) e.currentTarget.style.background = '#f5f5f5'
+                if (!active) e.currentTarget.style.background = 'var(--fo-border-subtle)'
               }}
               onMouseOut={(e) => {
                 if (!active) e.currentTarget.style.background = 'transparent'
               }}
             >
-              <div style={{ fontSize: 12, fontWeight: active ? 700 : 600, color: '#1a1a2e' }}>
+              <div style={{ fontSize: 12, fontWeight: active ? 700 : 600, color: 'var(--fo-text-brand)' }}>
                 {j.name}
               </div>
               {secondary && (
-                <div style={{ fontSize: 10, color: '#888', marginTop: 2 }}>{secondary}</div>
+                <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 2 }}>{secondary}</div>
               )}
             </div>
           )
@@ -420,7 +420,7 @@ export function JobFilterSelect({
             left: 0,
             zIndex: 40,
             marginTop: 4,
-            background: '#fff',
+            background: 'var(--fo-bg-card)',
             border: '1px solid #ddd',
             borderRadius: 6,
             boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
@@ -475,10 +475,10 @@ export function JobFilterSelect({
               </>
             )}
             {loading && jobs.length === 0 && (
-              <div style={{ padding: 10, fontSize: 11, color: '#999' }}>Searching…</div>
+              <div style={{ padding: 10, fontSize: 11, color: 'var(--fo-text-muted)' }}>Searching…</div>
             )}
             {!loading && query.trim() && jobs.length === 0 && (
-              <div style={{ padding: 10, fontSize: 11, color: '#999' }}>No matching jobs</div>
+              <div style={{ padding: 10, fontSize: 11, color: 'var(--fo-text-muted)' }}>No matching jobs</div>
             )}
             {jobs.map((j) => (
               <JobFilterRow
@@ -521,17 +521,17 @@ function JobFilterRow({
         borderBottom: '1px solid #fafafa',
       }}
       onMouseOver={(e) => {
-        if (!active) e.currentTarget.style.background = '#f5f5f5'
+        if (!active) e.currentTarget.style.background = 'var(--fo-border-subtle)'
       }}
       onMouseOut={(e) => {
         e.currentTarget.style.background = active ? '#e8eaf6' : 'transparent'
       }}
     >
-      <div style={{ fontSize: 12, fontWeight: active ? 700 : 500, color: '#1a1a2e' }}>
+      <div style={{ fontSize: 12, fontWeight: active ? 700 : 500, color: 'var(--fo-text-brand)' }}>
         {active ? `✓ ${label}` : label}
       </div>
       {secondary && (
-        <div style={{ fontSize: 10, color: '#888', marginTop: 2 }}>{secondary}</div>
+        <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 2 }}>{secondary}</div>
       )}
     </div>
   )

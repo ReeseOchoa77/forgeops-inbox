@@ -32,7 +32,7 @@ export function EmailAnalysisView({
   return (
     <div>
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Email Analysis</h2>
-      <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px' }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px' }}>
         Workspace-scoped discovery and analysis. Project folders and bidding folders are separate
         operations.
       </p>
@@ -60,7 +60,7 @@ export function EmailAnalysisView({
               padding: '7px 18px',
               fontSize: 13,
               fontWeight: mode === t.id ? 600 : 400,
-              color: mode === t.id ? '#1a1a2e' : '#888',
+              color: mode === t.id ? '#1a1a2e' : 'var(--fo-text-muted)',
               background: 'none',
               border: 'none',
               borderBottom: mode === t.id ? '2px solid #1a1a2e' : '2px solid transparent',

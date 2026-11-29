@@ -87,5 +87,5 @@ export const inboxDateCellStyle: CSSProperties = {
   padding: '7px 14px 7px 12px',
   fontSize: 12,
   whiteSpace: 'nowrap',
-  color: '#999',
+  color: 'var(--fo-text-muted)',
 }

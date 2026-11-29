@@ -49,15 +49,15 @@ export function ClassificationEvidencePanel({
       )}
 
       {vm && vm.format === 'unknown' && (
-        <div style={{ fontSize: 12, color: '#666' }}>Classification evidence present (unrecognized format).</div>
+        <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>Classification evidence present (unrecognized format).</div>
       )}
 
       {n8nReasons.length > 0 && (
         <div style={{ marginTop: vm ? 10 : 0, paddingTop: vm ? 8 : 0, borderTop: vm ? '1px solid #eee' : undefined }}>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
             Review reasons
           </div>
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: '#555', lineHeight: 1.5 }}>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: 'var(--fo-text-secondary)', lineHeight: 1.5 }}>
             {n8nReasons.map((reason) => (
               <li key={reason}>{reason}</li>
             ))}
@@ -77,7 +77,7 @@ function LegacyWeightedEvidence({
 }) {
   return (
     <>
-      <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
         Classification Evidence (legacy weighted)
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 8 }}>
@@ -92,18 +92,18 @@ function LegacyWeightedEvidence({
           return (
             <div key={key} style={{ fontSize: 11 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
-                <span style={{ fontWeight: 600, textTransform: 'capitalize', color: '#555' }}>{key}</span>
-                <span style={{ color: '#888' }}>
+                <span style={{ fontWeight: 600, textTransform: 'capitalize', color: 'var(--fo-text-secondary)' }}>{key}</span>
+                <span style={{ color: 'var(--fo-text-muted)' }}>
                   {pct}% <span style={{ color: '#bbb', fontSize: 10 }}>({Math.round(weight * 100)}% wt)</span>
                 </span>
               </div>
-              <div style={{ height: 6, background: '#eee', borderRadius: 3, overflow: 'hidden', marginBottom: 3 }}>
+              <div style={{ height: 6, background: 'var(--fo-border-subtle)', borderRadius: 3, overflow: 'hidden', marginBottom: 3 }}>
                 <div style={{ height: '100%', width: `${pct}%`, background: barColor, borderRadius: 3 }} />
               </div>
-              <div style={{ fontSize: 10, color: '#999', lineHeight: 1.3 }}>
+              <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', lineHeight: 1.3 }}>
                 {s.explanation ?? `Contributes ${contrib}%`}
                 {key === 'sender' && s.status && (
-                  <span style={{ marginLeft: 4, fontWeight: 500, color: '#555' }}>({s.status})</span>
+                  <span style={{ marginLeft: 4, fontWeight: 500, color: 'var(--fo-text-secondary)' }}>({s.status})</span>
                 )}
               </div>
             </div>
@@ -112,7 +112,7 @@ function LegacyWeightedEvidence({
       </div>
       {vm.legacyFinalBusinessProbability != null && (
         <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: '#333' }}>Final Business Probability</span>
+          <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-primary)' }}>Final Business Probability</span>
           <span
             style={{
               fontSize: 14,
@@ -148,7 +148,7 @@ function NewFlagEvidence({
     <>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#555', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 4 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 4 }}>
             Classification
           </div>
           {vm.categoryLabel && (
@@ -168,16 +168,16 @@ function NewFlagEvidence({
         </div>
         {confidence != null && (
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: 10, color: '#aaa', marginBottom: 2 }}>{vm.confidenceLabel}</div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: '#333' }}>{Math.round(confidence * 100)}%</div>
+            <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginBottom: 2 }}>{vm.confidenceLabel}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--fo-text-primary)' }}>{Math.round(confidence * 100)}%</div>
           </div>
         )}
       </div>
 
       <div style={{ marginBottom: 8 }}>
-        <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 2 }}>Decision</div>
-        <div style={{ fontSize: 13, fontWeight: 600, color: '#222' }}>{vm.decisionTitle}</div>
-        <div style={{ fontSize: 12, color: '#666', marginTop: 2, lineHeight: 1.4 }}>{vm.decisionSummary}</div>
+        <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 2 }}>Decision</div>
+        <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--fo-text-primary)' }}>{vm.decisionTitle}</div>
+        <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 2, lineHeight: 1.4 }}>{vm.decisionSummary}</div>
       </div>
 
       {vm.showOverrideBanner && (
@@ -198,7 +198,7 @@ function NewFlagEvidence({
       )}
 
       {vm.showConfirmedSenderBanner && !vm.showOverrideBanner && (
-        <div style={{ fontSize: 12, color: '#555', marginBottom: 8 }}>
+        <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
           {sender?.status ? formatSenderStatus(sender.status) : 'Confirmed sender'} determined classification.
           Cumulative scoring was not used.
         </div>
@@ -206,7 +206,7 @@ function NewFlagEvidence({
 
       {vm.showStrongSignals && (
         <div style={{ marginBottom: 8 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 4 }}>Strong signals</div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Strong signals</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {semantic.map((s) => (
               <div key={s.key} style={{ fontSize: 12, color: '#444', display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -214,7 +214,7 @@ function NewFlagEvidence({
                   {s.strongFlag ? '✓' : '○'}
                 </span>
                 <span style={{ fontWeight: 600, minWidth: 64 }}>{s.label}</span>
-                <span style={{ color: '#666' }}>
+                <span style={{ color: 'var(--fo-text-secondary)' }}>
                   {s.probabilityPct != null ? `${s.probabilityPct}%` : '—'}
                 </span>
               </div>
@@ -224,12 +224,12 @@ function NewFlagEvidence({
       )}
 
       {sender && (
-        <div style={{ marginBottom: 8, fontSize: 12, color: '#555' }}>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 2 }}>Sender</div>
+        <div style={{ marginBottom: 8, fontSize: 12, color: 'var(--fo-text-secondary)' }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 2 }}>Sender</div>
           <div>
             {formatSenderStatus(sender.status)}
             {vm.showCumulativeBreakdown && (
-              <span style={{ color: '#888' }}>
+              <span style={{ color: 'var(--fo-text-muted)' }}>
                 {' '}
                 · Adjustment: {formatAdjustment(sender.cumulativeAdjustment)}
               </span>
@@ -241,14 +241,14 @@ function NewFlagEvidence({
       {vm.showCumulativeBreakdown && vm.cumulative && (
         <div
           style={{
-            background: '#fff',
+            background: 'var(--fo-bg-card)',
             border: '1px solid #e8e8e8',
             borderRadius: 6,
             padding: '8px 10px',
             marginBottom: 8,
           }}
         >
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.5 }}>
             Cumulative evidence score
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 12px', fontSize: 12, color: '#444' }}>
@@ -272,21 +272,21 @@ function NewFlagEvidence({
               fontSize: 13,
             }}
           >
-            <span style={{ fontWeight: 600, color: '#333' }}>
+            <span style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>
               {vm.cumulative.total ?? '—'} / {vm.cumulative.threshold ?? 150} required
             </span>
             <span style={{ fontWeight: 700, color: vm.categoryLabel === 'BUSINESS' ? '#1565c0' : '#6a1b9a' }}>
               → {vm.categoryLabel === 'BUSINESS' ? 'Business' : vm.categoryLabel === 'PERSONAL' ? 'Personal' : '—'}
             </span>
           </div>
-          <div style={{ fontSize: 10, color: '#999', marginTop: 4 }}>
+          <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 4 }}>
             Evidence score (not a probability percentage)
           </div>
         </div>
       )}
 
       {signature && !signature.includedInDecision && (
-        <div style={{ fontSize: 11, color: '#999', marginTop: 4 }}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 4 }}>
           Signature excluded from classification
           {signature.probabilityPct != null ? ` (${signature.probabilityPct}%)` : ''}.
         </div>

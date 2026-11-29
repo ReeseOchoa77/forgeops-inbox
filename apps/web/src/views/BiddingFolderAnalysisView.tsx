@@ -137,7 +137,7 @@ function ScopeDetailBlock({
     <div style={{ marginBottom: 12, fontSize: 13 }}>
       <div style={{ fontWeight: 600, marginBottom: 4 }}>{title}</div>
       {detail?.tradeCategory ? (
-        <div style={{ color: '#666', marginBottom: 6, fontSize: 12 }}>
+        <div style={{ color: 'var(--fo-text-secondary)', marginBottom: 6, fontSize: 12 }}>
           Trade/category: {detail.tradeCategory}
           {!detail.detailedComplete ? ' · detailed scope incomplete' : ''}
         </div>
@@ -151,13 +151,13 @@ function ScopeDetailBlock({
         <>
           {items.length > 0 ? (
             <div style={{ marginBottom: 6 }}>
-              <div style={{ color: '#888', fontSize: 12 }}>Items</div>
+              <div style={{ color: 'var(--fo-text-muted)', fontSize: 12 }}>Items</div>
               <ul style={{ margin: '2px 0 0', paddingLeft: 18 }}>
                 {items.map((i) => (
                   <li key={`i-${i.name}`}>
                     {i.name}
                     {i.details ? (
-                      <span style={{ color: '#888' }}> — {i.details}</span>
+                      <span style={{ color: 'var(--fo-text-muted)' }}> — {i.details}</span>
                     ) : null}
                   </li>
                 ))}
@@ -166,7 +166,7 @@ function ScopeDetailBlock({
           ) : null}
           {work.length > 0 ? (
             <div style={{ marginBottom: 6 }}>
-              <div style={{ color: '#888', fontSize: 12 }}>
+              <div style={{ color: 'var(--fo-text-muted)', fontSize: 12 }}>
                 {items.length === 0 ? 'Work identified' : 'Work'}
               </div>
               <ul style={{ margin: '2px 0 0', paddingLeft: 18 }}>
@@ -178,13 +178,13 @@ function ScopeDetailBlock({
           ) : null}
           {exclusions.length > 0 ? (
             <div style={{ marginBottom: 6 }}>
-              <div style={{ color: '#888', fontSize: 12 }}>Exclusions</div>
+              <div style={{ color: 'var(--fo-text-muted)', fontSize: 12 }}>Exclusions</div>
               <ul style={{ margin: '2px 0 0', paddingLeft: 18 }}>
                 {exclusions.map((i) => (
                   <li key={`e-${i.name}`}>
                     {i.name}
                     {i.details ? (
-                      <span style={{ color: '#888' }}> — {i.details}</span>
+                      <span style={{ color: 'var(--fo-text-muted)' }}> — {i.details}</span>
                     ) : null}
                   </li>
                 ))}
@@ -193,13 +193,13 @@ function ScopeDetailBlock({
           ) : null}
           {qualifications.length > 0 ? (
             <div style={{ marginBottom: 6 }}>
-              <div style={{ color: '#888', fontSize: 12 }}>Qualifications</div>
+              <div style={{ color: 'var(--fo-text-muted)', fontSize: 12 }}>Qualifications</div>
               <ul style={{ margin: '2px 0 0', paddingLeft: 18 }}>
                 {qualifications.map((i) => (
                   <li key={`q-${i.name}`}>
                     {i.name}
                     {i.details ? (
-                      <span style={{ color: '#888' }}> — {i.details}</span>
+                      <span style={{ color: 'var(--fo-text-muted)' }}> — {i.details}</span>
                     ) : null}
                   </li>
                 ))}
@@ -208,7 +208,7 @@ function ScopeDetailBlock({
           ) : null}
         </>
       ) : (
-        <div style={{ color: '#666' }}>
+        <div style={{ color: 'var(--fo-text-secondary)' }}>
           {fallback?.trim() || 'Detailed scope unknown / needs review'}
         </div>
       )}
@@ -959,7 +959,7 @@ export function BiddingFolderAnalysisView({
 
   return (
     <div>
-      <p style={{ fontSize: 13, color: '#666', margin: '0 0 8px', lineHeight: 1.45 }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', margin: '0 0 8px', lineHeight: 1.45 }}>
         Reconstruct historical bids from Quotes: find the original Bid email (Bid Invites
         first, Inbox fallback), build Bid Candidates, check existing Jobs, then Import
         explicitly. Clear Analysis removes reconstructable scan indexes for this
@@ -968,7 +968,7 @@ export function BiddingFolderAnalysisView({
       <p
         style={{
           fontSize: 12,
-          color: '#888',
+          color: 'var(--fo-text-muted)',
           margin: '0 0 12px',
           letterSpacing: 0.2,
         }}
@@ -1009,7 +1009,7 @@ export function BiddingFolderAnalysisView({
               flexDirection: 'column',
               gap: 4,
               fontSize: 12,
-              color: '#555',
+              color: 'var(--fo-text-secondary)',
               minWidth: 220,
               flex: 1,
             }}
@@ -1049,7 +1049,7 @@ export function BiddingFolderAnalysisView({
               flexDirection: 'column',
               gap: 4,
               fontSize: 12,
-              color: '#555',
+              color: 'var(--fo-text-secondary)',
               minWidth: 160,
             }}
           >
@@ -1080,7 +1080,7 @@ export function BiddingFolderAnalysisView({
                 flexDirection: 'column',
                 gap: 4,
                 fontSize: 12,
-                color: '#555',
+                color: 'var(--fo-text-secondary)',
               }}
             >
               Quotes since
@@ -1110,10 +1110,10 @@ export function BiddingFolderAnalysisView({
             </button>
           )}
         </div>
-        <p style={{ margin: '8px 0 0', fontSize: 12, color: '#888', lineHeight: 1.4 }}>
+        <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--fo-text-muted)', lineHeight: 1.4 }}>
           {SCAN_QUOTES_HELPER}
         </p>
-        <p style={{ margin: '4px 0 0', fontSize: 12, color: '#888', lineHeight: 1.4 }}>
+        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--fo-text-muted)', lineHeight: 1.4 }}>
           {BID_EMAIL_SEARCH_HELPER}
         </p>
 
@@ -1136,7 +1136,7 @@ export function BiddingFolderAnalysisView({
         )}
 
         {(busy || (progress && !analysisComplete) || (runStatus && busy)) && (
-          <div style={{ marginTop: 12, fontSize: 12, color: '#333' }}>
+          <div style={{ marginTop: 12, fontSize: 12, color: 'var(--fo-text-primary)' }}>
             <div style={{ fontWeight: 600, marginBottom: 8 }}>
               SCAN QUOTES
               {runStatus ? ` · ${runStatus}` : ''}
@@ -1146,7 +1146,7 @@ export function BiddingFolderAnalysisView({
                 </span>
               ) : null}
               {runId && (
-                <span style={{ fontWeight: 400, color: '#888', marginLeft: 8 }}>
+                <span style={{ fontWeight: 400, color: 'var(--fo-text-muted)', marginLeft: 8 }}>
                   run {runId.slice(0, 8)}…
                 </span>
               )}
@@ -1168,7 +1168,7 @@ export function BiddingFolderAnalysisView({
                     ? '#2e7d32'
                     : state === 'active'
                       ? '#1565c0'
-                      : '#999'
+                      : 'var(--fo-text-muted)'
                 return (
                   <li
                     key={stage.phase}
@@ -1183,7 +1183,7 @@ export function BiddingFolderAnalysisView({
                     <span style={{ width: 14 }}>{mark}</span>
                     <span>{stage.label}</span>
                     {state === 'active' && progress?.currentFolderName && (
-                      <span style={{ color: '#888', fontWeight: 400 }}>
+                      <span style={{ color: 'var(--fo-text-muted)', fontWeight: 400 }}>
                         · {progress.currentFolderName}
                       </span>
                     )}
@@ -1198,7 +1198,7 @@ export function BiddingFolderAnalysisView({
                   display: 'flex',
                   flexWrap: 'wrap',
                   gap: 12,
-                  color: '#666',
+                  color: 'var(--fo-text-secondary)',
                 }}
               >
                 <span>
@@ -1237,7 +1237,7 @@ export function BiddingFolderAnalysisView({
               flexWrap: 'wrap',
               gap: 12,
               fontSize: 12,
-              color: '#666',
+              color: 'var(--fo-text-secondary)',
             }}
           >
             <span>
@@ -1314,7 +1314,7 @@ export function BiddingFolderAnalysisView({
                   Select ready
                 </button>
                 {loadingCandidates && (
-                  <span style={{ fontSize: 12, color: '#888' }}>Loading…</span>
+                  <span style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Loading…</span>
                 )}
               </div>
             </div>
@@ -1330,7 +1330,7 @@ export function BiddingFolderAnalysisView({
                   <tr
                     style={{
                       textAlign: 'left',
-                      background: '#fafafa',
+                      background: 'var(--fo-bg-subtle)',
                       position: 'sticky',
                       top: 0,
                       zIndex: 1,
@@ -1353,7 +1353,7 @@ export function BiddingFolderAnalysisView({
                     <tr>
                       <td
                         colSpan={10}
-                        style={{ padding: 16, color: '#888', textAlign: 'center' }}
+                        style={{ padding: 16, color: 'var(--fo-text-muted)', textAlign: 'center' }}
                       >
                         <div style={{ fontWeight: 600, marginBottom: 4 }}>
                           No bidding analysis results
@@ -1389,7 +1389,7 @@ export function BiddingFolderAnalysisView({
                             {c.proposedProjectName || 'Untitled'}
                           </div>
                           {c.proposedJobNumber ? (
-                            <div style={{ fontSize: 11, color: '#888' }}>
+                            <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
                               #{c.proposedJobNumber}
                             </div>
                           ) : null}
@@ -1400,7 +1400,7 @@ export function BiddingFolderAnalysisView({
                         <td style={{ padding: '8px 10px' }}>
                           {formatMoney(c.quoteAmount, c.quoteCurrency)}
                           {c.quoteCount > 1 ? (
-                            <div style={{ fontSize: 11, color: '#888' }}>
+                            <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
                               {c.quoteCount} quotes
                             </div>
                           ) : null}
@@ -1416,13 +1416,13 @@ export function BiddingFolderAnalysisView({
                         <td style={{ padding: '8px 10px' }}>
                           {formatDateOnly(c.proposedBidDueAt)}
                         </td>
-                        <td style={{ padding: '8px 10px', fontSize: 12, color: '#555' }}>
+                        <td style={{ padding: '8px 10px', fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                           {scopeListPreview(c)}
                         </td>
                         <td style={{ padding: '8px 10px' }}>
                           {existingJobMatchLabel(c.existingJobMatchStatus)}
                           {c.proposedExistingJob ? (
-                            <div style={{ fontSize: 11, color: '#666' }}>
+                            <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                               {c.proposedExistingJob.jobNumber
                                 ? `${c.proposedExistingJob.jobNumber} — `
                                 : ''}
@@ -1481,7 +1481,7 @@ export function BiddingFolderAnalysisView({
           {(detail || loadingDetail) && (
             <div className="card" style={{ padding: 14 }}>
               {loadingDetail && !detail ? (
-                <p style={{ margin: 0, color: '#888', fontSize: 13 }}>Loading…</p>
+                <p style={{ margin: 0, color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading…</p>
               ) : detail ? (
                 <>
                   <div
@@ -1594,19 +1594,19 @@ export function BiddingFolderAnalysisView({
                         gap: '4px 8px',
                       }}
                     >
-                      <dt style={{ color: '#888' }}>Customer / GC</dt>
+                      <dt style={{ color: 'var(--fo-text-muted)' }}>Customer / GC</dt>
                       <dd style={{ margin: 0 }}>
                         {detail.proposedCustomerName || '—'}
                       </dd>
-                      <dt style={{ color: '#888' }}>Project #</dt>
+                      <dt style={{ color: 'var(--fo-text-muted)' }}>Project #</dt>
                       <dd style={{ margin: 0 }}>
                         {detail.proposedJobNumber || '—'}
                       </dd>
-                      <dt style={{ color: '#888' }}>Bid Due</dt>
+                      <dt style={{ color: 'var(--fo-text-muted)' }}>Bid Due</dt>
                       <dd style={{ margin: 0 }}>
                         {formatDateOnly(detail.proposedBidDueAt)}
                       </dd>
-                      <dt style={{ color: '#888' }}>Original Bid Request</dt>
+                      <dt style={{ color: 'var(--fo-text-muted)' }}>Original Bid Request</dt>
                       <dd style={{ margin: 0 }}>
                         {(() => {
                           const invite = detail.emails?.find(
@@ -1621,7 +1621,7 @@ export function BiddingFolderAnalysisView({
                           return (
                             <>
                               <div>{invite.email.subject}</div>
-                              <div style={{ fontSize: 12, color: '#666' }}>
+                              <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                                 {[
                                   invite.email.senderName ||
                                     invite.email.senderEmail,
@@ -1637,7 +1637,7 @@ export function BiddingFolderAnalysisView({
                           )
                         })()}
                       </dd>
-                      <dt style={{ color: '#888' }}>Source</dt>
+                      <dt style={{ color: 'var(--fo-text-muted)' }}>Source</dt>
                       <dd style={{ margin: 0 }}>
                         {originalBidSourceLabel(detail.originalBidSource)}
                         {detail.originalBidSource === 'NONE' ? (
@@ -1646,7 +1646,7 @@ export function BiddingFolderAnalysisView({
                           </span>
                         ) : null}
                       </dd>
-                      <dt style={{ color: '#888' }}>Quotes</dt>
+                      <dt style={{ color: 'var(--fo-text-muted)' }}>Quotes</dt>
                       <dd style={{ margin: 0 }}>
                         {detail.quotes && detail.quotes.length > 0
                           ? detail.quotes.map((q, i) => (
@@ -1665,7 +1665,7 @@ export function BiddingFolderAnalysisView({
                       </dd>
                       {detail.proposedNotes ? (
                         <>
-                          <dt style={{ color: '#888' }}>Notes</dt>
+                          <dt style={{ color: 'var(--fo-text-muted)' }}>Notes</dt>
                           <dd style={{ margin: 0 }}>{detail.proposedNotes}</dd>
                         </>
                       ) : null}
@@ -1703,7 +1703,7 @@ export function BiddingFolderAnalysisView({
                       <ul style={{ margin: 0, paddingLeft: 18 }}>
                         {detail.emails.map((link) => (
                           <li key={link.id}>
-                            <span style={{ color: '#888' }}>
+                            <span style={{ color: 'var(--fo-text-muted)' }}>
                               {candidateEmailRoleLabel(link.role)}
                             </span>
                             {' — '}
@@ -1718,7 +1718,7 @@ export function BiddingFolderAnalysisView({
                     style={{
                       marginBottom: 12,
                       padding: 10,
-                      background: '#fafafa',
+                      background: 'var(--fo-bg-subtle)',
                       borderRadius: 6,
                       fontSize: 13,
                     }}
@@ -1808,7 +1808,7 @@ export function BiddingFolderAnalysisView({
                             borderTop: '1px solid #f0f0f0',
                           }}
                         >
-                          <span style={{ color: '#888' }}>{link.role}</span>{' '}
+                          <span style={{ color: 'var(--fo-text-muted)' }}>{link.role}</span>{' '}
                           {link.email.subject || '(no subject)'}
                           {onOpenMessage && selectedConnectionId && (
                             <button
@@ -1849,7 +1849,7 @@ export function BiddingFolderAnalysisView({
           >
             <strong style={{ fontSize: 13 }}>Quotes ({quotes.length})</strong>
             {loadingQuotes && (
-              <span style={{ fontSize: 12, color: '#888' }}>Loading…</span>
+              <span style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Loading…</span>
             )}
           </div>
           {editingQuoteId && (
@@ -1857,7 +1857,7 @@ export function BiddingFolderAnalysisView({
               style={{
                 padding: 12,
                 borderBottom: '1px solid #eee',
-                background: '#fafafa',
+                background: 'var(--fo-bg-subtle)',
                 display: 'grid',
                 gap: 8,
                 fontSize: 13,
@@ -1937,7 +1937,7 @@ export function BiddingFolderAnalysisView({
                 <tr
                   style={{
                     textAlign: 'left',
-                    background: '#fafafa',
+                    background: 'var(--fo-bg-subtle)',
                     position: 'sticky',
                     top: 0,
                     zIndex: 1,
@@ -1956,7 +1956,7 @@ export function BiddingFolderAnalysisView({
                   <tr>
                     <td
                       colSpan={6}
-                      style={{ padding: 16, color: '#888', textAlign: 'center' }}
+                      style={{ padding: 16, color: 'var(--fo-text-muted)', textAlign: 'center' }}
                     >
                       No Quotes yet. {EMPTY_ANALYSIS_MESSAGE}
                     </td>
@@ -1967,7 +1967,7 @@ export function BiddingFolderAnalysisView({
                     <td style={{ padding: '8px 10px' }}>
                       {q.displayName || q.sourceSubject || '—'}
                       {q.displayName && q.sourceSubject && q.displayName !== q.sourceSubject ? (
-                        <div style={{ fontSize: 11, color: '#888' }}>
+                        <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
                           Source: {q.sourceSubject}
                         </div>
                       ) : null}
@@ -1978,7 +1978,7 @@ export function BiddingFolderAnalysisView({
                           matchStatus: q.matchStatus,
                         })
                         return label ? (
-                          <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>
+                          <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2 }}>
                             {label}
                             {(() => {
                               const ev =
@@ -2015,7 +2015,7 @@ export function BiddingFolderAnalysisView({
                     </td>
                     <td style={{ padding: '8px 10px' }}>
                       <div>{q.matchStatus}</div>
-                      <div style={{ fontSize: 11, color: '#666' }}>
+                      <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                         {q.bidCandidateName || 'Unmatched'}
                       </div>
                     </td>
@@ -2159,7 +2159,7 @@ export function BiddingFolderAnalysisView({
               Search
             </button>
           </div>
-          <p style={{ margin: '0 0 8px', fontSize: 12, color: '#888' }}>
+          <p style={{ margin: '0 0 8px', fontSize: 12, color: 'var(--fo-text-muted)' }}>
             Discovery emails used in this analysis (Quotes first; Bid Invites for
             original request matching).
           </p>
@@ -2169,10 +2169,10 @@ export function BiddingFolderAnalysisView({
             style={{ maxHeight: 420, overflowY: 'auto', fontSize: 13 }}
           >
             {loadingList && items.length === 0 && (
-              <p style={{ color: '#888' }}>Loading…</p>
+              <p style={{ color: 'var(--fo-text-muted)' }}>Loading…</p>
             )}
             {!loadingList && items.length === 0 && (
-              <p style={{ color: '#888' }}>
+              <p style={{ color: 'var(--fo-text-muted)' }}>
                 No source emails yet. {EMPTY_ANALYSIS_MESSAGE}
               </p>
             )}
@@ -2193,7 +2193,7 @@ export function BiddingFolderAnalysisView({
                       style={{
                         fontSize: 11,
                         fontWeight: 500,
-                        color: '#888',
+                        color: 'var(--fo-text-muted)',
                         marginRight: 6,
                       }}
                     >
@@ -2201,7 +2201,7 @@ export function BiddingFolderAnalysisView({
                     </span>
                     {item.email.subject || '(no subject)'}
                   </div>
-                  <div style={{ fontSize: 12, color: '#666' }}>
+                  <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                     {item.email.senderName || item.email.senderEmail} ·{' '}
                     {formatWhen(item.email.receivedAt || item.email.sentAt)}
                     {item.email.hasAttachments
@@ -2224,10 +2224,10 @@ export function BiddingFolderAnalysisView({
               </div>
             ))}
             {loadingMore && (
-              <p style={{ color: '#888', fontSize: 12 }}>Loading more…</p>
+              <p style={{ color: 'var(--fo-text-muted)', fontSize: 12 }}>Loading more…</p>
             )}
             {!hasMore && items.length > 0 && (
-              <p style={{ color: '#aaa', fontSize: 12, marginTop: 8 }}>
+              <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, marginTop: 8 }}>
                 {total} total
               </p>
             )}
@@ -2267,7 +2267,7 @@ export function BiddingFolderAnalysisView({
             <div
               style={{
                 fontSize: 12,
-                color: '#374151',
+                color: 'var(--fo-text-primary)',
                 maxWidth: 320,
                 textAlign: 'right',
                 lineHeight: 1.35,

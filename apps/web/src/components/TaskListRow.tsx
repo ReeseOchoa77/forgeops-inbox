@@ -32,8 +32,8 @@ const selectStyle: CSSProperties = {
   fontSize: 12,
   border: '1px solid #ddd',
   borderRadius: 6,
-  background: '#fff',
-  color: '#333',
+  background: 'var(--fo-bg-card)',
+  color: 'var(--fo-text-primary)',
   maxWidth: 180,
 }
 
@@ -49,7 +49,7 @@ export function TaskProvenanceLine({
   onOpenEmail?: (emailId: string) => void
 }) {
   if (!sourceEmail) {
-    return <div style={{ fontSize: 12, color: '#999', marginTop: 2 }}>Manual task</div>
+    return <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginTop: 2 }}>Manual task</div>
   }
   const subtype = businessSubtypeLabel(sourceEmail.businessSubtype)
   const sender =
@@ -80,7 +80,7 @@ export function TaskProvenanceLine({
       >
         {sourceEmail.subject?.trim() || '(no subject)'}
       </button>
-      <div style={{ fontSize: 11, color: '#888', marginTop: 1 }}>
+      <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 1 }}>
         {sender}
         {subtype ? ` · ${subtype}` : ''}
       </div>
@@ -132,7 +132,7 @@ export function TaskListRow({
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: '#1a1a2e' }}>
+        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--fo-text-brand)' }}>
           {isPinned ? '📌 ' : ''}
           {title}
         </div>
@@ -149,11 +149,11 @@ export function TaskListRow({
             gap: 10,
             marginTop: 8,
             fontSize: 12,
-            color: '#666',
+            color: 'var(--fo-text-secondary)',
             alignItems: 'center',
           }}
         >
-          <span style={{ color: overdue ? '#c62828' : '#666', fontWeight: overdue ? 600 : 400 }}>
+          <span style={{ color: overdue ? '#c62828' : 'var(--fo-text-secondary)', fontWeight: overdue ? 600 : 400 }}>
             Due {formatDate(dueAt)}
           </span>
           <PriorityBadge priority={priority} />

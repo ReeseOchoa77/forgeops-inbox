@@ -156,7 +156,7 @@ export function AddMonitoredMailboxModal({
     >
       <div
         style={{
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           borderRadius: 8,
           maxWidth: 520,
           width: '100%',
@@ -176,7 +176,7 @@ export function AddMonitoredMailboxModal({
             &times;
           </button>
         </div>
-        <p style={{ fontSize: 12, color: '#666', margin: '0 0 14px', lineHeight: 1.45 }}>
+        <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', margin: '0 0 14px', lineHeight: 1.45 }}>
           Select a team member, then authorize their mailbox with Microsoft or Google.
           The signed-in provider account must match their email exactly.
         </p>
@@ -193,7 +193,7 @@ export function AddMonitoredMailboxModal({
         <div style={{ marginBottom: 14 }}>
           <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Team member</div>
           {eligible.length === 0 ? (
-            <p style={{ fontSize: 12, color: '#888', margin: 0 }}>
+            <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>
               No active team members. Add people under Team Access first.
             </p>
           ) : (
@@ -221,7 +221,7 @@ export function AddMonitoredMailboxModal({
                     }}
                   >
                     <div style={{ fontSize: 13, fontWeight: 600 }}>{m.email}</div>
-                    <div style={{ fontSize: 11, color: '#666', marginTop: 2 }}>
+                    <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                       Role: {m.role} · {memberMailboxStateLabel(state)}
                     </div>
                   </button>
@@ -256,7 +256,7 @@ export function AddMonitoredMailboxModal({
                       borderRadius: 6,
                       border: provider === p.id ? '1px solid #1a1a2e' : '1px solid #ddd',
                       background: provider === p.id ? '#1a1a2e' : '#fff',
-                      color: provider === p.id ? '#fff' : '#333',
+                      color: provider === p.id ? '#fff' : 'var(--fo-text-primary)',
                       cursor: 'pointer',
                     }}
                   >

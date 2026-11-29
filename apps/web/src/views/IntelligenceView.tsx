@@ -153,7 +153,7 @@ function IntelligenceControlCenter({
     >
       <div style={{ flexShrink: 0 }}>
         <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Intelligence Control Center</h2>
-        <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px', maxWidth: 760 }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px', maxWidth: 760 }}>
           Manage, evaluate, and inspect ForgeOps intelligent systems. Systems are loaded from the
           canonical Intelligence Registry — metrics appear only when real evaluation data exists.
         </p>
@@ -222,7 +222,7 @@ function IntelligenceControlCenter({
           </div>
         )}
         {loading ? (
-          <div style={{ color: '#6b7280', fontSize: 13 }}>Loading intelligence…</div>
+          <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13 }}>Loading intelligence…</div>
         ) : section === 'overview' ? (
           <ControlOverview
             workspaceId={workspaceId}
@@ -362,11 +362,11 @@ function ControlOverview({
                     data-testid={`intelligence-card-${c.id}`}
                   >
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                      <span style={{ fontSize: 15, fontWeight: 680, color: '#111827' }}>{c.name}</span>
+                      <span style={{ fontSize: 15, fontWeight: 680, color: 'var(--fo-text-primary)' }}>{c.name}</span>
                       <TypeBadge type={c.type} />
                       <StatusBadge status={c.status} />
                     </div>
-                    <div style={{ fontSize: 13, color: '#4b5563', marginTop: 6, textAlign: 'left' }}>
+                    <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 6, textAlign: 'left' }}>
                       {c.description}
                     </div>
                     <div
@@ -376,7 +376,7 @@ function ControlOverview({
                         flexWrap: 'wrap',
                         marginTop: 8,
                         fontSize: 12,
-                        color: '#6b7280',
+                        color: 'var(--fo-text-secondary)',
                       }}
                     >
                       <span>Version: {c.version}</span>
@@ -451,7 +451,7 @@ function EmailClassificationSection({
 
   if (!component) {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280' }}>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
         Email Classification is not registered in this workspace catalog.
       </div>
     )
@@ -477,7 +477,7 @@ function EmailClassificationSection({
     return (
       <div style={{ maxWidth: 760 }}>
         <h3 style={sectionH}>Type Classification</h3>
-        <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
           BUSINESS / PERSONAL mailbox category and related deterministic gates. Prompts and live
           reclassification are not edited from this page.
         </p>
@@ -486,12 +486,12 @@ function EmailClassificationSection({
             {typeRules.map((r) => (
               <li key={r.id} style={{ marginBottom: 8 }}>
                 <strong>{r.title}</strong>
-                <div style={{ color: '#4b5563' }}>{r.summary}</div>
+                <div style={{ color: 'var(--fo-text-secondary)' }}>{r.summary}</div>
               </li>
             ))}
           </ul>
         ) : (
-          <p style={{ fontSize: 13, color: '#6b7280' }}>
+          <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
             {component.rules.available === false
               ? component.rules.reason
               : component.rules.summary}
@@ -511,14 +511,14 @@ function EmailClassificationSection({
     return (
       <div style={{ maxWidth: 760 }}>
         <h3 style={sectionH}>Subtype Classification</h3>
-        <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
           Business subtype assignment for BUSINESS emails. Production prompts remain read-only in
           Manage → Intelligence.
         </p>
         {subtypeRule && (
           <div style={{ fontSize: 13, marginBottom: 12 }}>
             <strong>{subtypeRule.title}</strong>
-            <div style={{ color: '#4b5563' }}>{subtypeRule.summary}</div>
+            <div style={{ color: 'var(--fo-text-secondary)' }}>{subtypeRule.summary}</div>
           </div>
         )}
         <KV
@@ -548,7 +548,7 @@ function EmailClassificationSection({
     return (
       <div style={{ maxWidth: 760 }}>
         <h3 style={sectionH}>Subtype Taxonomy</h3>
-        <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
           Canonical business subtypes from shared taxonomy ({BUSINESS_SUBTYPE_KEYS.length} keys).
           Editing taxonomy is not available from this page.
         </p>
@@ -576,8 +576,8 @@ function EmailClassificationSection({
 
   if (sub === 'evaluations') {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280', maxWidth: 640 }}>
-        <h3 style={{ ...sectionH, color: '#111827' }}>Evaluations</h3>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', maxWidth: 640 }}>
+        <h3 style={{ ...sectionH, color: 'var(--fo-text-primary)' }}>Evaluations</h3>
         {component.evaluation.supported ? (
           <>
             <p style={{ marginTop: 0 }}>
@@ -626,7 +626,7 @@ function JobIntelligenceSection({
   return (
     <div style={{ display: 'grid', gap: 12, maxWidth: 760 }}>
       <h3 style={sectionH}>Job Intelligence</h3>
-      <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
         Production Job Intelligence lives on each Job&apos;s Intelligence tab. Use Intelligence Lab
         for isolated experiments that never mutate EmailMessage.jobId or production intelligence
         tables. Job Matcher models and Job Intelligence models are selected independently.
@@ -639,7 +639,7 @@ function JobIntelligenceSection({
           </button>
         </>
       ) : (
-        <div style={{ fontSize: 13, color: '#6b7280' }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
           Job Intelligence is not registered in this workspace catalog.
         </div>
       )}
@@ -670,7 +670,7 @@ function JobMatcherSection({
 
   if (!component) {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280' }}>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
         Job Matcher is not registered in this workspace catalog.
       </div>
     )
@@ -689,7 +689,7 @@ function JobMatcherSection({
             }% (in-browser session only)`}
           />
         ) : (
-          <p style={{ fontSize: 13, color: '#6b7280', margin: 0 }}>
+          <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', margin: 0 }}>
             No evaluation results in this browser session. Run Historical Evaluations to populate
             metrics — nothing is invented here.
           </p>
@@ -706,7 +706,7 @@ function JobMatcherSection({
     return (
       <div style={{ maxWidth: 720 }}>
         <h3 style={sectionH}>Matcher Policies</h3>
-        <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
           Identity policies from the shared Job Match policy registry. Production selection is not
           changed from this page.
         </p>
@@ -730,7 +730,7 @@ function JobMatcherSection({
                   <span style={badge('#fef3c7', '#92400e')}>Experimental</span>
                 )}
               </div>
-              <div style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>id: {row.id}</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>id: {row.id}</div>
             </div>
           ))}
         </div>
@@ -740,8 +740,8 @@ function JobMatcherSection({
 
   if (sub === 'history') {
     return (
-      <div style={{ maxWidth: 640, fontSize: 13, color: '#4b5563' }}>
-        <h3 style={{ ...sectionH, color: '#111827' }}>Evaluation History</h3>
+      <div style={{ maxWidth: 640, fontSize: 13, color: 'var(--fo-text-secondary)' }}>
+        <h3 style={{ ...sectionH, color: 'var(--fo-text-primary)' }}>Evaluation History</h3>
         <p style={{ marginTop: 0 }}>
           Persistent server-side evaluation history is not available yet. Completed Job Matcher
           evaluation results restore from SPA session memory when you return to Intelligence in this
@@ -750,7 +750,7 @@ function JobMatcherSection({
         {session?.result ? (
           <SessionEvalHistoryCard result={session.result} />
         ) : (
-          <p style={{ color: '#6b7280' }}>No completed evaluation in this session.</p>
+          <p style={{ color: 'var(--fo-text-secondary)' }}>No completed evaluation in this session.</p>
         )}
       </div>
     )
@@ -760,7 +760,7 @@ function JobMatcherSection({
   return (
     <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {sub === 'comparisons' && (
-        <p style={{ fontSize: 12, color: '#6b7280', margin: '0 0 8px', flexShrink: 0 }}>
+        <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', margin: '0 0 8px', flexShrink: 0 }}>
           Use Model Selection (Single or Compare) to evaluate any registered policy subset. After a
           run, switch Matcher results without re-running — metrics follow the selected evaluated
           policy.
@@ -804,9 +804,9 @@ function CategorySystemsSection({
     return (
       <div style={{ maxWidth: 720 }}>
         <h3 style={sectionH}>{title}</h3>
-        <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>{description}</p>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>{description}</p>
         {items.length === 0 ? (
-          <p style={{ fontSize: 13, color: '#6b7280' }}>
+          <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
             {emptyPlannedNote ?? 'No systems registered in this category.'}
           </p>
         ) : (
@@ -814,12 +814,12 @@ function CategorySystemsSection({
             {items.map((c) => (
               <li key={c.id} style={{ marginBottom: 8 }}>
                 <strong>{c.name}</strong>
-                <span style={{ color: '#6b7280' }}>
+                <span style={{ color: 'var(--fo-text-secondary)' }}>
                   {' '}
                   · {intelligenceStatusLabel(c.status)} · evaluation{' '}
                   {c.evaluation.supported ? 'declared' : 'not supported'}
                 </span>
-                <div style={{ color: '#4b5563' }}>{c.description}</div>
+                <div style={{ color: 'var(--fo-text-secondary)' }}>{c.description}</div>
               </li>
             ))}
           </ul>
@@ -830,7 +830,7 @@ function CategorySystemsSection({
 
   if (items.length === 0) {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280', maxWidth: 640 }}>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', maxWidth: 640 }}>
         {emptyPlannedNote ?? 'No systems registered in this category.'}
       </div>
     )
@@ -847,14 +847,14 @@ function CategorySystemsSection({
           data-testid={`intelligence-card-${c.id}`}
         >
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: 15, fontWeight: 680, color: '#111827' }}>{c.name}</span>
+            <span style={{ fontSize: 15, fontWeight: 680, color: 'var(--fo-text-primary)' }}>{c.name}</span>
             <TypeBadge type={c.type} />
             <StatusBadge status={c.status} />
           </div>
-          <div style={{ fontSize: 13, color: '#4b5563', marginTop: 6, textAlign: 'left' }}>
+          <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 6, textAlign: 'left' }}>
             {c.description}
           </div>
-          <div style={{ marginTop: 8, fontSize: 12, color: '#6b7280' }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: 'var(--fo-text-secondary)' }}>
             Version: {c.version} · Evaluation:{' '}
             {c.evaluation.supported ? 'available' : 'unavailable'}
           </div>
@@ -915,7 +915,7 @@ function IntelligenceDetail({
   }, [workspaceId, userId, tab, intelUi])
 
   if (loading) {
-    return <div style={{ color: '#6b7280', fontSize: 13 }}>Loading…</div>
+    return <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13 }}>Loading…</div>
   }
   if (!component) {
     return (
@@ -961,7 +961,7 @@ function IntelligenceDetail({
           <TypeBadge type={component.type} />
           <StatusBadge status={component.status} />
           {autoAssignFlag && (
-            <span style={{ fontSize: 11, color: '#6b7280' }}>
+            <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
               Auto Assign {autoAssignFlag.defaultEnabled ? 'ON' : 'OFF'}
             </span>
           )}
@@ -969,7 +969,7 @@ function IntelligenceDetail({
         <div
           style={{
             fontSize: 12,
-            color: '#6b7280',
+            color: 'var(--fo-text-secondary)',
             marginTop: 4,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -1062,11 +1062,11 @@ function OverviewSection({ component }: { component: IntelligenceSafeDto }) {
       />
       {component.featureFlags.length > 0 && (
         <div>
-          <div style={{ color: '#6b7280', marginBottom: 4 }}>Feature flags</div>
+          <div style={{ color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Feature flags</div>
           {component.featureFlags.map((f) => (
             <div key={f.envName} style={{ marginBottom: 6 }}>
               <code style={{ fontSize: 12 }}>{f.envName}</code>
-              <span style={{ color: '#6b7280' }}>
+              <span style={{ color: 'var(--fo-text-secondary)' }}>
                 {' '}
                 · default {f.defaultEnabled ? 'ON' : 'OFF'} — {f.effect}
               </span>
@@ -1099,17 +1099,17 @@ function InstructionsRulesSection({
         <section>
           <h3 style={sectionH}>Instructions (read-only)</h3>
           {component.instructions.available === false ? (
-            <p style={{ fontSize: 13, color: '#6b7280' }}>{component.instructions.reason}</p>
+            <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>{component.instructions.reason}</p>
           ) : (
             <>
-              <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>
+              <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
                 {component.instructions.summary} Editing production prompts is not available in V1.
               </p>
               {instructions.map((row) => (
                 <div key={row.key} style={{ marginBottom: 12 }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: '#374151' }}>{row.key}</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-primary)' }}>{row.key}</div>
                   {row.note && !row.text ? (
-                    <p style={{ fontSize: 12, color: '#6b7280' }}>{row.note}</p>
+                    <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>{row.note}</p>
                   ) : (
                     <pre style={preStyle}>{row.text ?? '(unavailable)'}</pre>
                   )}
@@ -1123,16 +1123,16 @@ function InstructionsRulesSection({
         <section>
           <h3 style={sectionH}>Rules</h3>
           {component.rules.available === false ? (
-            <p style={{ fontSize: 13, color: '#6b7280' }}>{component.rules.reason}</p>
+            <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>{component.rules.reason}</p>
           ) : (
             <>
-              <p style={{ fontSize: 13, color: '#6b7280', marginTop: 0 }}>{component.rules.summary}</p>
+              <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 0 }}>{component.rules.summary}</p>
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
                 {component.rules.items.map((r) => (
                   <li key={r.id} style={{ marginBottom: 8 }}>
                     <strong>{r.title}</strong>
-                    {r.version ? <span style={{ color: '#6b7280' }}> · {r.version}</span> : null}
-                    <div style={{ color: '#4b5563' }}>{r.summary}</div>
+                    {r.version ? <span style={{ color: 'var(--fo-text-secondary)' }}> · {r.version}</span> : null}
+                    <div style={{ color: 'var(--fo-text-secondary)' }}>{r.summary}</div>
                   </li>
                 ))}
               </ul>
@@ -1159,7 +1159,7 @@ function EvaluationSection({
 }) {
   if (!component.evaluation.supported) {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280', maxWidth: 640 }}>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', maxWidth: 640 }}>
         <p style={{ marginTop: 0 }}>Evaluation is not available for this intelligence.</p>
         <p>{component.evaluation.notes}</p>
         <p>
@@ -1172,7 +1172,7 @@ function EvaluationSection({
 
   if (component.id !== 'job-matcher') {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280' }}>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
         Evaluation is declared (`{component.evaluation.evaluatorId}`), but a Manage UI runner is only
         wired for Job Matcher in V1. {component.evaluation.notes}
       </div>
@@ -1227,7 +1227,7 @@ function TestSection({
 
   if (component.id !== 'job-matcher') {
     return (
-      <div style={{ fontSize: 13, color: '#6b7280' }}>
+      <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
         Test One is implemented for Job Matcher in V1. Other systems show stored metadata only —
         live LLM re-runs are not auto-triggered from this page.
       </div>
@@ -1250,7 +1250,7 @@ function TestSection({
 
   return (
     <div style={{ maxWidth: 800 }}>
-      <p style={{ fontSize: 13, color: '#6b7280' }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)' }}>
         Select an existing authoritative email. Runs the Marker pipeline read-only (evaluation mode +
         holdout). No Job assignment is written.
       </p>
@@ -1298,7 +1298,7 @@ function TestSection({
           {(test.result.markerTrace ?? []).map((row) => (
             <div key={row.marker} style={{ marginBottom: 10, padding: 10, border: '1px solid #e5e7eb', borderRadius: 8 }}>
               <div style={{ fontWeight: 650 }}>{row.marker} · {row.status}</div>
-              <div style={{ color: '#6b7280', fontSize: 12 }}>
+              <div style={{ color: 'var(--fo-text-secondary)', fontSize: 12 }}>
                 Candidates: {(row.candidateJobIds ?? []).slice(0, 8).join(', ') || '—'}
               </div>
             </div>
@@ -1316,7 +1316,7 @@ function TestSection({
 }
 
 function TypeBadge({ type }: { type: string }) {
-  return <span style={badge('#eef2ff', '#3730a3')}>{intelligenceTypeLabel(type)}</span>
+  return <span style={badge('var(--fo-accent-soft)', '#3730a3')}>{intelligenceTypeLabel(type)}</span>
 }
 
 function StatusBadge({ status }: { status: string }) {
@@ -1325,10 +1325,10 @@ function StatusBadge({ status }: { status: string }) {
     FEATURE_GATED: ['#fef3c7', '#92400e'],
     SHADOW: ['#e0e7ff', '#3730a3'],
     EVALUATION_ONLY: ['#f3e8ff', '#6b21a8'],
-    LEGACY: ['#f3f4f6', '#4b5563'],
+    LEGACY: ['var(--fo-bg-muted)', 'var(--fo-text-secondary)'],
     DISABLED: ['#fee2e2', '#991b1b'],
   }
-  const [bg, fg] = colors[status] ?? ['#f3f4f6', '#374151']
+  const [bg, fg] = colors[status] ?? ['var(--fo-bg-muted)', 'var(--fo-text-primary)']
   return <span style={badge(bg, fg)}>{intelligenceStatusLabel(status)}</span>
 }
 
@@ -1342,32 +1342,32 @@ function SessionEvalHistoryCard({ result }: { result: JobMatcherEvalResult }) {
         padding: 12,
         border: '1px solid #e5e7eb',
         borderRadius: 8,
-        background: '#fff',
+        background: 'var(--fo-bg-card)',
       }}
     >
       <div style={{ fontWeight: 650, marginBottom: 6 }}>Current session run</div>
       <div>
         Performance Score: {jmps.display}
-        <span style={{ color: '#6b7280' }}> (weighted; not precision)</span>
+        <span style={{ color: 'var(--fo-text-secondary)' }}> (weighted; not precision)</span>
       </div>
       <div>Emails evaluated: {m.totalEvaluated}</div>
       <div>
         Correct coverage: {Math.round(m.correctCoverage * 1000) / 10}%
       </div>
       {family ? (
-        <div style={{ marginTop: 6, fontSize: 12, color: '#374151' }}>
+        <div style={{ marginTop: 6, fontSize: 12, color: 'var(--fo-text-primary)' }}>
           Compare All present: V2 {fmtHistoryJmps(family.performanceScores.v2)} ·
           V2.1 {fmtHistoryJmps(family.performanceScores.v21)} · V2.2{' '}
           {fmtHistoryJmps(family.performanceScores.v22)}
         </div>
       ) : result.comparison ? (
-        <div style={{ marginTop: 6, fontSize: 12, color: '#6b7280' }}>
+        <div style={{ marginTop: 6, fontSize: 12, color: 'var(--fo-text-secondary)' }}>
           Paired comparison ({result.comparison.baselinePolicy} →{' '}
           {result.comparison.proposedPolicy}). V2.2 not in this run.
         </div>
       ) : null}
       {result.evaluationRunId && (
-        <div style={{ color: '#6b7280', marginTop: 4 }}>
+        <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>
           Run id: {result.evaluationRunId}
         </div>
       )}
@@ -1382,8 +1382,8 @@ function fmtHistoryJmps(score: number | null): string {
 function KV({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: 8 }}>
-      <span style={{ color: '#6b7280' }}>{label}</span>
-      <span style={{ color: '#111827', whiteSpace: 'pre-wrap' }}>{value}</span>
+      <span style={{ color: 'var(--fo-text-secondary)' }}>{label}</span>
+      <span style={{ color: 'var(--fo-text-primary)', whiteSpace: 'pre-wrap' }}>{value}</span>
     </div>
   )
 }
@@ -1405,7 +1405,7 @@ function navTabStyle(active: boolean): CSSProperties {
     padding: '6px 12px',
     fontSize: 12,
     fontWeight: active ? 600 : 400,
-    color: active ? '#1a1a2e' : '#888',
+    color: active ? '#1a1a2e' : 'var(--fo-text-muted)',
     background: 'none',
     border: 'none',
     borderBottom: active ? '2px solid #1a1a2e' : '2px solid transparent',
@@ -1420,7 +1420,7 @@ function subNavTabStyle(active: boolean): CSSProperties {
     padding: '5px 10px',
     fontSize: 11,
     fontWeight: active ? 600 : 400,
-    color: active ? '#1d4ed8' : '#6b7280',
+    color: active ? '#1d4ed8' : 'var(--fo-text-secondary)',
     background: 'none',
     border: 'none',
     borderBottom: active ? '2px solid #1d4ed8' : '2px solid transparent',
@@ -1437,7 +1437,7 @@ const cardBtn: CSSProperties = {
   padding: 14,
   border: '1px solid #e5e7eb',
   borderRadius: 10,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   cursor: 'pointer',
 }
 const linkBtn: CSSProperties = {
@@ -1452,8 +1452,8 @@ const secondaryBtn: CSSProperties = {
   padding: '6px 12px',
   border: '1px solid #d0d5dd',
   borderRadius: 6,
-  background: '#fff',
-  color: '#111827',
+  background: 'var(--fo-bg-card)',
+  color: 'var(--fo-text-primary)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',
@@ -1472,7 +1472,7 @@ const sectionH: CSSProperties = { fontSize: 14, fontWeight: 650, margin: '0 0 8p
 const preStyle: CSSProperties = {
   margin: '6px 0 0',
   padding: 12,
-  background: '#f9fafb',
+  background: 'var(--fo-bg-subtle)',
   border: '1px solid #e5e7eb',
   borderRadius: 8,
   fontSize: 11,

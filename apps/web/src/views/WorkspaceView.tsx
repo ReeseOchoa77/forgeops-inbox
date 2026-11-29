@@ -178,7 +178,7 @@ export function WorkspaceView({
     }
   }
 
-  if (loading) return <p style={{ color: '#888', padding: 8, fontSize: 13 }}>Loading workspace...</p>
+  if (loading) return <p style={{ color: 'var(--fo-text-muted)', padding: 8, fontSize: 13 }}>Loading workspace...</p>
 
   const activeConnections = connections.filter((c) => c.status !== 'DISCONNECTED')
   const needsAuthCount = connections.filter(
@@ -194,7 +194,7 @@ export function WorkspaceView({
   return (
     <div>
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>{workspaceName}</h2>
-      <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px' }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px' }}>
         Monitored mailboxes, team access, and workspace settings.
       </p>
 
@@ -202,7 +202,7 @@ export function WorkspaceView({
         {tabs.map(t => (
           <button key={t.id} type="button" onClick={() => setWsTab(t.id)} style={{
             padding: '7px 18px', fontSize: 13, fontWeight: wsTab === t.id ? 600 : 400,
-            color: wsTab === t.id ? '#1a1a2e' : '#888', background: 'none', border: 'none',
+            color: wsTab === t.id ? '#1a1a2e' : 'var(--fo-text-muted)', background: 'none', border: 'none',
             borderBottom: wsTab === t.id ? '2px solid #1a1a2e' : '2px solid transparent',
             marginBottom: -2, cursor: 'pointer',
           }}>{t.label}</button>
@@ -218,15 +218,15 @@ export function WorkspaceView({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10, marginBottom: 16 }}>
             <div className="card" style={{ textAlign: 'center', padding: 14 }}>
               <div style={{ fontSize: 24, fontWeight: 700, color: '#1565c0' }}>{members.filter(m => m.status === 'ACTIVE').length}</div>
-              <div style={{ fontSize: 12, color: '#888' }}>Active Members</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Active Members</div>
             </div>
             <div className="card" style={{ textAlign: 'center', padding: 14 }}>
               <div style={{ fontSize: 24, fontWeight: 700, color: '#2e7d32' }}>{activeConnections.filter(c => c.status === 'ACTIVE').length}</div>
-              <div style={{ fontSize: 12, color: '#888' }}>Connected Inboxes</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Connected Inboxes</div>
             </div>
             <div className="card" style={{ textAlign: 'center', padding: 14 }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: '#333' }}>{activeConnections.reduce((sum, c) => sum + c.counts.messages, 0).toLocaleString()}</div>
-              <div style={{ fontSize: 12, color: '#888' }}>Total Messages</div>
+              <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--fo-text-primary)' }}>{activeConnections.reduce((sum, c) => sum + c.counts.messages, 0).toLocaleString()}</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Total Messages</div>
             </div>
           </div>
 

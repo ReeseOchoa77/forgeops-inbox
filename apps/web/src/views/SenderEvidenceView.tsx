@@ -37,7 +37,7 @@ const SORT_OPTIONS: Array<{ key: SortMode; label: string }> = [
 ]
 
 const STATUS_COLORS: Record<string, { bg: string; fg: string }> = {
-  OBSERVED: { bg: '#f5f5f5', fg: '#888' },
+  OBSERVED: { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-muted)' },
   LIKELY_BUSINESS: { bg: '#e3f2fd', fg: '#1565c0' },
   CONFIRMED_BUSINESS: { bg: '#e6f4ea', fg: '#2e7d32' },
   CONFIRMED_PERSONAL: { bg: '#f3e5f5', fg: '#6a1b9a' },
@@ -186,12 +186,12 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
     return sortDomains(filtered, sortBy)
   }, [domains, selectedStatuses, sortBy])
 
-  if (loading) return <p style={{ color: '#888', fontSize: 13 }}>Loading...</p>
+  if (loading) return <p style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading...</p>
 
   return (
     <div>
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Sender Evidence</h2>
-      <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px' }}>Track sender classification patterns and manually confirm business or personal senders.</p>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px' }}>Track sender classification patterns and manually confirm business or personal senders.</p>
 
       {error && (
         <div style={{ padding: '8px 12px', marginBottom: 10, background: '#fce4ec', border: '1px solid #e8a09a', borderRadius: 4, fontSize: 13, display: 'flex', justifyContent: 'space-between' }}>
@@ -204,7 +204,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
         {(['senders', 'domains'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)} style={{
             padding: '7px 18px', fontSize: 13, fontWeight: tab === t ? 600 : 400,
-            color: tab === t ? '#1a1a2e' : '#888', background: 'none', border: 'none',
+            color: tab === t ? '#1a1a2e' : 'var(--fo-text-muted)', background: 'none', border: 'none',
             borderBottom: tab === t ? '2px solid #1a1a2e' : '2px solid transparent',
             marginBottom: -2, cursor: 'pointer', textTransform: 'capitalize'
           }}>{t} ({t === 'senders' ? visibleSenders.length : visibleDomains.length})</button>
@@ -216,7 +216,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
         justifyContent: 'space-between',
       }}>
         <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
-          <span style={{ fontSize: 11, color: '#999', marginRight: 2 }}>Tags</span>
+          <span style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginRight: 2 }}>Tags</span>
           <button
             type="button"
             onClick={() => setSelectedStatuses(new Set())}
@@ -224,7 +224,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
               padding: '3px 10px', fontSize: 11, borderRadius: 12,
               border: selectedStatuses.size === 0 ? '1px solid #1a1a2e' : '1px solid #ddd',
               background: selectedStatuses.size === 0 ? '#1a1a2e' : '#fff',
-              color: selectedStatuses.size === 0 ? '#fff' : '#666', cursor: 'pointer'
+              color: selectedStatuses.size === 0 ? '#fff' : 'var(--fo-text-secondary)', cursor: 'pointer'
             }}
           >All</button>
           {STATUS_TAGS.map(s => {
@@ -239,19 +239,19 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
                   padding: '3px 10px', fontSize: 11, borderRadius: 12,
                   border: active ? '1px solid #1a1a2e' : '1px solid #ddd',
                   background: active ? '#1a1a2e' : '#fff',
-                  color: active ? '#fff' : '#666', cursor: 'pointer'
+                  color: active ? '#fff' : 'var(--fo-text-secondary)', cursor: 'pointer'
                 }}
               >{s.replace(/_/g, ' ')}</button>
             )
           })}
           {selectedStatuses.size > 0 && (
-            <span style={{ fontSize: 11, color: '#888' }}>
+            <span style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
               {selectedStatuses.size} selected
             </span>
           )}
         </div>
 
-        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#555' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--fo-text-secondary)' }}>
           Sort
           <select
             value={sortBy}
@@ -259,7 +259,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
             aria-label="Sort senders"
             style={{
               padding: '4px 8px', fontSize: 12, borderRadius: 5,
-              border: '1px solid #ddd', background: '#fff', color: '#333', cursor: 'pointer',
+              border: '1px solid #ddd', background: 'var(--fo-bg-card)', color: 'var(--fo-text-primary)', cursor: 'pointer',
             }}
           >
             {SORT_OPTIONS.map(o => (
@@ -270,12 +270,12 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
       </div>
 
       {tab === 'senders' && (
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: '#fff', overflow: 'auto', maxHeight: 500 }}>
+        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)', overflow: 'auto', maxHeight: 500 }}>
           {visibleSenders.length === 0 ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#999', fontSize: 13 }}>No senders match the selected tags.</div>
+            <div style={{ padding: 24, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No senders match the selected tags.</div>
           ) : (
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-            <thead><tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0 }}>
+            <thead><tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0 }}>
               <th style={{ padding: '7px 10px' }}>Email</th>
               <th style={{ padding: '7px 10px' }}>Name</th>
               <th style={{ padding: '7px 10px' }}>Domain</th>
@@ -288,13 +288,13 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
             </tr></thead>
             <tbody>
               {visibleSenders.map(s => {
-                const c = STATUS_COLORS[s.status] ?? { bg: '#eee', fg: '#333' }
+                const c = STATUS_COLORS[s.status] ?? { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-primary)' }
                 const total = emailVolume(s.businessEvidenceCount, s.personalEvidenceCount)
                 return (
                   <tr key={s.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
                     <td style={{ padding: '6px 10px' }}>{s.senderEmail}</td>
-                    <td style={{ padding: '6px 10px', color: '#888' }}>{s.displayName ?? '—'}</td>
-                    <td style={{ padding: '6px 10px', color: '#888', fontSize: 11 }}>{s.senderDomain}</td>
+                    <td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)' }}>{s.displayName ?? '—'}</td>
+                    <td style={{ padding: '6px 10px', color: 'var(--fo-text-muted)', fontSize: 11 }}>{s.senderDomain}</td>
                     <td style={{ padding: '6px 10px', fontWeight: 600 }}>{total}</td>
                     <td style={{ padding: '6px 10px', fontWeight: 500 }}>{s.businessEvidenceCount}{s.manualBusinessConfirmations > 0 && <span style={{ color: '#2e7d32', fontSize: 10 }}> +{s.manualBusinessConfirmations}m</span>}</td>
                     <td style={{ padding: '6px 10px', fontWeight: 500 }}>{s.personalEvidenceCount}{s.manualPersonalConfirmations > 0 && <span style={{ color: '#6a1b9a', fontSize: 10 }}> +{s.manualPersonalConfirmations}m</span>}</td>
@@ -306,7 +306,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
                           <>
                             <button onClick={() => confirm(s.id, 'BUSINESS')} className="btn btn-sm btn-success" style={{ fontSize: 10, padding: '2px 6px' }}>Biz</button>
                             <button onClick={() => confirm(s.id, 'PERSONAL')} className="btn btn-sm btn-outline" style={{ fontSize: 10, padding: '2px 6px' }}>Pers</button>
-                            <button onClick={() => reset(s.id)} className="btn btn-sm btn-outline" style={{ fontSize: 10, padding: '2px 6px', color: '#999' }}>Reset</button>
+                            <button onClick={() => reset(s.id)} className="btn btn-sm btn-outline" style={{ fontSize: 10, padding: '2px 6px', color: 'var(--fo-text-muted)' }}>Reset</button>
                             <button
                               type="button"
                               title={`Delete ${s.senderEmail}`}
@@ -315,7 +315,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
                               onClick={() => void removeSender(s)}
                               style={{
                                 width: 26, height: 26, padding: 0, border: '1px solid #e5e5e5', borderRadius: 6,
-                                background: '#fff', color: '#c62828', fontSize: 15, lineHeight: 1,
+                                background: 'var(--fo-bg-card)', color: '#c62828', fontSize: 15, lineHeight: 1,
                                 cursor: deletingId === s.id ? 'wait' : 'pointer', opacity: deletingId === s.id ? 0.5 : 1,
                               }}
                             >×</button>
@@ -333,12 +333,12 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
       )}
 
       {tab === 'domains' && (
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: '#fff', overflow: 'auto', maxHeight: 500 }}>
+        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)', overflow: 'auto', maxHeight: 500 }}>
           {visibleDomains.length === 0 ? (
-            <div style={{ padding: 24, textAlign: 'center', color: '#999', fontSize: 13 }}>No domains match the selected tags.</div>
+            <div style={{ padding: 24, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No domains match the selected tags.</div>
           ) : (
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-            <thead><tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
+            <thead><tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
               <th style={{ padding: '7px 10px' }}>Domain</th>
               <th style={{ padding: '7px 10px' }}>Public</th>
               <th style={{ padding: '7px 10px' }}>Emails</th>
@@ -350,7 +350,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
             </tr></thead>
             <tbody>
               {visibleDomains.map(d => {
-                const c = STATUS_COLORS[d.status] ?? { bg: '#eee', fg: '#333' }
+                const c = STATUS_COLORS[d.status] ?? { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-primary)' }
                 const total = emailVolume(d.businessEvidenceCount, d.personalEvidenceCount)
                 return (
                   <tr key={d.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
@@ -371,7 +371,7 @@ export function SenderEvidenceView({ workspaceId, userRole = 'MEMBER' }: Props) 
                           onClick={() => void removeDomain(d)}
                           style={{
                             width: 26, height: 26, padding: 0, border: '1px solid #e5e5e5', borderRadius: 6,
-                            background: '#fff', color: '#c62828', fontSize: 15, lineHeight: 1,
+                            background: 'var(--fo-bg-card)', color: '#c62828', fontSize: 15, lineHeight: 1,
                             cursor: deletingId === d.id ? 'wait' : 'pointer', opacity: deletingId === d.id ? 0.5 : 1,
                           }}
                         >×</button>

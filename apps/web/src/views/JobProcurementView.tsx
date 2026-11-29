@@ -295,7 +295,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         borderRadius: 6,
         border: '1px solid #e5e7eb',
         background: sub === key ? '#eff6ff' : '#fff',
-        color: sub === key ? '#1d4ed8' : '#374151',
+        color: sub === key ? '#1d4ed8' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -313,7 +313,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         padding: '4px 8px',
         borderRadius: 4,
         border: '1px solid #e5e7eb',
-        background: filter === key ? '#f3f4f6' : '#fff',
+        background: filter === key ? 'var(--fo-bg-muted)' : '#fff',
         fontWeight: filter === key ? 700 : 500,
         cursor: 'pointer',
       }}
@@ -348,33 +348,33 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
             {filterChip('atRisk', 'Late / At Risk')}
           </div>
           {filtered.length === 0 ? (
-            <div style={{ padding: 32, textAlign: 'center', color: '#888', fontSize: 13 }}>No procurement items.</div>
+            <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No procurement items.</div>
           ) : (
             filtered.map((item) => (
               <Row key={item.id} isPhone={isPhone}>
                 <div>
                   <strong style={{ color: item.risk.atRisk ? '#b91c1c' : undefined }}>{item.description}</strong>
-                  <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     {item.category.replace(/_/g, ' ')}
                     {item.workPackage ? ` · ${item.workPackage.name}` : ' · Job-level'}
                     {item.risk.atRisk ? ' · At risk' : ''}
                     {item.isService ? ' · Service' : ''}
                   </div>
                 </div>
-                <div style={{ fontSize: 12, color: '#374151' }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-primary)' }}>
                   <div>{item.status.replace(/_/g, ' ')}</div>
-                  <div style={{ color: '#6b7280' }}>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>
                     {item.vendor?.name ?? 'No vendor'}
                     {item.quantity != null ? ` · ${item.quantity}${item.unit ? ` ${item.unit}` : ''}` : ''}
                     {item.quantityReceivedTotal != null && item.quantity != null
                       ? ` · ${item.quantityReceivedTotal}/${item.quantity}`
                       : ''}
                   </div>
-                  <div style={{ color: '#6b7280' }}>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>
                     Req {formatOverviewDate(item.requiredDate)} · Exp {formatOverviewDate(item.expectedDate)}
                     {item.receivedDate ? ` · Rec ${formatOverviewDate(item.receivedDate)}` : ''}
                   </div>
-                  <div style={{ color: item.estimatedCost == null ? '#9ca3af' : '#374151', fontStyle: item.estimatedCost == null ? 'italic' : undefined }}>
+                  <div style={{ color: item.estimatedCost == null ? 'var(--fo-text-muted)' : 'var(--fo-text-primary)', fontStyle: item.estimatedCost == null ? 'italic' : undefined }}>
                     Est {moneyLabel(item.estimatedCost)}
                     {item.purchaseOrder ? ` · ${item.purchaseOrder.poNumber}` : ''}
                   </div>
@@ -399,23 +399,23 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
 
       {sub === 'orders' && (
         orders.length === 0 ? (
-          <div style={{ padding: 32, textAlign: 'center', color: '#888', fontSize: 13 }}>No purchase orders.</div>
+          <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No purchase orders.</div>
         ) : (
           orders.map((po) => (
             <Row key={po.id} isPhone={isPhone}>
               <div>
                 <strong>{po.poNumber}</strong>
-                <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+                <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                   {po.vendor?.name ?? 'No vendor'} · {po.items.length} item{po.items.length === 1 ? '' : 's'}
                   {po.documentRecord ? ` · Doc ${po.documentRecord.documentNumber ?? po.documentRecord.title ?? 'linked'}` : ''}
                 </div>
               </div>
               <div style={{ fontSize: 12 }}>
                 <div>{po.status.replace(/_/g, ' ')}</div>
-                <div style={{ color: '#6b7280' }}>
+                <div style={{ color: 'var(--fo-text-secondary)' }}>
                   Ordered {formatOverviewDate(po.orderedDate)} · Exp {formatOverviewDate(po.expectedDate)}
                 </div>
-                <div style={{ color: po.amount == null ? '#9ca3af' : undefined, fontStyle: po.amount == null ? 'italic' : undefined }}>
+                <div style={{ color: po.amount == null ? 'var(--fo-text-muted)' : undefined, fontStyle: po.amount == null ? 'italic' : undefined }}>
                   {moneyLabel(po.amount)}
                 </div>
               </div>
@@ -495,7 +495,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
             <input style={jobCrmInputStyle} value={receiveQty} onChange={(e) => setReceiveQty(e.target.value)} />
           </JobCrmField>
         )}
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#374151', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--fo-text-primary)', cursor: 'pointer' }}>
           <input
             type="checkbox"
             checked={receiveComplete}
@@ -526,7 +526,7 @@ export function JobProcurementView({ workspaceId, jobId, canEdit, isPhone, onSum
         <JobCrmField label="PO amount" hint="Blank = not set; may include freight/fees">
           <input style={jobCrmInputStyle} value={poAmount} onChange={(e) => setPoAmount(e.target.value)} />
         </JobCrmField>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#374151', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--fo-text-primary)', cursor: 'pointer' }}>
           <input type="checkbox" checked={poIssueNow} onChange={(e) => setPoIssueNow(e.target.checked)} />
           Issue PO now (otherwise saved as draft)
         </label>
@@ -568,7 +568,7 @@ function Btn({ children, onClick, disabled }: { children: ReactNode; onClick: ()
       type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
     >
       {children}
     </button>
@@ -588,9 +588,9 @@ export function ProcurementOverviewSummary({
     summary.pastExpectedCount === 0
   )
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Procurement
         </div>
         <span style={{ flex: 1 }} />
@@ -598,16 +598,16 @@ export function ProcurementOverviewSummary({
           <button
             type="button"
             onClick={onViewProcurement}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
           >
             View Procurement
           </button>
         )}
       </div>
       {empty ? (
-        <div style={{ fontSize: 13, color: '#888' }}>No open procurement needs.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>No open procurement needs.</div>
       ) : (
-        <div style={{ fontSize: 13, color: '#374151', lineHeight: 1.6 }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-primary)', lineHeight: 1.6 }}>
           {summary!.needsOrderingCount > 0 && (
             <div>{summary!.needsOrderingCount} item{summary!.needsOrderingCount === 1 ? '' : 's'} need ordering</div>
           )}

@@ -132,7 +132,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
           {embedded ? (
             <h3 style={{ fontSize: 14, margin: '0 0 4px', fontWeight: 600 }}>Upload & extract</h3>
           ) : null}
-          <p style={{ fontSize: 12, color: '#999', margin: 0 }}>
+          <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>
             Upload a file and AI will extract importable records for your review.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
         ) : (
           <div className="card">
             <h3 style={{ fontSize: 14, margin: '0 0 8px', fontWeight: 600 }}>Upload a Document</h3>
-            <p style={{ fontSize: 12, color: '#888', margin: '0 0 14px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: '0 0 14px', lineHeight: 1.5 }}>
               Upload a CSV, PDF, or text file containing a list of customers, vendors, contacts, or jobs.
               AI will analyze the content and suggest records to import.
             </p>
@@ -172,7 +172,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
                 style={{ display: 'none' }}
               />
             </label>
-            <span style={{ marginLeft: 12, fontSize: 12, color: '#999' }}>CSV, PDF, or TXT</span>
+            <span style={{ marginLeft: 12, fontSize: 12, color: 'var(--fo-text-muted)' }}>CSV, PDF, or TXT</span>
           </div>
         )
       )}
@@ -181,8 +181,8 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
       {step === 'extracting' && (
         <div className="card" style={{ textAlign: 'center', padding: 32 }}>
           <div style={{ fontSize: 24, marginBottom: 8 }}>&#129504;</div>
-          <div style={{ fontSize: 14, color: '#666' }}>Analyzing <strong>{fileName}</strong>...</div>
-          <div style={{ fontSize: 12, color: '#999', marginTop: 4 }}>AI is extracting records from your document. This may take a few seconds.</div>
+          <div style={{ fontSize: 14, color: 'var(--fo-text-secondary)' }}>Analyzing <strong>{fileName}</strong>...</div>
+          <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginTop: 4 }}>AI is extracting records from your document. This may take a few seconds.</div>
         </div>
       )}
 
@@ -193,12 +193,12 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
               <div>
                 <span style={{ fontSize: 14, fontWeight: 600 }}>{extraction.records.length} records found</span>
-                <span style={{ fontSize: 12, color: '#999', marginLeft: 8 }}>
+                <span style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginLeft: 8 }}>
                   from {fileName} · Confidence: {extraction.confidence}
                 </span>
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <label style={{ fontSize: 12, color: '#888' }}>Import as:</label>
+                <label style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Import as:</label>
                 <select value={target} onChange={e => setTarget(e.target.value as ImportTarget)}
                   style={{ padding: '3px 6px', border: '1px solid #ddd', borderRadius: 3, fontSize: 12 }}>
                   {(Object.keys(TARGET_LABELS) as ImportTarget[]).map(t => (
@@ -211,7 +211,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
             <div style={{ overflowX: 'auto', border: '1px solid #e5e5e5', borderRadius: 4, WebkitOverflowScrolling: 'touch' as never }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 500 }}>
                 <thead>
-                  <tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
+                  <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
                     <th style={{ padding: '6px 8px', width: 30 }}>
                       <input type="checkbox" checked={selectedRows.size === extraction.records.length} onChange={toggleAll} />
                     </th>
@@ -230,11 +230,11 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
                         <input type="checkbox" checked={selectedRows.has(i)} onChange={() => toggleRow(i)} />
                       </td>
                       <td style={{ padding: '5px 8px', fontWeight: 500 }}>{r.name}</td>
-                      <td style={{ padding: '5px 8px', color: '#666' }}>{r.email ?? '—'}</td>
-                      <td style={{ padding: '5px 8px', color: '#666' }}>{r.phone ?? '—'}</td>
-                      <td style={{ padding: '5px 8px', color: '#666' }}>{r.domain ?? '—'}</td>
-                      {target === 'jobs' && <td style={{ padding: '5px 8px', color: '#666' }}>{r.jobNumber ?? '—'}</td>}
-                      <td style={{ padding: '5px 8px', color: '#999', fontSize: 11 }}>{r.notes ?? ''}</td>
+                      <td style={{ padding: '5px 8px', color: 'var(--fo-text-secondary)' }}>{r.email ?? '—'}</td>
+                      <td style={{ padding: '5px 8px', color: 'var(--fo-text-secondary)' }}>{r.phone ?? '—'}</td>
+                      <td style={{ padding: '5px 8px', color: 'var(--fo-text-secondary)' }}>{r.domain ?? '—'}</td>
+                      {target === 'jobs' && <td style={{ padding: '5px 8px', color: 'var(--fo-text-secondary)' }}>{r.jobNumber ?? '—'}</td>}
+                      <td style={{ padding: '5px 8px', color: 'var(--fo-text-muted)', fontSize: 11 }}>{r.notes ?? ''}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -243,7 +243,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 12, color: '#888' }}>{selectedRows.size} of {extraction.records.length} selected</span>
+            <span style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>{selectedRows.size} of {extraction.records.length} selected</span>
             <button className="btn btn-primary" onClick={handleConfirmImport} disabled={selectedRows.size === 0}>
               Import {selectedRows.size} {TARGET_LABELS[target]}
             </button>
@@ -254,7 +254,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
       {/* Step 4: Importing */}
       {step === 'importing' && (
         <div className="card" style={{ textAlign: 'center', padding: 32 }}>
-          <div style={{ fontSize: 14, color: '#666' }}>Importing records...</div>
+          <div style={{ fontSize: 14, color: 'var(--fo-text-secondary)' }}>Importing records...</div>
         </div>
       )}
 
@@ -265,7 +265,7 @@ export function DataImportView({ workspaceId, userRole = 'MEMBER', embedded = fa
           <div style={{ display: 'flex', gap: 20, fontSize: 13 }}>
             <div><span style={{ fontWeight: 700, color: '#2e7d32' }}>{result.created}</span> created</div>
             <div><span style={{ fontWeight: 700, color: '#1565c0' }}>{result.updated}</span> updated</div>
-            <div><span style={{ fontWeight: 700, color: '#999' }}>{result.skipped}</span> skipped</div>
+            <div><span style={{ fontWeight: 700, color: 'var(--fo-text-muted)' }}>{result.skipped}</span> skipped</div>
           </div>
           {result.errors.length > 0 && (
             <div style={{ marginTop: 8, fontSize: 11, color: '#e65100' }}>

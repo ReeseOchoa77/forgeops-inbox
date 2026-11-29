@@ -996,7 +996,7 @@ export function JobMatcherEvaluationPanel({
           gap: 8,
         }}
       >
-        <div style={{ fontSize: 11, color: '#6b7280' }} title={groundTruthNotes}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }} title={groundTruthNotes}>
           Read-only evaluation · Ground truth quality: {groundTruthQuality}
         </div>
 
@@ -1010,7 +1010,7 @@ export function JobMatcherEvaluationPanel({
             padding: '8px 10px',
             border: '1px solid #e5e7eb',
             borderRadius: 8,
-            background: '#fafafa',
+            background: 'var(--fo-bg-subtle)',
           }}
         >
           <Control label="Jobs">
@@ -1135,7 +1135,7 @@ export function JobMatcherEvaluationPanel({
             style={{
               border: '1px solid #e5e7eb',
               borderRadius: 8,
-              background: '#fff',
+              background: 'var(--fo-bg-card)',
               padding: 8,
               maxHeight: 160,
               display: 'flex',
@@ -1199,7 +1199,7 @@ export function JobMatcherEvaluationPanel({
             padding: '10px 12px',
             border: '1px solid #e5e7eb',
             borderRadius: 8,
-            background: '#f9fafb',
+            background: 'var(--fo-bg-subtle)',
             fontSize: 13,
           }}
         >
@@ -1216,7 +1216,7 @@ export function JobMatcherEvaluationPanel({
               <div style={{ fontWeight: 650, marginBottom: 4 }}>Dataset summary</div>
               {previewError && <div style={{ color: '#b42318' }}>{previewError}</div>}
               {!preview && !previewError && (
-                <div style={{ color: '#6b7280' }}>
+                <div style={{ color: 'var(--fo-text-secondary)' }}>
                   {jobsMode !== 'ALL' && selectedJobs.length === 0
                     ? 'Select one or more Jobs to preview eligibility.'
                     : 'Loading eligibility…'}
@@ -1224,7 +1224,7 @@ export function JobMatcherEvaluationPanel({
               )}
               {preview && (
                 <>
-                  <div style={{ color: '#111827', fontWeight: 600, marginBottom: 8 }}>
+                  <div style={{ color: 'var(--fo-text-primary)', fontWeight: 600, marginBottom: 8 }}>
                     {preview.summaryLabel}
                   </div>
                   <div
@@ -1263,19 +1263,19 @@ export function JobMatcherEvaluationPanel({
                       flexWrap: 'wrap',
                       gap: '4px 16px',
                       fontSize: 12,
-                      color: '#4b5563',
+                      color: 'var(--fo-text-secondary)',
                     }}
                   >
                     <span>
-                      <span style={{ color: '#6b7280' }}>Ground truth </span>
-                      <strong style={{ fontWeight: 600, color: '#111827' }}>
+                      <span style={{ color: 'var(--fo-text-secondary)' }}>Ground truth </span>
+                      <strong style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>
                         {groundTruthParts.included || preview.groundTruth}
                       </strong>
                     </span>
                     {groundTruthParts.excluded && (
                       <span>
-                        <span style={{ color: '#6b7280' }}>Excluded </span>
-                        <strong style={{ fontWeight: 600, color: '#111827' }}>
+                        <span style={{ color: 'var(--fo-text-secondary)' }}>Excluded </span>
+                        <strong style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>
                           {groundTruthParts.excluded}
                         </strong>
                       </span>
@@ -1308,7 +1308,7 @@ export function JobMatcherEvaluationPanel({
                         position: 'absolute',
                         right: 0,
                         bottom: '110%',
-                        background: '#fff',
+                        background: 'var(--fo-bg-card)',
                         border: '1px solid #e5e7eb',
                         borderRadius: 8,
                         boxShadow: '0 8px 24px rgba(0,0,0,0.08)',
@@ -1382,11 +1382,11 @@ export function JobMatcherEvaluationPanel({
             data-testid="job-matcher-eval-progress"
             style={{
               fontSize: 12,
-              color: '#374151',
+              color: 'var(--fo-text-primary)',
               padding: '6px 10px',
               border: '1px solid #e5e7eb',
               borderRadius: 8,
-              background: '#f9fafb',
+              background: 'var(--fo-bg-subtle)',
             }}
           >
             Evaluating {runProgress.emailsCompleted.toLocaleString()} /{' '}
@@ -1416,7 +1416,7 @@ export function JobMatcherEvaluationPanel({
                 alignItems: 'center',
                 gap: 8,
                 fontSize: 12,
-                color: '#374151',
+                color: 'var(--fo-text-primary)',
                 fontWeight: 600,
               }}
             >
@@ -1432,8 +1432,8 @@ export function JobMatcherEvaluationPanel({
                     onClick={() => selectResultTab('comparison')}
                     style={{
                       ...chipBtn,
-                      background: resultTab === 'comparison' ? '#111827' : '#fff',
-                      color: resultTab === 'comparison' ? '#fff' : '#111827',
+                      background: resultTab === 'comparison' ? 'var(--fo-text-primary)' : '#fff',
+                      color: resultTab === 'comparison' ? '#fff' : 'var(--fo-text-primary)',
                     }}
                   >
                     Comparison
@@ -1443,7 +1443,7 @@ export function JobMatcherEvaluationPanel({
               {!showingComparison && selectedViewPolicy ? (
                 <span
                   data-testid="job-matcher-active-model-label"
-                  style={{ fontWeight: 500, color: '#6b7280' }}
+                  style={{ fontWeight: 500, color: 'var(--fo-text-secondary)' }}
                 >
                   Viewing:{' '}
                   {policyTabShortLabel(
@@ -1456,7 +1456,7 @@ export function JobMatcherEvaluationPanel({
                     : ''}
                 </span>
               ) : null}
-              <span style={{ fontWeight: 500, color: '#6b7280' }}>
+              <span style={{ fontWeight: 500, color: 'var(--fo-text-secondary)' }}>
                 Production active: {getProductionJobMatchIdentityPolicy()}
                 {result.evaluationRunId
                   ? ` · run ${result.evaluationRunId.slice(0, 8)}`
@@ -1604,7 +1604,7 @@ export function JobMatcherEvaluationPanel({
             {rawMetrics && totalActiveCorrections > 0 ? (
               <div
                 data-testid="job-matcher-gt-corrected-note"
-                style={{ fontSize: 11, color: '#6b7280', marginTop: 6 }}
+                style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 6 }}
               >
                 <strong style={{ color: '#065f46' }}>
                   {showOriginalLabels
@@ -1640,7 +1640,7 @@ export function JobMatcherEvaluationPanel({
                   alignItems: 'center',
                   gap: 6,
                   fontSize: 11,
-                  color: '#6b7280',
+                  color: 'var(--fo-text-secondary)',
                   marginTop: 6,
                   cursor: 'pointer',
                 }}
@@ -1674,7 +1674,7 @@ export function JobMatcherEvaluationPanel({
               fontSize: 12,
             }}
           >
-            <span style={{ color: '#6b7280', fontWeight: 600 }}>
+            <span style={{ color: 'var(--fo-text-secondary)', fontWeight: 600 }}>
               Email compare filter
             </span>
             {(
@@ -1693,8 +1693,8 @@ export function JobMatcherEvaluationPanel({
                 onClick={() => setEmailCompareFilter(key)}
                 style={{
                   ...chipBtn,
-                  background: emailCompareFilter === key ? '#111827' : '#fff',
-                  color: emailCompareFilter === key ? '#fff' : '#111827',
+                  background: emailCompareFilter === key ? 'var(--fo-text-primary)' : '#fff',
+                  color: emailCompareFilter === key ? '#fff' : 'var(--fo-text-primary)',
                 }}
               >
                 {label}
@@ -1715,7 +1715,7 @@ export function JobMatcherEvaluationPanel({
           border: '1px solid #e5e7eb',
           borderRadius: 8,
           overflow: 'hidden',
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
         }}
       >
         <button
@@ -1733,15 +1733,15 @@ export function JobMatcherEvaluationPanel({
             padding: '8px 10px',
             border: 'none',
             borderBottom: resultsCollapsed ? 'none' : '1px solid #e5e7eb',
-            background: '#f9fafb',
+            background: 'var(--fo-bg-subtle)',
             cursor: 'pointer',
             textAlign: 'left',
             fontSize: 13,
             fontWeight: 650,
-            color: '#111827',
+            color: 'var(--fo-text-primary)',
           }}
         >
-          <span aria-hidden="true" style={{ fontSize: 11, color: '#6b7280' }}>
+          <span aria-hidden="true" style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
             {resultsCollapsed ? '▸' : '▾'}
           </span>
           <span>
@@ -1764,7 +1764,7 @@ export function JobMatcherEvaluationPanel({
           display: 'flex',
           flexDirection: wide ? 'row' : 'column',
           overflow: 'hidden',
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
         }}
       >
         <div
@@ -1894,7 +1894,7 @@ export function JobMatcherEvaluationPanel({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#9ca3af',
+                color: 'var(--fo-text-muted)',
                 fontSize: 13,
                 padding: 24,
                 textAlign: 'center',
@@ -1954,7 +1954,7 @@ function GroundTruthActions(props: {
   const id = props.row.emailMessageId
   const small: CSSProperties = { ...chipBtn, cursor: props.busy ? 'wait' : 'pointer' }
   if (props.state === 'none') {
-    return <span style={{ color: '#9ca3af', fontSize: 11 }}>—</span>
+    return <span style={{ color: 'var(--fo-text-muted)', fontSize: 11 }}>—</span>
   }
   return (
     <div style={{ display: 'inline-flex', gap: 4, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -2027,30 +2027,30 @@ function ConfirmCorrectDialog(props: {
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           borderRadius: 10,
           padding: 18,
           width: 'min(480px, 92vw)',
           boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
           fontSize: 13,
-          color: '#111827',
+          color: 'var(--fo-text-primary)',
         }}
       >
         <h3 id="job-matcher-mark-correct-title" style={{ margin: '0 0 8px', fontSize: 15 }}>
           Mark model prediction as correct?
         </h3>
-        <div style={{ color: '#4b5563', marginBottom: 10 }}>
+        <div style={{ color: 'var(--fo-text-secondary)', marginBottom: 10 }}>
           {row.subject || '(no subject)'}
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 10px' }}>
-          <span style={{ color: '#6b7280' }}>Current ground truth</span>
+          <span style={{ color: 'var(--fo-text-secondary)' }}>Current ground truth</span>
           <strong>{jobLabel(row.trueJobNumber, row.trueJobName, row.trueJobId)}</strong>
-          <span style={{ color: '#6b7280' }}>Model prediction</span>
+          <span style={{ color: 'var(--fo-text-secondary)' }}>Model prediction</span>
           <strong>
             {jobLabel(row.predictedJobNumber, row.predictedJobName, row.predictedJobId)}
           </strong>
         </div>
-        <p style={{ margin: '10px 0 14px', color: '#6b7280', fontSize: 12 }}>
+        <p style={{ margin: '10px 0 14px', color: 'var(--fo-text-secondary)', fontSize: 12 }}>
           This creates a temporary session override for displayed metrics across all
           models. The email stays in the denominator. It is not saved to the database,
           does not change historical evaluation snapshots, and does not change production
@@ -2195,8 +2195,8 @@ function ResultsPane(props: {
                   style={{
                     ...chipBtn,
                     flexShrink: 0,
-                    background: active ? '#111827' : '#fff',
-                    color: active ? '#fff' : '#111827',
+                    background: active ? 'var(--fo-text-primary)' : '#fff',
+                    color: active ? '#fff' : 'var(--fo-text-primary)',
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -2258,7 +2258,7 @@ function ResultsPane(props: {
                   ...chipBtn,
                   flexShrink: 0,
                   background: props.outcomeFilter === value ? '#1a1a2e' : '#fff',
-                  color: props.outcomeFilter === value ? '#fff' : '#111827',
+                  color: props.outcomeFilter === value ? '#fff' : 'var(--fo-text-primary)',
                 }}
               >
                 {label}
@@ -2312,7 +2312,7 @@ function ResultsPane(props: {
           </div>
         )}
         {!props.result && !props.policyUnavailable && (
-          <div style={{ padding: 16, color: '#9ca3af', fontSize: 12 }}>No evaluation yet.</div>
+          <div style={{ padding: 16, color: 'var(--fo-text-muted)', fontSize: 12 }}>No evaluation yet.</div>
         )}
         {props.result && props.panelTab === 'diagnostics' && (
           <DiagnosticsPane
@@ -2404,7 +2404,7 @@ function ResultsPane(props: {
                       <div style={{ fontWeight: 550 }}>{(row.subject || '—').slice(0, 72)}</div>
                     </td>
                     <td style={td}>
-                      <div style={{ color: '#4b5563' }}>
+                      <div style={{ color: 'var(--fo-text-secondary)' }}>
                         {(row.trueJobNumber || row.trueJobName).slice(0, 28)}
                         {' → '}
                         {row.predictedJobName
@@ -2412,7 +2412,7 @@ function ResultsPane(props: {
                           : '—'}
                       </div>
                     </td>
-                    <td style={{ ...td, fontSize: 11, color: '#6b7280' }}>
+                    <td style={{ ...td, fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                       {d?.resolvingMarker
                         ? `${markerLabel(d.resolvingMarker)}${
                             d.failureSubcategory ? ` · ${d.failureSubcategory}` : ''
@@ -2443,7 +2443,7 @@ function ResultsPane(props: {
           </div>
         )}
         {props.result && props.panelTab === 'emails' && props.filteredRows.length === 0 && (
-          <div style={{ padding: 12, color: '#6b7280', fontSize: 12 }}>No rows for this filter.</div>
+          <div style={{ padding: 12, color: 'var(--fo-text-secondary)', fontSize: 12 }}>No rows for this filter.</div>
         )}
       </div>
     </>
@@ -2472,7 +2472,7 @@ function DiagnosticsPane({
   const [sub, setSub] = useState<'failure' | 'markers' | 'candidates' | 'confusions'>('failure')
   if (!d) {
     return (
-      <div style={{ padding: 16, color: '#6b7280', fontSize: 12 }}>
+      <div style={{ padding: 16, color: 'var(--fo-text-secondary)', fontSize: 12 }}>
         Diagnostics unavailable for this evaluation.
       </div>
     )
@@ -2512,12 +2512,12 @@ function DiagnosticsPane({
                 textAlign: 'left',
               }}
             >
-              <span style={{ color: '#374151' }}>{row.category.replace(/_/g, ' ')}</span>
+              <span style={{ color: 'var(--fo-text-primary)' }}>{row.category.replace(/_/g, ' ')}</span>
               <span
                 style={{
                   height: 8,
                   borderRadius: 4,
-                  background: '#e5e7eb',
+                  background: 'var(--fo-border)',
                   overflow: 'hidden',
                 }}
               >
@@ -2530,7 +2530,7 @@ function DiagnosticsPane({
                   }}
                 />
               </span>
-              <span style={{ fontVariantNumeric: 'tabular-nums', color: '#111827' }}>
+              <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--fo-text-primary)' }}>
                 {row.count} · {(row.pct * 100).toFixed(1)}%
               </span>
             </button>
@@ -2543,7 +2543,7 @@ function DiagnosticsPane({
                 display: 'flex',
                 justifyContent: 'space-between',
                 padding: '3px 0',
-                color: '#374151',
+                color: 'var(--fo-text-primary)',
               }}
             >
               <span>{row.family.replace(/_/g, ' ')}</span>
@@ -2681,7 +2681,7 @@ function DiagnosticsPane({
                 {j.jobNumber ? `${j.jobNumber} — ` : ''}
                 {j.jobName}
               </span>
-              <span style={{ color: '#6b7280' }}>
+              <span style={{ color: 'var(--fo-text-secondary)' }}>
                 wrong {j.wrong}/{j.evaluated}
                 {j.primaryFailureCategory ? ` · ${j.primaryFailureCategory}` : ''}
               </span>
@@ -2806,16 +2806,16 @@ function EmailInspector({
           fontSize: 12,
           display: 'grid',
           gap: 2,
-          background: '#f9fafb',
+          background: 'var(--fo-bg-subtle)',
         }}
       >
         <div>
-          <span style={{ color: '#6b7280' }}>Historical: </span>
+          <span style={{ color: 'var(--fo-text-secondary)' }}>Historical: </span>
           <strong>
             {row.trueJobNumber ? `${row.trueJobNumber} — ` : ''}
             {row.trueJobName}
           </strong>
-          <span style={{ color: '#9ca3af' }}> · {row.jobAssignmentSource || '—'} · GT {groundTruthQuality}</span>
+          <span style={{ color: 'var(--fo-text-muted)' }}> · {row.jobAssignmentSource || '—'} · GT {groundTruthQuality}</span>
           {row.groundTruthCorrected && row.originalTrueJobId ? (
             <span
               data-testid="eval-gt-corrected-note"
@@ -2828,13 +2828,13 @@ function EmailInspector({
           ) : null}
         </div>
         <div>
-          <span style={{ color: '#6b7280' }}>Predicted: </span>
+          <span style={{ color: 'var(--fo-text-secondary)' }}>Predicted: </span>
           <strong>
             {row.predictedJobName
               ? `${row.predictedJobNumber ? `${row.predictedJobNumber} — ` : ''}${row.predictedJobName}`
               : '—'}
           </strong>
-          <span style={{ color: '#9ca3af' }}>
+          <span style={{ color: 'var(--fo-text-muted)' }}>
             {' '}
             · {row.decision}
             {row.resolvingMarker ? ` · ${row.resolvingMarker}` : ''}
@@ -2871,7 +2871,7 @@ function EmailInspector({
       >
         {inspectorTab === 'email' && (
           <>
-            {loading && <div style={{ color: '#6b7280' }}>Loading email…</div>}
+            {loading && <div style={{ color: 'var(--fo-text-secondary)' }}>Loading email…</div>}
             {error && (
               <div role="alert" style={{ color: '#b42318' }}>
                 {error}
@@ -2944,10 +2944,10 @@ function EmailInspector({
                         {entry?.experimental ? ' · exp' : ''}
                       </div>
                       <div>{summary.outcome.replace(/_/g, ' ')}</div>
-                      <div style={{ color: '#6b7280' }}>
+                      <div style={{ color: 'var(--fo-text-secondary)' }}>
                         {summary.predictedJobName || '—'}
                       </div>
-                      <div style={{ color: '#6b7280', marginTop: 4 }}>
+                      <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                         {summary.identityDiagnostics?.reason ||
                           summary.resolvingMarker ||
                           '—'}
@@ -2958,7 +2958,7 @@ function EmailInspector({
                 <div
                   style={{
                     gridColumn: '1 / -1',
-                    color: '#6b7280',
+                    color: 'var(--fo-text-secondary)',
                     fontSize: 11,
                   }}
                 >
@@ -2986,10 +2986,10 @@ function EmailInspector({
                 <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 8 }}>
                   <div style={{ fontWeight: 650, marginBottom: 4 }}>Current (BASELINE)</div>
                   <div>{compareRow.baseline.outcome.replace(/_/g, ' ')}</div>
-                  <div style={{ color: '#6b7280' }}>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>
                     {compareRow.baseline.predictedJobName || '—'}
                   </div>
-                  <div style={{ color: '#6b7280', marginTop: 4 }}>
+                  <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                     {compareRow.baseline.identityDiagnostics?.reason ||
                       compareRow.baseline.resolvingMarker ||
                       '—'}
@@ -2998,10 +2998,10 @@ function EmailInspector({
                 <div style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: 8 }}>
                   <div style={{ fontWeight: 650, marginBottom: 4 }}>Proposed V1</div>
                   <div>{compareRow.proposed.outcome.replace(/_/g, ' ')}</div>
-                  <div style={{ color: '#6b7280' }}>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>
                     {compareRow.proposed.predictedJobName || '—'}
                   </div>
-                  <div style={{ color: '#6b7280', marginTop: 4 }}>
+                  <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                     {compareRow.proposed.identityDiagnostics?.reason ||
                       compareRow.proposed.resolvingMarker ||
                       '—'}
@@ -3081,7 +3081,7 @@ function V25IdentityInspector({
     textAlign: 'left',
     verticalAlign: 'top',
   }
-  const head: CSSProperties = { ...cell, fontWeight: 650, color: '#6b7280' }
+  const head: CSSProperties = { ...cell, fontWeight: 650, color: 'var(--fo-text-secondary)' }
   const terms = diagnostics.termAnalyses.slice(0, 40)
   const selected = diagnostics.candidates.find((c) => c.status === 'SELECTED')
   const rejected = diagnostics.candidates.filter((c) => c.status === 'REJECTED')
@@ -3090,7 +3090,7 @@ function V25IdentityInspector({
       <div style={{ fontWeight: 650, marginBottom: 4 }}>
         V2.5 identity profiles · {diagnostics.reason.replace(/^V25_/, '')}
       </div>
-      <div style={{ color: '#6b7280', marginBottom: 6 }}>
+      <div style={{ color: 'var(--fo-text-secondary)', marginBottom: 6 }}>
         {diagnostics.resolutionReason}
         {diagnostics.margin != null ? ` · margin ${diagnostics.margin.toFixed(2)}` : ''}
         {' · evidence scores, not probabilities'}
@@ -3101,7 +3101,7 @@ function V25IdentityInspector({
           gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
           gap: 4,
           marginBottom: 8,
-          color: '#4b5563',
+          color: 'var(--fo-text-secondary)',
         }}
       >
         <span>Decision: {diagnostics.status ?? 'deferred to V2'}</span>
@@ -3123,7 +3123,7 @@ function V25IdentityInspector({
         Candidate ranking (evidence scores)
       </div>
       {diagnostics.candidates.length === 0 ? (
-        <div style={{ color: '#6b7280' }}>
+        <div style={{ color: 'var(--fo-text-secondary)' }}>
           No V2.5 candidates recorded (historical eval may lack diagnostics).
         </div>
       ) : (
@@ -3156,7 +3156,7 @@ function V25IdentityInspector({
                         ? '#047857'
                         : c.status === 'REJECTED'
                           ? '#b91c1c'
-                          : '#374151',
+                          : 'var(--fo-text-primary)',
                   }}
                 >
                   {c.status === 'SELECTED'
@@ -3176,7 +3176,7 @@ function V25IdentityInspector({
         Word / phrase analysis
       </div>
       {terms.length === 0 ? (
-        <div style={{ color: '#6b7280' }}>No profile terms matched.</div>
+        <div style={{ color: 'var(--fo-text-secondary)' }}>No profile terms matched.</div>
       ) : (
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
@@ -3257,18 +3257,18 @@ function MarkerStrip({ row }: { row: JobMatcherEvalRow }) {
                   ? '#fef2f2'
                   : t.status === 'MATCH'
                     ? '#ecfdf5'
-                    : '#f9fafb',
+                    : 'var(--fo-bg-subtle)',
               }}
             >
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#6b7280', letterSpacing: 0.3 }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--fo-text-secondary)', letterSpacing: 0.3 }}>
                 {t.marker}
               </div>
               <div style={{ fontWeight: 650, marginTop: 2 }}>{t.status}</div>
-              <div style={{ color: '#6b7280', marginTop: 4, fontSize: 11 }}>
+              <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4, fontSize: 11 }}>
                 {t.candidateJobNames.slice(0, 2).join(', ') ||
                   (t.candidateJobIds.length ? `${t.candidateJobIds.length} candidates` : '—')}
               </div>
-              <div style={{ fontSize: 10, marginTop: 4, color: eliminated ? '#991b1b' : '#6b7280' }}>
+              <div style={{ fontSize: 10, marginTop: 4, color: eliminated ? '#991b1b' : 'var(--fo-text-secondary)' }}>
                 {eliminated
                   ? 'Ground truth eliminated here'
                   : gtInSet
@@ -3276,7 +3276,7 @@ function MarkerStrip({ row }: { row: JobMatcherEvalRow }) {
                     : 'GT not in candidates'}
               </div>
             </div>
-            {i < markers.length - 1 && <span style={{ color: '#9ca3af' }}>→</span>}
+            {i < markers.length - 1 && <span style={{ color: 'var(--fo-text-muted)' }}>→</span>}
           </div>
           )
         })}
@@ -3289,9 +3289,9 @@ function MarkerStrip({ row }: { row: JobMatcherEvalRow }) {
             background: '#fef3c7',
           }}
         >
-          <div style={{ fontSize: 10, fontWeight: 700, color: '#6b7280' }}>FINAL</div>
+          <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--fo-text-secondary)' }}>FINAL</div>
           <div style={{ fontWeight: 650, marginTop: 2 }}>{row.decision}</div>
-          <div style={{ color: '#6b7280', marginTop: 4, fontSize: 11 }}>
+          <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4, fontSize: 11 }}>
             {row.predictedJobName || '—'}
           </div>
         </div>
@@ -3498,7 +3498,7 @@ function MultiPolicyComparisonPanel({
         border: '1px solid #e5e7eb',
         borderRadius: 8,
         padding: '10px 12px',
-        background: '#f8fafc',
+        background: 'var(--fo-bg-subtle)',
         fontSize: 12,
       }}
     >
@@ -3520,7 +3520,7 @@ function MultiPolicyComparisonPanel({
             gap: 6,
             marginLeft: 'auto',
             fontSize: 11,
-            color: '#374151',
+            color: 'var(--fo-text-primary)',
             fontWeight: 500,
           }}
         >
@@ -3565,7 +3565,7 @@ function MultiPolicyComparisonPanel({
       <div style={{ overflowX: 'auto', marginBottom: 8 }}>
         <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 420 }}>
           <thead>
-            <tr style={{ textAlign: 'left', color: '#6b7280' }}>
+            <tr style={{ textAlign: 'left', color: 'var(--fo-text-secondary)' }}>
               <th style={cmpTh}>Metric</th>
               {cols.map((c) => (
                 <th key={c.policy} style={{ ...cmpTh, textAlign: 'right' }}>
@@ -3643,7 +3643,7 @@ function MultiPolicyComparisonPanel({
           </tbody>
         </table>
       </div>
-      <div style={{ color: '#6b7280', fontSize: 11 }}>
+      <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>
         Same dataset / ground truth / eligibility for every selected policy.
         Delta baseline: {baseline}. Percentage deltas are percentage points
         (pp); JMPS deltas are score points. Performance Score is a weighted
@@ -3692,7 +3692,7 @@ function ComparisonPanel({
         border: '1px solid #e5e7eb',
         borderRadius: 8,
         padding: '10px 12px',
-        background: '#f8fafc',
+        background: 'var(--fo-bg-subtle)',
         fontSize: 12,
       }}
     >
@@ -3702,7 +3702,7 @@ function ComparisonPanel({
       <div style={{ overflowX: 'auto', marginBottom: 10 }}>
         <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 420 }}>
           <thead>
-            <tr style={{ textAlign: 'left', color: '#6b7280' }}>
+            <tr style={{ textAlign: 'left', color: 'var(--fo-text-secondary)' }}>
               <th style={cmpTh}>Metric</th>
               <th style={{ ...cmpTh, textAlign: 'right' }}>{comparison.baselinePolicy}</th>
               <th style={{ ...cmpTh, textAlign: 'right' }}>{comparison.proposedPolicy}</th>
@@ -3737,8 +3737,8 @@ function ComparisonPanel({
           onClick={() => onTransitionFilter('ALL')}
           style={{
             ...chipBtn,
-            background: transitionFilter === 'ALL' ? '#111827' : '#fff',
-            color: transitionFilter === 'ALL' ? '#fff' : '#111827',
+            background: transitionFilter === 'ALL' ? 'var(--fo-text-primary)' : '#fff',
+            color: transitionFilter === 'ALL' ? '#fff' : 'var(--fo-text-primary)',
           }}
         >
           All
@@ -3750,15 +3750,15 @@ function ComparisonPanel({
             onClick={() => onTransitionFilter(key)}
             style={{
               ...chipBtn,
-              background: transitionFilter === key ? '#111827' : '#fff',
-              color: transitionFilter === key ? '#fff' : '#111827',
+              background: transitionFilter === key ? 'var(--fo-text-primary)' : '#fff',
+              color: transitionFilter === key ? '#fff' : 'var(--fo-text-primary)',
             }}
           >
             {key.replace(/_TO_/g, ' → ')} ({n})
           </button>
         ))}
       </div>
-      <div style={{ color: '#6b7280', fontSize: 11 }}>
+      <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>
         Safety regressions: CORRECT→WRONG {comparison.safetyRegressions.correctToWrong},
         UNRESOLVED→WRONG {comparison.safetyRegressions.unresolvedToWrong}. Coverage loss
         CORRECT→UNRESOLVED {comparison.coverageLoss.correctToUnresolved}.
@@ -3791,7 +3791,7 @@ function ComparisonPanel({
               {diag.integrityError}
             </div>
           ) : null}
-          <div style={{ fontSize: 12, color: '#374151' }}>
+          <div style={{ fontSize: 12, color: 'var(--fo-text-primary)' }}>
             Newly wrong total {diag.newlyWrong.totalNewlyWrong} = CORRECT→WRONG{' '}
             {diag.newlyWrong.correctToWrong} + unresolved→WRONG{' '}
             {diag.newlyWrong.unresolvedToWrong} + WRONG→WRONG different Job{' '}
@@ -3896,7 +3896,7 @@ const cmpTd: CSSProperties = {
 
 function Control({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label style={{ display: 'grid', gap: 2, fontSize: 11, color: '#6b7280' }}>
+    <label style={{ display: 'grid', gap: 2, fontSize: 11, color: 'var(--fo-text-secondary)' }}>
       <span>{label}</span>
       {children}
     </label>
@@ -3925,7 +3925,7 @@ function Segmented<T extends string>({
             border: 'none',
             cursor: 'pointer',
             background: value === o.value ? '#1a1a2e' : '#fff',
-            color: value === o.value ? '#fff' : '#374151',
+            color: value === o.value ? '#fff' : 'var(--fo-text-primary)',
           }}
         >
           {o.label}
@@ -3941,9 +3941,9 @@ function OutcomePill({ outcome }: { outcome: string }) {
     WRONG_MATCH: ['#fee2e2', '#991b1b'],
     AMBIGUOUS: ['#fef3c7', '#92400e'],
     CONFLICT: ['#f3e8ff', '#6b21a8'],
-    NO_MATCH: ['#f3f4f6', '#4b5563'],
+    NO_MATCH: ['var(--fo-bg-muted)', 'var(--fo-text-secondary)'],
   }
-  const [bg, fg] = colors[outcome] ?? ['#f3f4f6', '#374151']
+  const [bg, fg] = colors[outcome] ?? ['var(--fo-bg-muted)', 'var(--fo-text-primary)']
   return (
     <span
       style={{
@@ -3980,12 +3980,12 @@ function parseGroundTruthLabel(raw: string): { included: string; excluded: strin
 function SummaryStat({ label, value }: { label: string; value: number }) {
   return (
     <div style={{ minWidth: 100 }}>
-      <div style={{ fontSize: 11, color: '#6b7280' }}>{label}</div>
+      <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>{label}</div>
       <div
         style={{
           fontSize: 16,
           fontWeight: 700,
-          color: '#111827',
+          color: 'var(--fo-text-primary)',
           fontVariantNumeric: 'tabular-nums',
         }}
       >
@@ -4021,7 +4021,7 @@ function Metric({
         ? '#991b1b'
         : tone === 'warning'
           ? '#92400e'
-          : '#111827'
+          : 'var(--fo-text-primary)'
   return (
     <div
       title={title}
@@ -4029,11 +4029,11 @@ function Metric({
         border: '1px solid #e5e7eb',
         borderRadius: 8,
         padding: '10px 12px',
-        background: '#fff',
+        background: 'var(--fo-bg-card)',
         minHeight: 58,
       }}
     >
-      <div style={{ fontSize: 11, color: '#6b7280' }}>{label}</div>
+      <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>{label}</div>
       <div
         style={{
           fontSize: 16,
@@ -4065,7 +4065,7 @@ function Metric({
             marginTop: 6,
             height: 4,
             borderRadius: 2,
-            background: '#e5e7eb',
+            background: 'var(--fo-border)',
             overflow: 'hidden',
           }}
         >
@@ -4085,8 +4085,8 @@ function Metric({
 function MetaLine({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '52px 1fr', gap: 6, marginBottom: 2 }}>
-      <span style={{ color: '#6b7280' }}>{label}</span>
-      <span style={{ color: '#111827', wordBreak: 'break-word' }}>{value}</span>
+      <span style={{ color: 'var(--fo-text-secondary)' }}>{label}</span>
+      <span style={{ color: 'var(--fo-text-primary)', wordBreak: 'break-word' }}>{value}</span>
     </div>
   )
 }
@@ -4106,8 +4106,8 @@ const selectStyle: CSSProperties = {
   border: '1px solid #d0d5dd',
   borderRadius: 6,
   fontSize: 12,
-  background: '#fff',
-  color: '#111827',
+  background: 'var(--fo-bg-card)',
+  color: 'var(--fo-text-primary)',
   minWidth: 120,
 }
 const inputStyle: CSSProperties = {
@@ -4133,7 +4133,7 @@ const exportItemBtn: CSSProperties = {
   padding: '8px 10px',
   fontSize: 12,
   cursor: 'pointer',
-  color: '#111827',
+  color: 'var(--fo-text-primary)',
 }
 const primaryBtn: CSSProperties = {
   padding: '6px 12px',
@@ -4161,7 +4161,7 @@ const tableStyle: CSSProperties = {
 const th: CSSProperties = {
   textAlign: 'left',
   padding: '5px 8px',
-  background: '#f9fafb',
+  background: 'var(--fo-bg-subtle)',
   borderBottom: '1px solid #e5e7eb',
   position: 'sticky',
   top: 0,

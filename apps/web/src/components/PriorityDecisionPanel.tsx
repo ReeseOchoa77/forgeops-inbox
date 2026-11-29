@@ -41,11 +41,11 @@ export function PriorityDecisionPanel({ priority, evidence, priorityDecision }: 
       >
         Priority Reason
       </div>
-      <div style={{ fontSize: 14, fontWeight: 700, color: '#333', marginBottom: 6 }}>
+      <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--fo-text-primary)', marginBottom: 6 }}>
         {vm.displayLabel}
       </div>
-      <div style={{ fontSize: 12, color: '#555', marginBottom: 8, lineHeight: 1.4 }}>
-        <span style={{ color: '#888' }}>Reason:</span> {vm.reason}
+      <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8, lineHeight: 1.4 }}>
+        <span style={{ color: 'var(--fo-text-muted)' }}>Reason:</span> {vm.reason}
       </div>
       <div
         style={{
@@ -58,25 +58,25 @@ export function PriorityDecisionPanel({ priority, evidence, priorityDecision }: 
       >
         {vm.showJobConfidence && vm.jobConfidencePct != null && (
           <>
-            <span style={{ color: '#888' }}>Job confidence</span>
+            <span style={{ color: 'var(--fo-text-muted)' }}>Job confidence</span>
             <span style={{ fontWeight: 600 }}>{vm.jobConfidencePct}%</span>
           </>
         )}
         {vm.jobThresholdPct != null && (
           <>
-            <span style={{ color: '#888' }}>Job-related threshold</span>
+            <span style={{ color: 'var(--fo-text-muted)' }}>Job-related threshold</span>
             <span style={{ fontWeight: 600 }}>{vm.jobThresholdPct}%</span>
           </>
         )}
         {vm.showActionRequested && vm.actionRequestedLabel != null && (
           <>
-            <span style={{ color: '#888' }}>Action requested</span>
+            <span style={{ color: 'var(--fo-text-muted)' }}>Action requested</span>
             <span style={{ fontWeight: 600 }}>{vm.actionRequestedLabel}</span>
           </>
         )}
         {vm.showDeadline && vm.deadlineLabel != null && (
           <>
-            <span style={{ color: '#888' }}>Deadline</span>
+            <span style={{ color: 'var(--fo-text-muted)' }}>Deadline</span>
             <span style={{ fontWeight: 600 }}>{vm.deadlineLabel}</span>
           </>
         )}

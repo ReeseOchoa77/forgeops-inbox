@@ -143,7 +143,7 @@ export function SubtypeRecommendationReview({
         historical email. Reject / defer / merge record a decision only.
       </p>
       {decision && (
-        <div style={{ fontSize: 12, marginBottom: 8, color: '#4b5563' }}>
+        <div style={{ fontSize: 12, marginBottom: 8, color: 'var(--fo-text-secondary)' }}>
           Current decision: <strong>{decision.status}</strong>
           {decision.taxonomyRevisionId ? ` · revision ${decision.taxonomyRevisionId.slice(0, 8)}…` : ''}
         </div>
@@ -535,13 +535,13 @@ function Field({
 }
 
 const h4: CSSProperties = { fontSize: 13, fontWeight: 650, margin: '0 0 8px' }
-const muted: CSSProperties = { fontSize: 12, color: '#6b7280', margin: '0 0 8px' }
+const muted: CSSProperties = { fontSize: 12, color: 'var(--fo-text-secondary)', margin: '0 0 8px' }
 const label: CSSProperties = {
   display: 'grid',
   gap: 4,
   fontSize: 12,
   fontWeight: 600,
-  color: '#374151',
+  color: 'var(--fo-text-primary)',
 }
 const input: CSSProperties = {
   padding: '7px 10px',
@@ -554,7 +554,7 @@ const card: CSSProperties = {
   padding: 12,
   border: '1px solid #e5e7eb',
   borderRadius: 8,
-  background: '#f9fafb',
+  background: 'var(--fo-bg-subtle)',
 }
 const primaryBtn: CSSProperties = {
   padding: '7px 12px',
@@ -570,8 +570,8 @@ const secondaryBtn: CSSProperties = {
   padding: '7px 12px',
   border: '1px solid #d0d5dd',
   borderRadius: 6,
-  background: '#fff',
-  color: '#111827',
+  background: 'var(--fo-bg-card)',
+  color: 'var(--fo-text-primary)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',

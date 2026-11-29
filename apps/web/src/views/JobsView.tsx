@@ -56,11 +56,11 @@ const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
   ACTIVE: { bg: '#dcfce7', color: '#16a34a' },
   ON_HOLD: { bg: '#fef9c3', color: '#a16207' },
   COMPLETE: { bg: '#ccfbf1', color: '#0d9488' },
-  ARCHIVED: { bg: '#e9ecef', color: '#6b7280' },
+  ARCHIVED: { bg: '#e9ecef', color: 'var(--fo-text-secondary)' },
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const style = STATUS_COLORS[status] ?? { bg: '#f3f4f6', color: '#374151' }
+  const style = STATUS_COLORS[status] ?? { bg: 'var(--fo-bg-muted)', color: 'var(--fo-text-primary)' }
   return (
     <span style={{
       display: 'inline-block', padding: '2px 8px', borderRadius: 10,
@@ -626,7 +626,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
               border: '1px solid #93c5fd',
               borderRadius: 4,
               fontSize: 13,
-              background: '#fff',
+              background: 'var(--fo-bg-card)',
             }}
           />
         </JobsInlineFieldCell>
@@ -659,9 +659,9 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
   }
 
   const thStyle = (col: string): React.CSSProperties => ({
-    padding: '10px 12px', textAlign: 'left', fontWeight: 600, color: '#374151',
+    padding: '10px 12px', textAlign: 'left', fontWeight: 600, color: 'var(--fo-text-primary)',
     cursor: 'pointer', userSelect: 'none',
-    background: sortBy === col ? '#f0f4ff' : '#f9fafb',
+    background: sortBy === col ? 'var(--fo-accent-soft)' : 'var(--fo-bg-subtle)',
     position: 'sticky',
     top: 0,
     zIndex: 1,
@@ -670,7 +670,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
   const sortValue = jobListSortValue({ sortBy, sortDir })
   const sortKnown = JOB_LIST_SORT_OPTIONS.some((option) => option.value === sortValue)
   const sortControl = (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#374151' }}>
+    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--fo-text-primary)' }}>
       Sort
       <select
         aria-label="Sort jobs"
@@ -680,7 +680,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           setSortBy(next.sortBy)
           setSortDir(next.sortDir)
         }}
-        style={{ padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: '#fff', minHeight: 36 }}
+        style={{ padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)', minHeight: 36 }}
       >
         {!sortKnown && <option value={sortValue}>{sortBy}</option>}
         {JOB_LIST_SORT_OPTIONS.map((option) => (
@@ -708,8 +708,8 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
         onClick={() => setFiltersExpanded(v => !v)}
         style={{
           width: '100%', padding: '10px 14px', border: '1px solid #d0d5dd',
-          borderRadius: 6, fontSize: 13, fontWeight: 600, background: '#f9fafb',
-          cursor: 'pointer', textAlign: 'left', color: '#374151',
+          borderRadius: 6, fontSize: 13, fontWeight: 600, background: 'var(--fo-bg-subtle)',
+          cursor: 'pointer', textAlign: 'left', color: 'var(--fo-text-primary)',
           minHeight: 44, boxSizing: 'border-box'
         }}
       >
@@ -720,7 +720,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            style={{ padding: '10px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: '#fff', minHeight: 44 }}
+            style={{ padding: '10px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)', minHeight: 44 }}
           >
             {STATUSES.map(s => (
               <option key={s} value={s}>{s === 'ALL' ? 'All Statuses' : s.replace('_', ' ')}</option>
@@ -729,7 +729,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           <select
             value={customerFilter}
             onChange={e => setCustomerFilter(e.target.value)}
-            style={{ padding: '10px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: '#fff', minHeight: 44 }}
+            style={{ padding: '10px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)', minHeight: 44 }}
           >
             <option value="">All Customers</option>
             {customers.map(c => (
@@ -743,7 +743,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
             onChange={e => setAssignedUserFilter(e.target.value)}
             style={{ padding: '10px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, minHeight: 44 }}
           />
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#555', cursor: 'pointer', minHeight: 44 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--fo-text-secondary)', cursor: 'pointer', minHeight: 44 }}>
             <input
               type="checkbox"
               checked={hasOverdueTasks}
@@ -751,7 +751,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
             />
             Overdue tasks
           </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#555', cursor: 'pointer', minHeight: 44 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--fo-text-secondary)', cursor: 'pointer', minHeight: 44 }}>
             <input
               type="checkbox"
               checked={showArchived}
@@ -780,7 +780,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
       <select
         value={statusFilter}
         onChange={e => setStatusFilter(e.target.value)}
-        style={{ padding: '8px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: '#fff' }}
+        style={{ padding: '8px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}
       >
         {STATUSES.map(s => (
           <option key={s} value={s}>{s === 'ALL' ? 'All Statuses' : s.replace('_', ' ')}</option>
@@ -789,7 +789,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
       <select
         value={customerFilter}
         onChange={e => setCustomerFilter(e.target.value)}
-        style={{ padding: '8px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: '#fff' }}
+        style={{ padding: '8px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)' }}
       >
         <option value="">All Customers</option>
         {customers.map(c => (
@@ -803,7 +803,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
         onChange={e => setAssignedUserFilter(e.target.value)}
         style={{ padding: '8px 12px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, width: 140 }}
       />
-      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#555', cursor: 'pointer' }}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--fo-text-secondary)', cursor: 'pointer' }}>
         <input
           type="checkbox"
           checked={hasOverdueTasks}
@@ -811,7 +811,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
         />
         Overdue tasks
       </label>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#555', cursor: 'pointer' }}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--fo-text-secondary)', cursor: 'pointer' }}>
         <input
           type="checkbox"
           checked={showArchived}
@@ -845,15 +845,15 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           <div style={{ fontWeight: 600, fontSize: 14, color: '#111', marginBottom: 4 }}>
             {renderInlineField(job, 'name')}
           </div>
-          <div style={{ fontSize: 13, color: '#555', marginBottom: 8 }}>
+          <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
             {renderInlineField(job, 'customerId')}
           </div>
           {editMode ? (
-            <div style={{ fontSize: 13, color: '#555', marginBottom: 8 }}>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
               {renderInlineField(job, 'startDate')}
             </div>
           ) : null}
-          <div style={{ display: 'flex', gap: 16, fontSize: 12, color: '#6b7280', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--fo-text-secondary)', flexWrap: 'wrap' }}>
             <span>✉ {job.emailCount}</span>
             <span>☐ {job.openTaskCount} open</span>
             <span style={{ color: job.overdueTaskCount > 0 ? '#dc2626' : undefined, fontWeight: job.overdueTaskCount > 0 ? 600 : undefined }}>
@@ -869,8 +869,8 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
     padding: '10px 12px',
     textAlign: 'left',
     fontWeight: 600,
-    color: '#374151',
-    background: '#f9fafb',
+    color: 'var(--fo-text-primary)',
+    background: 'var(--fo-bg-subtle)',
     position: 'sticky',
     top: 0,
     zIndex: 1,
@@ -910,24 +910,24 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
                 background: editMode ? '#fcfcfd' : undefined,
               }}
               onMouseEnter={e => {
-                if (!editMode) e.currentTarget.style.background = '#f8fafc'
+                if (!editMode) e.currentTarget.style.background = 'var(--fo-bg-subtle)'
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.background = editMode ? '#fcfcfd' : ''
               }}
             >
-              <td style={{ padding: '10px 12px', fontFamily: 'monospace', fontSize: 12, color: '#6b7280' }}>
+              <td style={{ padding: '10px 12px', fontFamily: 'monospace', fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                 {renderInlineField(job, 'jobNumber', { mono: true })}
               </td>
               <td style={{ padding: '10px 12px', fontWeight: 500, color: '#111' }}>
                 {renderInlineField(job, 'name')}
               </td>
-              <td style={{ padding: '10px 12px', color: '#555' }}>
+              <td style={{ padding: '10px 12px', color: 'var(--fo-text-secondary)' }}>
                 {renderInlineField(job, 'customerId')}
               </td>
               <td style={{ padding: '10px 12px' }}><StatusBadge status={job.status} /></td>
               {showStartCol && (
-                <td style={{ padding: '10px 12px', color: '#6b7280', fontSize: 12 }}>
+                <td style={{ padding: '10px 12px', color: 'var(--fo-text-secondary)', fontSize: 12 }}>
                   {renderInlineField(job, 'startDate')}
                 </td>
               )}
@@ -936,8 +936,8 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
               <td style={{ padding: '10px 12px', textAlign: 'center', color: job.overdueTaskCount > 0 ? '#dc2626' : undefined, fontWeight: job.overdueTaskCount > 0 ? 600 : undefined }}>
                 {job.overdueTaskCount}
               </td>
-              {!hideExtraCols && <td style={{ padding: '10px 12px', color: '#6b7280', fontSize: 12 }}>{relativeTime(job.lastActivityAt)}</td>}
-              {!hideExtraCols && <td style={{ padding: '10px 12px', color: '#6b7280', fontSize: 12 }}>{job.nextDueDate ? formatDate(job.nextDueDate) : '—'}</td>}
+              {!hideExtraCols && <td style={{ padding: '10px 12px', color: 'var(--fo-text-secondary)', fontSize: 12 }}>{relativeTime(job.lastActivityAt)}</td>}
+              {!hideExtraCols && <td style={{ padding: '10px 12px', color: 'var(--fo-text-secondary)', fontSize: 12 }}>{job.nextDueDate ? formatDate(job.nextDueDate) : '—'}</td>}
               {!hideExtraCols && (
                 <td style={{ padding: '10px 12px' }}>
                   <div style={{ display: 'flex', gap: 2 }}>
@@ -955,7 +955,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
                       </span>
                     ))}
                     {job.assignedMembers.length > 3 && (
-                      <span style={{ fontSize: 11, color: '#888', alignSelf: 'center', marginLeft: 4 }}>
+                      <span style={{ fontSize: 11, color: 'var(--fo-text-muted)', alignSelf: 'center', marginLeft: 4 }}>
                         +{job.assignedMembers.length - 3}
                       </span>
                     )}
@@ -991,11 +991,11 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
         <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>
           Jobs
           {workspaceJobsTotal != null ? (
-            <span style={{ marginLeft: 8, fontSize: 15, fontWeight: 600, color: '#555' }}>
+            <span style={{ marginLeft: 8, fontSize: 15, fontWeight: 600, color: 'var(--fo-text-secondary)' }}>
               ({workspaceJobsTotal})
             </span>
           ) : null}
-          {refreshing ? <span style={{ marginLeft: 10, fontSize: 12, fontWeight: 500, color: '#999' }}>Updating…</span> : null}
+          {refreshing ? <span style={{ marginLeft: 10, fontSize: 12, fontWeight: 500, color: 'var(--fo-text-muted)' }}>Updating…</span> : null}
         </h2>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {canEdit && (
@@ -1025,7 +1025,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
               type="button"
               onClick={() => setShowImportModal(true)}
               style={{
-                padding: '8px 16px', background: '#fff', color: '#1a1a2e', border: '1px solid #1a1a2e',
+                padding: '8px 16px', background: 'var(--fo-bg-card)', color: 'var(--fo-text-brand)', border: '1px solid #1a1a2e',
                 borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: 'pointer',
                 width: isPhone ? '100%' : undefined,
                 minHeight: isPhone ? 44 : undefined
@@ -1056,7 +1056,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
       </div>
 
       {totalCount > 0 && (
-        <div style={{ flexShrink: 0, marginBottom: 8, fontSize: 13, color: '#555' }}>
+        <div style={{ flexShrink: 0, marginBottom: 8, fontSize: 13, color: 'var(--fo-text-secondary)' }}>
           Showing {jobs.length} of {totalCount} job{totalCount !== 1 ? 's' : ''}
           {editMode ? (
             <span style={{ marginLeft: 10, color: '#1d4ed8', fontWeight: 600 }}>
@@ -1080,14 +1080,14 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
         }}
       >
         {loading && jobs.length === 0 && (
-          <div style={{ textAlign: 'center', padding: 48, color: '#888' }}>Loading jobs...</div>
+          <div style={{ textAlign: 'center', padding: 48, color: 'var(--fo-text-muted)' }}>Loading jobs...</div>
         )}
 
         {!loading && jobs.length === 0 && (
-          <div style={{ textAlign: 'center', padding: 64, color: '#888' }}>
+          <div style={{ textAlign: 'center', padding: 64, color: 'var(--fo-text-muted)' }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔨</div>
-            <h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 600, color: '#333' }}>No jobs found</h3>
-            <p style={{ margin: 0, fontSize: 14, color: '#888' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 600, color: 'var(--fo-text-primary)' }}>No jobs found</h3>
+            <p style={{ margin: 0, fontSize: 14, color: 'var(--fo-text-muted)' }}>
               {search || statusFilter !== 'ALL' ? 'Try adjusting your filters.' : 'Create your first job to get started.'}
             </p>
           </div>
@@ -1101,10 +1101,10 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
               </div>
             ) : renderTable()}
             {loadingMore && (
-              <div style={{ textAlign: 'center', padding: 16, fontSize: 13, color: '#888' }}>Loading more…</div>
+              <div style={{ textAlign: 'center', padding: 16, fontSize: 13, color: 'var(--fo-text-muted)' }}>Loading more…</div>
             )}
             {!hasMore && jobs.length > 0 && (
-              <div style={{ textAlign: 'center', padding: 14, fontSize: 12, color: '#aaa' }}>
+              <div style={{ textAlign: 'center', padding: 14, fontSize: 12, color: 'var(--fo-text-muted)' }}>
                 End of list
               </div>
             )}
@@ -1119,7 +1119,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
             width: isPhone ? '100%' : 520,
             maxWidth: isPhone ? '100vw' : undefined,
             maxHeight: '85vh',
-            background: '#fff',
+            background: 'var(--fo-bg-card)',
             borderRadius: isPhone ? 0 : 12,
             boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
             display: 'flex',
@@ -1128,21 +1128,21 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
           }}>
             <div style={{ padding: '16px 20px', borderBottom: '1px solid #e5e5e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Create Job</h3>
-              <button onClick={() => setShowCreateModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#999', minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
+              <button onClick={() => setShowCreateModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: 'var(--fo-text-muted)', minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
             </div>
             <div style={{ padding: 20, overflow: 'auto', flex: 1 }}>
               <div style={{ display: 'grid', gap: 14 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: isPhone ? '1fr' : '1fr 1fr', gap: 12 }}>
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Job Number *</label>
+                    <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Job Number *</label>
                     <input value={form.jobNumber} onChange={e => setForm(f => ({ ...f, jobNumber: e.target.value }))}
                       placeholder="e.g. JOB-001"
                       style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }} />
                   </div>
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Status</label>
+                    <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Status</label>
                     <select value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value }))}
-                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: '#fff', boxSizing: 'border-box' }}>
+                      style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, background: 'var(--fo-bg-card)', boxSizing: 'border-box' }}>
                       {['BIDDING', 'ACTIVE', 'ON_HOLD', 'COMPLETE'].map(s => (
                         <option key={s} value={s}>{s.replace('_', ' ')}</option>
                       ))}
@@ -1150,13 +1150,13 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
                   </div>
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Job Name *</label>
+                  <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Job Name *</label>
                   <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                     placeholder="e.g. Downtown Office Renovation"
                     style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }} />
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Customer</label>
+                  <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Customer</label>
                   <CustomerSelectOrCreate
                     workspaceId={workspaceId}
                     customers={customers}
@@ -1171,28 +1171,28 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Description</label>
+                  <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Description</label>
                   <textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={2}
                     placeholder="Also known as: Nova Academy, NOVA"
                     style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, resize: 'vertical', boxSizing: 'border-box' }} />
-                  <div style={{ fontSize: 11, color: '#6b7280', marginTop: 4, lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.4 }}>
                     Matching checks the email subject and body against the job name and alternate names listed here.
                   </div>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: isPhone ? '1fr' : '1fr 1fr', gap: 12 }}>
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Start Date</label>
+                    <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Start Date</label>
                     <input type="date" value={form.startDate} onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))}
                       style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }} />
                   </div>
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Target Completion</label>
+                    <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Target Completion</label>
                     <input type="date" value={form.targetCompletionDate} onChange={e => setForm(f => ({ ...f, targetCompletionDate: e.target.value }))}
                       style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }} />
                   </div>
                 </div>
                 <div>
-                  <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>Aliases (comma-separated)</label>
+                  <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>Aliases (comma-separated)</label>
                   <input value={form.aliases} onChange={e => setForm(f => ({ ...f, aliases: e.target.value }))}
                     placeholder="e.g. DT Office, Downtown Reno"
                     style={{ width: '100%', padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13, boxSizing: 'border-box' }} />
@@ -1202,7 +1202,7 @@ export function JobsView({ workspaceId, userId, userRole, onSelectJob, breakpoin
             </div>
             <div style={{ padding: '14px 20px', borderTop: '1px solid #e5e5e5', display: 'flex', flexDirection: isPhone ? 'column-reverse' : 'row', justifyContent: 'flex-end', gap: 10 }}>
               <button onClick={() => setShowCreateModal(false)}
-                style={{ padding: '8px 16px', border: '1px solid #d0d5dd', borderRadius: 6, background: '#fff', fontSize: 13, cursor: 'pointer', minHeight: isPhone ? 44 : undefined }}>
+                style={{ padding: '8px 16px', border: '1px solid #d0d5dd', borderRadius: 6, background: 'var(--fo-bg-card)', fontSize: 13, cursor: 'pointer', minHeight: isPhone ? 44 : undefined }}>
                 Cancel
               </button>
               <button onClick={handleCreateJob} disabled={creating}

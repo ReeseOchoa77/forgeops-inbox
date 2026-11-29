@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { api, type TaskListItem, type MessageSummary, type ConnectionSummary } from '../api'
 import { PriorityBadge, StatusBadge, TypeBadge } from '../components/Badges'
 import type { Breakpoint } from '../hooks/useBreakpoint'
+import { AppearancePicker, fo } from '../theme'
 
 interface Props {
   workspaceId: string
@@ -45,11 +46,11 @@ function isDueToday(dueAt: string | null, status: string): boolean {
 }
 
 const card: CSSProperties = {
-  background: '#fff',
+  background: fo.bgCard,
   borderRadius: 12,
-  border: '1px solid #eaedf0',
+  border: `1px solid ${fo.border}`,
   overflow: 'hidden',
-  boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+  boxShadow: fo.shadow,
   display: 'flex',
   flexDirection: 'column',
   minHeight: 0,
@@ -195,7 +196,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
     return (
       <div style={{ padding: 8 }}>
         <h2 style={{ fontSize: 20, margin: '0 0 8px', fontWeight: 700 }}>Dashboard</h2>
-        <p style={{ color: '#888', fontSize: 13 }}>Loading dashboard…</p>
+        <p style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading dashboard…</p>
       </div>
     )
   }
@@ -287,7 +288,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
   const sectionHeader = (title: string, count: number | null, countColor: string, countBg: string, nav: Parameters<Props['onNavigate']>[0], linkLabel = 'View all →') => (
     <div style={{ padding: '12px 16px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 15, fontWeight: 700, color: '#1a1a2e' }}>{title}</span>
+        <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--fo-text-brand)' }}>{title}</span>
         {count !== null && count > 0 && (
           <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 10, background: countBg, color: countColor }}>{count}</span>
         )}
@@ -303,7 +304,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
       transition: 'background 0.15s',
     }}
       onClick={() => onNavigate('tasks')}
-      onMouseOver={e => (e.currentTarget.style.background = '#f8f9fb')}
+      onMouseOver={e => (e.currentTarget.style.background = 'var(--fo-bg-hover)')}
       onMouseOut={e => (e.currentTarget.style.background = '')}
     >
       <div style={{
@@ -311,15 +312,15 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
         background: task.isPinned ? '#f5a623' : isOverdue(task.dueAt, task.status) ? '#c62828' : task.priority === 'HIGH' || task.priority === 'URGENT' ? '#e65100' : '#1565c0'
       }} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 13, fontWeight: 600, color: task.status === 'DONE' ? '#4caf50' : '#333', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ fontSize: 13, fontWeight: 600, color: task.status === 'DONE' ? '#4caf50' : 'var(--fo-text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {task.isPinned && <span style={{ color: '#e09400', marginRight: 4, fontSize: 9 }}>●</span>}
           {task.status === 'DONE' && <span style={{ marginRight: 4 }}>✓</span>}
           {task.title}
         </div>
-        <div style={{ fontSize: 11, color: '#aaa', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {opts?.subtitle ?? sourceMessage?.senderEmail ?? '—'}
           {task.dueAt && (
-            <span style={{ marginLeft: 8, color: isOverdue(task.dueAt, task.status) ? '#c62828' : '#aaa', fontWeight: isOverdue(task.dueAt, task.status) ? 600 : 400 }}>
+            <span style={{ marginLeft: 8, color: isOverdue(task.dueAt, task.status) ? '#c62828' : 'var(--fo-text-muted)', fontWeight: isOverdue(task.dueAt, task.status) ? 600 : 400 }}>
               Due {formatDate(task.dueAt)}
             </span>
           )}
@@ -356,10 +357,14 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
     }}>
       <div style={{ flexShrink: 0, marginBottom: 12 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-          <h2 style={{ fontSize: 20, margin: '0 0 2px', fontWeight: 700, color: '#1a1a2e', letterSpacing: '-0.3px' }}>Dashboard</h2>
-          {refreshing && <span style={{ fontSize: 11, color: '#999' }}>Updating…</span>}
+          <h2 style={{ fontSize: 20, margin: '0 0 2px', fontWeight: 700, color: 'var(--fo-text-brand)', letterSpacing: '-0.3px' }}>Dashboard</h2>
+          {refreshing && <span style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>Updating…</span>}
         </div>
-        <p style={{ fontSize: 12, color: '#999', margin: 0 }}>Priority work, new tasks, requests, and recent business mail.</p>
+        <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>Priority work, new tasks, requests, and recent business mail.</p>
+      </div>
+
+      <div style={{ flexShrink: 0, marginBottom: 12 }}>
+        <AppearancePicker />
       </div>
 
       {/* Metrics */}
@@ -373,16 +378,16 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
         {metrics.map((stat, i) => (
           <div key={i} onClick={() => onNavigate(stat.nav)} style={{
             cursor: 'pointer', textAlign: 'center', padding: isPhone ? '12px 8px' : '14px 10px',
-            borderRadius: 12, border: '1px solid #eaedf0',
-            background: stat.value > 0 ? stat.bg : '#fafafa',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+            borderRadius: 12, border: `1px solid ${fo.border}`,
+            background: stat.value > 0 ? stat.bg : fo.bgSubtle,
+            boxShadow: fo.shadow,
             transition: 'transform 0.15s, box-shadow 0.15s',
           }}
             onMouseOver={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)' }}
-            onMouseOut={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)' }}
+            onMouseOut={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = 'var(--fo-shadow)' }}
           >
             <div style={{ fontSize: isPhone ? 24 : 28, fontWeight: 800, color: stat.value > 0 ? stat.color : '#d0d0d0', lineHeight: 1 }}>{stat.value}</div>
-            <div style={{ fontSize: 10, color: '#999', marginTop: 6, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.6 }}>{stat.label}</div>
+            <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 6, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.6 }}>{stat.label}</div>
           </div>
         ))}
       </div>
@@ -440,7 +445,7 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
         {/* Requests — tasks you created for someone else */}
         <div style={phoneCard}>
           {sectionHeader('Requests', openRequests.length, '#00695c', '#e0f2f1', 'tasks')}
-          <p style={{ fontSize: 11, color: '#999', margin: '6px 16px 0', flexShrink: 0 }}>
+          <p style={{ fontSize: 11, color: 'var(--fo-text-muted)', margin: '6px 16px 0', flexShrink: 0 }}>
             Tasks you requested from other people (not self-assigned).
           </p>
 
@@ -469,22 +474,22 @@ export function DashboardView({ workspaceId, connectionId, connections, onNaviga
                   display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px',
                   borderBottom: '1px solid #f5f5f5', cursor: 'pointer',
                   transition: 'background 0.15s',
-                  background: message.isRead ? undefined : '#f0f4ff',
+                  background: message.isRead ? undefined : 'var(--fo-accent-soft)',
                   fontWeight: message.isRead ? 400 : 600,
                 }}
                   onClick={() => onNavigate('inbox')}
-                  onMouseOver={e => (e.currentTarget.style.background = '#f8f9fb')}
-                  onMouseOut={e => (e.currentTarget.style.background = message.isRead ? '' : '#f0f4ff')}
+                  onMouseOver={e => (e.currentTarget.style.background = 'var(--fo-bg-hover)')}
+                  onMouseOut={e => (e.currentTarget.style.background = message.isRead ? '' : 'var(--fo-accent-soft)')}
                 >
                   <div style={{
                     width: 3, height: 28, borderRadius: 2, flexShrink: 0,
                     background: message.isRead ? '#c5cae9' : '#1565c0'
                   }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: message.isRead ? 500 : 700, color: '#333', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontSize: 13, fontWeight: message.isRead ? 500 : 700, color: 'var(--fo-text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {message.subject ?? '(no subject)'}
                     </div>
-                    <div style={{ fontSize: 11, color: '#aaa', marginTop: 2, fontWeight: 400 }}>
+                    <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2, fontWeight: 400 }}>
                       {message.senderName ?? message.senderEmail}
                       <span style={{ marginLeft: 8, color: '#ccc' }}>{timeAgo(message.receivedAt ?? message.sentAt)}</span>
                     </div>

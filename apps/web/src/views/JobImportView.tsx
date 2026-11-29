@@ -16,7 +16,7 @@ type RowEdit = {
 function statusColor(status: string): { bg: string; color: string } {
   switch (status) {
     case 'READY': return { bg: '#dcfce7', color: '#166534' }
-    case 'EXISTING': return { bg: '#e5e7eb', color: '#374151' }
+    case 'EXISTING': return { bg: 'var(--fo-border)', color: 'var(--fo-text-primary)' }
     case 'CONFLICT': return { bg: '#fee2e2', color: '#991b1b' }
     case 'CUSTOMER_NOT_FOUND':
     case 'CUSTOMER_AMBIGUOUS': return { bg: '#fef3c7', color: '#92400e' }
@@ -140,17 +140,17 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.35)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{
-        width: 'min(1100px, 96vw)', maxHeight: '90vh', background: '#fff', borderRadius: 12,
+        width: 'min(1100px, 96vw)', maxHeight: '90vh', background: 'var(--fo-bg-card)', borderRadius: 12,
         boxShadow: '0 8px 32px rgba(0,0,0,0.2)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}>
         <div style={{ padding: '14px 18px', borderBottom: '1px solid #e5e5e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>Import Jobs</h3>
-            <p style={{ margin: '4px 0 0', fontSize: 12, color: '#888' }}>
+            <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--fo-text-muted)' }}>
               Upload XLSX/CSV (preferred) or PDF. Preview and confirm before any jobs are created.
             </p>
           </div>
-          <button type="button" onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#999', minWidth: 44, minHeight: 44 }}>&times;</button>
+          <button type="button" onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: 'var(--fo-text-muted)', minWidth: 44, minHeight: 44 }}>&times;</button>
         </div>
 
         <div style={{ padding: 18, overflow: 'auto', flex: 1 }}>
@@ -162,7 +162,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
 
           {step === 'upload' && (
             <div style={{ border: '1px dashed #ccc', borderRadius: 8, padding: 32, textAlign: 'center' }}>
-              <p style={{ margin: '0 0 12px', fontSize: 14, color: '#555' }}>
+              <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--fo-text-secondary)' }}>
                 Columns: Date, Job Number, Job Name, Customer (header aliases supported).
                 Job numbers stay as text (e.g. 2164B). Historical dates map to Job start date.
               </p>
@@ -185,7 +185,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 12, fontSize: 13 }}>
                 <span><strong>{preview.summary.total}</strong> rows</span>
                 <span style={{ color: '#166534' }}>{preview.summary.ready} ready</span>
-                <span style={{ color: '#374151' }}>{preview.summary.existing} existing</span>
+                <span style={{ color: 'var(--fo-text-primary)' }}>{preview.summary.existing} existing</span>
                 <span style={{ color: '#991b1b' }}>{preview.summary.conflict} conflict</span>
                 <span style={{ color: '#92400e' }}>{preview.summary.customerReview} customer review</span>
                 <span style={{ color: '#9f1239' }}>{preview.summary.invalid} invalid</span>
@@ -203,7 +203,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
               <div style={{ overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 8, maxHeight: '55vh' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, minWidth: 900 }}>
                   <thead>
-                    <tr style={{ background: '#fafafa', textAlign: 'left', position: 'sticky', top: 0 }}>
+                    <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left', position: 'sticky', top: 0 }}>
                       <th style={{ padding: '8px 10px' }}>Import?</th>
                       <th style={{ padding: '8px 10px' }}>Date</th>
                       <th style={{ padding: '8px 10px' }}>Job #</th>
@@ -234,7 +234,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
                           <td style={{ padding: '7px 10px' }}>{row.rawCustomerName ?? '—'}</td>
                           <td style={{ padding: '7px 10px', minWidth: 200 }}>
                             {blocked ? (
-                              <span style={{ color: '#888' }}>{row.matchedCustomerName ?? '—'}</span>
+                              <span style={{ color: 'var(--fo-text-muted)' }}>{row.matchedCustomerName ?? '—'}</span>
                             ) : (
                               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                                 <select
@@ -277,7 +277,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
                                   </select>
                                 )}
                                 {edit.customerAction === 'CREATE' && (
-                                  <span style={{ fontSize: 11, color: '#666' }}>
+                                  <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                                     Will create: {row.rawCustomerName || '(needs name)'}
                                   </span>
                                 )}
@@ -307,7 +307,7 @@ export function JobImportView({ workspaceId, onClose, onImported }: Props) {
           {step === 'done' && result && (
             <div style={{ padding: 24, textAlign: 'center' }}>
               <h3 style={{ margin: '0 0 8px' }}>Import complete</h3>
-              <p style={{ margin: 0, color: '#555', fontSize: 14 }}>
+              <p style={{ margin: 0, color: 'var(--fo-text-secondary)', fontSize: 14 }}>
                 Created <strong>{result.createdCount}</strong>
                 {' · '}Skipped <strong>{result.skippedCount}</strong>
                 {' · '}Errors <strong>{result.errorCount}</strong>

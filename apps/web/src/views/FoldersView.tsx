@@ -40,7 +40,7 @@ function matchBadgeStyle(status: MatchUi): { bg: string; color: string } {
     case 'SUGGESTED':
       return { bg: '#fff8e1', color: '#f57f17' }
     case 'UNMATCHED':
-      return { bg: '#f5f5f5', color: '#666' }
+      return { bg: 'var(--fo-border-subtle)', color: 'var(--fo-text-secondary)' }
     case 'IGNORED':
       return { bg: '#eeeeee', color: '#757575' }
     case 'ARCHIVED':
@@ -562,18 +562,18 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
         <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>
           Project Folder Analysis
           {jobsTotal > 0 ? (
-            <span style={{ marginLeft: 8, fontSize: 14, fontWeight: 600, color: '#555' }}>
+            <span style={{ marginLeft: 8, fontSize: 14, fontWeight: 600, color: 'var(--fo-text-secondary)' }}>
               · {jobsTotal} job{jobsTotal !== 1 ? 's' : ''}
             </span>
           ) : null}
         </h2>
       )}
       {embedded && jobsTotal > 0 ? (
-        <p style={{ fontSize: 13, color: '#555', margin: '0 0 8px', fontWeight: 600 }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', margin: '0 0 8px', fontWeight: 600 }}>
           {jobsTotal} job{jobsTotal !== 1 ? 's' : ''}
         </p>
       ) : null}
-      <p style={{ fontSize: 13, color: '#888', margin: '0 0 8px' }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 8px' }}>
         Maps Outlook <code>/Projects</code> children to existing Jobs. Bid Invites / Quotes are
         bidding-workflow folders and are excluded here — use Bidding Folder Analysis for those.
       </p>
@@ -582,7 +582,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
           margin: '0 0 12px',
           paddingLeft: 18,
           fontSize: 12,
-          color: '#666',
+          color: 'var(--fo-text-secondary)',
           lineHeight: 1.5,
         }}
       >
@@ -621,7 +621,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
 
       <div className="card" style={{ marginBottom: 12, padding: 14 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end' }}>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#555', minWidth: 220, flex: 1 }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--fo-text-secondary)', minWidth: 220, flex: 1 }}>
             Connected mailbox
             <select
               value={selectedConnectionId}
@@ -713,7 +713,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
             style={{
               marginTop: 10,
               fontSize: 12,
-              color: '#333',
+              color: 'var(--fo-text-primary)',
               display: 'flex',
               flexWrap: 'wrap',
               gap: 12,
@@ -728,7 +728,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
             <span>Suggested {scanSummary.suggested}</span>
             <span>Unmatched {scanSummary.unmatched}</span>
             {(scanSummary.created > 0 || scanSummary.updated > 0) && (
-              <span style={{ color: '#888' }}>
+              <span style={{ color: 'var(--fo-text-muted)' }}>
                 ({scanSummary.created} new · {scanSummary.updated} updated
                 {scanSummary.missingMarked ? ` · ${scanSummary.missingMarked} missing` : ''})
               </span>
@@ -737,13 +737,13 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
         )}
 
         {(analyzing || analyzeProgress) && (
-          <div style={{ marginTop: 10, fontSize: 12, color: '#333' }}>
+          <div style={{ marginTop: 10, fontSize: 12, color: 'var(--fo-text-primary)' }}>
             <div style={{ fontWeight: 600, marginBottom: 4 }}>
               {analyzing
                 ? `Email analysis: ${analyzeProgress?.currentFolderName ?? 'verified folders'}…`
                 : `Email analysis ${analyzeProgress?.status === 'COMPLETED' ? 'complete' : analyzeProgress?.status}`}
               {analyzeRunId && (
-                <span style={{ fontWeight: 400, color: '#888', marginLeft: 8 }}>
+                <span style={{ fontWeight: 400, color: 'var(--fo-text-muted)', marginLeft: 8 }}>
                   run {analyzeRunId.slice(0, 8)}…
                 </span>
               )}
@@ -828,14 +828,14 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   borderRadius: 12,
                   border: filter === id ? '1px solid #1a1a2e' : '1px solid #ddd',
                   background: filter === id ? '#1a1a2e' : '#fff',
-                  color: filter === id ? '#fff' : '#666',
+                  color: filter === id ? '#fff' : 'var(--fo-text-secondary)',
                   cursor: 'pointer',
                 }}
               >
                 {label}
               </button>
             ))}
-            {loadingList && <span style={{ fontSize: 12, color: '#999' }}>Refreshing…</span>}
+            {loadingList && <span style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>Refreshing…</span>}
           </div>
 
           {filter === 'JOBS_WITHOUT_FOLDER' ? (
@@ -852,7 +852,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                 style={{
                   border: '1px solid #e5e5e5',
                   borderRadius: 6,
-                  background: '#fff',
+                  background: 'var(--fo-bg-card)',
                   overflow: 'auto',
                   maxHeight: 560,
                 }}
@@ -861,9 +861,9 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   style={{
                     padding: '8px 12px',
                     fontSize: 12,
-                    color: '#666',
+                    color: 'var(--fo-text-secondary)',
                     borderBottom: '1px solid #eee',
-                    background: '#fafafa',
+                    background: 'var(--fo-bg-subtle)',
                   }}
                 >
                   Active Jobs with no SUGGESTED/VERIFIED Outlook project folder for this mailbox.
@@ -877,7 +877,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   <thead>
                     <tr
                       style={{
-                        background: '#fafafa',
+                        background: 'var(--fo-bg-subtle)',
                         borderBottom: '1px solid #e5e5e5',
                         textAlign: 'left',
                         position: 'sticky',
@@ -893,16 +893,16 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                   <tbody>
                     {jobsWithoutFolder.map((job) => (
                       <tr key={job.id} style={{ borderBottom: '1px solid #f0f0f0' }}>
-                        <td style={{ padding: '8px 10px', color: '#555', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '8px 10px', color: 'var(--fo-text-secondary)', whiteSpace: 'nowrap' }}>
                           {job.jobNumber ? `#${job.jobNumber}` : '—'}
                         </td>
-                        <td style={{ padding: '8px 10px', fontWeight: 600, color: '#1a1a2e' }}>
+                        <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-brand)' }}>
                           {job.name}
                         </td>
-                        <td style={{ padding: '8px 10px', color: '#666' }}>
+                        <td style={{ padding: '8px 10px', color: 'var(--fo-text-secondary)' }}>
                           {job.customerName ?? '—'}
                         </td>
-                        <td style={{ padding: '8px 10px', color: '#888' }}>{job.status}</td>
+                        <td style={{ padding: '8px 10px', color: 'var(--fo-text-muted)' }}>{job.status}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -922,7 +922,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
               style={{
                 border: '1px solid #e5e5e5',
                 borderRadius: 6,
-                background: '#fff',
+                background: 'var(--fo-bg-card)',
                 overflow: 'auto',
                 maxHeight: 560,
               }}
@@ -931,7 +931,7 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                 <thead>
                   <tr
                     style={{
-                      background: '#fafafa',
+                      background: 'var(--fo-bg-subtle)',
                       borderBottom: '1px solid #e5e5e5',
                       textAlign: 'left',
                       position: 'sticky',
@@ -969,8 +969,8 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                       )}
                         </td>
                         <td style={{ padding: '8px 10px' }}>
-                          <div style={{ fontWeight: 600, color: '#1a1a2e' }}>{f.rawFolderName}</div>
-                          <div style={{ fontSize: 10, color: '#888', marginTop: 2 }}>{f.folderPath ?? '—'}</div>
+                          <div style={{ fontWeight: 600, color: 'var(--fo-text-brand)' }}>{f.rawFolderName}</div>
+                          <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 2 }}>{f.folderPath ?? '—'}</div>
                           {legacyUnscoped && (
                             <div style={{ fontSize: 10, color: '#ef6c00', marginTop: 2 }}>
                               Legacy row (no inboxConnectionId) — matched by mailbox email
@@ -998,13 +998,13 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                             <div>
                               <div style={{ fontWeight: 500 }}>{jobLabel}</div>
                               {formatJobSecondaryLabel(f.matchedJob) && (
-                                <div style={{ fontSize: 10, color: '#888' }}>
+                                <div style={{ fontSize: 10, color: 'var(--fo-text-muted)' }}>
                                   {formatJobSecondaryLabel(f.matchedJob)}
                                 </div>
                               )}
                             </div>
                           ) : (
-                            <span style={{ color: '#aaa' }}>—</span>
+                            <span style={{ color: 'var(--fo-text-muted)' }}>—</span>
                           )}
                         </td>
                         <td style={{ padding: '8px 10px' }}>
@@ -1024,15 +1024,15 @@ export function FoldersView({ workspaceId, connectionId, userRole = 'MEMBER', em
                             <div style={{ fontSize: 10, color: '#c62828', marginTop: 4 }}>Missing in mailbox</div>
                           )}
                         </td>
-                        <td style={{ padding: '8px 10px', fontSize: 11, color: '#666' }}>
+                        <td style={{ padding: '8px 10px', fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                           {formatMatchReason(f.matchReason)}
                           {f.matchConfidence != null && (
-                            <div style={{ fontSize: 10, color: '#999' }}>
+                            <div style={{ fontSize: 10, color: 'var(--fo-text-muted)' }}>
                               {(Number(f.matchConfidence) * 100).toFixed(0)}%
                             </div>
                           )}
                         </td>
-                        <td style={{ padding: '8px 10px', fontSize: 11, color: '#888', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '8px 10px', fontSize: 11, color: 'var(--fo-text-muted)', whiteSpace: 'nowrap' }}>
                           {formatWhen(f.lastSeenAt)}
                         </td>
                         <td style={{ padding: '8px 10px', position: 'relative' }}>

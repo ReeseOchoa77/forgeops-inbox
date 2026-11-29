@@ -297,7 +297,7 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
         borderRadius: 6,
         border: '1px solid #e5e7eb',
         background: sub === key ? '#1a1a2e' : '#fff',
-        color: sub === key ? '#fff' : '#374151',
+        color: sub === key ? '#fff' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -332,7 +332,7 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
                 <strong style={{ color: rfi.overdue ? '#b91c1c' : undefined }}>{rfi.number}</strong>
                 <div>
                   <div style={{ fontWeight: 600 }}>{rfi.subject}</div>
-                  <div style={{ fontSize: 11, color: '#6b7280' }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                     {rfi.status}
                     {rfi.overdue ? ' · Overdue' : ''}
                     {rfi.responseDueDate ? ` · Due ${formatOverviewDate(`${rfi.responseDueDate}T00:00:00.000Z`)}` : ''}
@@ -369,7 +369,7 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
                 <strong>{d.type}-{d.number}</strong>
                 <div>
                   <div style={{ fontWeight: 600 }}>{d.title}</div>
-                  <div style={{ fontSize: 11, color: '#6b7280' }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                     {d.status}
                     {d.issuedDate ? ` · ${formatOverviewDate(`${d.issuedDate}T00:00:00.000Z`)}` : ''}
                     {d.workPackages.length ? ` · ${d.workPackages.map((p) => p.name).join(', ')}` : ''}
@@ -398,16 +398,16 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
                 <strong>{ch.number}</strong>
                 <div>
                   <div style={{ fontWeight: 600 }}>{ch.title}</div>
-                  <div style={{ fontSize: 11, color: '#6b7280' }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                     {ch.status} · {ch.type}
                     {ch.sourceRfi ? ` · from ${ch.sourceRfi.number}` : ''}
                     {ch.sourceDirective ? ` · from ${ch.sourceDirective.number}` : ''}
                     {ch.changeOrder ? ` · ${ch.changeOrder.number}` : ''}
                   </div>
                   <div style={{ fontSize: 11, marginTop: 2 }}>
-                    Cost: <span style={{ color: ch.costImpact == null ? '#9ca3af' : '#111', fontStyle: ch.costImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.costImpact)}</span>
+                    Cost: <span style={{ color: ch.costImpact == null ? 'var(--fo-text-muted)' : '#111', fontStyle: ch.costImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.costImpact)}</span>
                     {' · '}
-                    Sell: <span style={{ color: ch.sellImpact == null ? '#9ca3af' : '#111', fontStyle: ch.sellImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.sellImpact)}</span>
+                    Sell: <span style={{ color: ch.sellImpact == null ? 'var(--fo-text-muted)' : '#111', fontStyle: ch.sellImpact == null ? 'italic' : 'normal' }}>{moneyLabel(ch.sellImpact)}</span>
                     {ch.scheduleImpactDays != null ? ` · +${ch.scheduleImpactDays}d` : ''}
                   </div>
                 </div>
@@ -441,14 +441,14 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
                 <strong>{co.number}</strong>
                 <div>
                   <div style={{ fontWeight: 600 }}>{co.title || 'Change Order'}</div>
-                  <div style={{ fontSize: 11, color: '#6b7280' }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                     {co.status}
                     {co.submittedDate ? ` · Submitted ${formatOverviewDate(`${co.submittedDate}T00:00:00.000Z`)}` : ''}
                     {co.approvedDate ? ` · Approved ${formatOverviewDate(`${co.approvedDate}T00:00:00.000Z`)}` : ''}
                     {' · '}
-                    Sell: <span style={{ fontStyle: co.sellAmount == null ? 'italic' : 'normal', color: co.sellAmount == null ? '#9ca3af' : undefined }}>{moneyLabel(co.sellAmount)}</span>
+                    Sell: <span style={{ fontStyle: co.sellAmount == null ? 'italic' : 'normal', color: co.sellAmount == null ? 'var(--fo-text-muted)' : undefined }}>{moneyLabel(co.sellAmount)}</span>
                   </div>
-                  <div style={{ fontSize: 11, color: '#6b7280' }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                     {co.changes.length} change(s): {co.changes.map((c) => c.number).join(', ') || '—'}
                   </div>
                 </div>
@@ -611,7 +611,7 @@ export function JobChangesView({ workspaceId, jobId, canEdit, isPhone, onSummary
         <JobCrmField label="Change order number" required>
           <input style={jobCrmInputStyle} value={coNumber} onChange={(e) => setCoNumber(e.target.value)} />
         </JobCrmField>
-        <p style={{ margin: 0, fontSize: 12, color: '#6b7280' }}>
+        <p style={{ margin: 0, fontSize: 12, color: 'var(--fo-text-secondary)' }}>
           Includes eligible proposed/approved changes not yet on a change order.
         </p>
       </JobCrmModal>
@@ -631,7 +631,7 @@ function Section({
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           {title}
         </div>
         <span style={{ flex: 1 }} />
@@ -649,7 +649,7 @@ function Section({
           </button>
         )}
       </div>
-      <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: '4px 12px' }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: '4px 12px' }}>
         {children}
       </div>
     </div>
@@ -657,7 +657,7 @@ function Section({
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <div style={{ padding: '16px 0', fontSize: 13, color: '#888' }}>{children}</div>
+  return <div style={{ padding: '16px 0', fontSize: 13, color: 'var(--fo-text-muted)' }}>{children}</div>
 }
 
 function Row({ children, isPhone }: { children: ReactNode; isPhone: boolean }) {
@@ -682,7 +682,7 @@ function Btn({ children, onClick, disabled }: { children: ReactNode; onClick: ()
       type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
     >
       {children}
     </button>
@@ -702,9 +702,9 @@ export function ChangesOverviewSummary({
     summary.pendingChangeOrderCount === 0
   )
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Project Issues / Changes
         </div>
         <span style={{ flex: 1 }} />
@@ -712,16 +712,16 @@ export function ChangesOverviewSummary({
           <button
             type="button"
             onClick={onViewChanges}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
           >
             View Changes
           </button>
         )}
       </div>
       {empty ? (
-        <div style={{ fontSize: 13, color: '#888' }}>No open RFIs or pending changes.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>No open RFIs or pending changes.</div>
       ) : (
-        <div style={{ fontSize: 13, color: '#374151', lineHeight: 1.6 }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-primary)', lineHeight: 1.6 }}>
           {summary!.openRfiCount > 0 && (
             <div>
               {summary!.openRfiCount} open RFI{summary!.openRfiCount === 1 ? '' : 's'}
@@ -737,7 +737,7 @@ export function ChangesOverviewSummary({
                 <span> · {moneyLabel(summary!.proposedSellImpact)} sell</span>
               )}
               {summary!.proposedSellImpact == null && (
-                <span style={{ color: '#9ca3af', fontStyle: 'italic' }}> · sell not fully priced</span>
+                <span style={{ color: 'var(--fo-text-muted)', fontStyle: 'italic' }}> · sell not fully priced</span>
               )}
             </div>
           )}

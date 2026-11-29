@@ -58,7 +58,7 @@ function pct(confidence: number): string {
 function categoryBadge(cat: string | null | undefined): { bg: string; color: string; label: string } {
   if (cat === 'BUSINESS') return { bg: '#e3f2fd', color: '#1565c0', label: 'Business' }
   if (cat === 'PERSONAL') return { bg: '#f3e5f5', color: '#7b1fa2', label: 'Personal' }
-  return { bg: '#f5f5f5', color: '#666', label: cat || '—' }
+  return { bg: 'var(--fo-border-subtle)', color: 'var(--fo-text-secondary)', label: cat || '—' }
 }
 
 function historyBadge(status: ClassificationAuditItem['historyStatus']): { bg: string; color: string; label: string } {
@@ -70,7 +70,7 @@ function historyBadge(status: ClassificationAuditItem['historyStatus']): { bg: s
     case 'DISMISSED':
       return { bg: '#eceff1', color: '#546e7a', label: 'Dismissed' }
     default:
-      return { bg: '#f5f5f5', color: '#757575', label: 'Auto' }
+      return { bg: 'var(--fo-border-subtle)', color: '#757575', label: 'Auto' }
   }
 }
 
@@ -98,7 +98,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         margin: '0 0 8px',
         fontSize: 11,
         fontWeight: 700,
-        color: '#666',
+        color: 'var(--fo-text-secondary)',
         textTransform: 'uppercase',
         letterSpacing: 0.6,
       }}>
@@ -235,7 +235,7 @@ function ClassificationInspectorPanel({
       width: 420,
       maxWidth: '100%',
       borderLeft: '1px solid #e5e5e5',
-      background: '#fff',
+      background: 'var(--fo-bg-card)',
       display: 'flex',
       flexDirection: 'column',
       minHeight: 0,
@@ -251,14 +251,14 @@ function ClassificationInspectorPanel({
       }}>
         <div>
           <div style={{ fontSize: 14, fontWeight: 700 }}>Classification Inspector</div>
-          <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>
+          <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2 }}>
             Why ForgeOps classified this email
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, lineHeight: 1, color: '#888' }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, lineHeight: 1, color: 'var(--fo-text-muted)' }}
           aria-label="Close inspector"
         >
           &times;
@@ -267,7 +267,7 @@ function ClassificationInspectorPanel({
 
       <div style={{ flex: 1, overflow: 'auto', padding: 14 }}>
         {loading && !data ? (
-          <p style={{ color: '#888', fontSize: 13 }}>Loading evidence…</p>
+          <p style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading evidence…</p>
         ) : error && !data ? (
           <p style={{ color: '#c62828', fontSize: 13 }}>{error}</p>
         ) : data ? (
@@ -313,7 +313,7 @@ function ClassificationInspectorPanel({
                 )}
                 {data.classification.mailboxCategory === 'BUSINESS' && data.classification.businessTypeKey && (
                   <div style={{ marginTop: 8, display: 'grid', gap: 6 }}>
-                    <div style={{ color: '#666' }}>
+                    <div style={{ color: 'var(--fo-text-secondary)' }}>
                       Human subtype label
                       {latestSubtypeLabel
                         ? `: ${latestSubtypeLabel.correctedBusinessType ?? '—'}`
@@ -362,7 +362,7 @@ function ClassificationInspectorPanel({
                 <div><strong>Priority:</strong> {data.classification.priority ?? '—'}</div>
                 <div><strong>Confidence:</strong> {pct(data.classification.confidence)}</div>
                 {data.classification.summary && (
-                  <div style={{ color: '#555', lineHeight: 1.4 }}>{data.classification.summary}</div>
+                  <div style={{ color: 'var(--fo-text-secondary)', lineHeight: 1.4 }}>{data.classification.summary}</div>
                 )}
               </div>
             </Section>
@@ -372,10 +372,10 @@ function ClassificationInspectorPanel({
                 <div style={{ fontSize: 12, marginBottom: 10, lineHeight: 1.45 }}>
                   <div><strong>Decision rule:</strong> {data.decision.title ?? data.decision.rule ?? '—'}</div>
                   {data.decision.summary && (
-                    <div style={{ color: '#666', marginTop: 4 }}>{data.decision.summary}</div>
+                    <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>{data.decision.summary}</div>
                   )}
                   {data.decision.cumulative && data.decision.cumulative.total != null && (
-                    <div style={{ color: '#888', marginTop: 4, fontSize: 11 }}>
+                    <div style={{ color: 'var(--fo-text-muted)', marginTop: 4, fontSize: 11 }}>
                       Cumulative score {data.decision.cumulative.total}
                       {data.decision.cumulative.threshold != null
                         ? ` / threshold ${data.decision.cumulative.threshold}`
@@ -384,12 +384,12 @@ function ClassificationInspectorPanel({
                   )}
                 </div>
               ) : (
-                <p style={{ fontSize: 12, color: '#888', margin: '0 0 8px' }}>
+                <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: '0 0 8px' }}>
                   No persisted decision evidence for this classification.
                 </p>
               )}
               {data.signals.length === 0 ? (
-                <p style={{ fontSize: 12, color: '#888', margin: 0 }}>No signal markers stored.</p>
+                <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>No signal markers stored.</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {data.signals.map((s) => (
@@ -397,22 +397,22 @@ function ClassificationInspectorPanel({
                       border: '1px solid #eee',
                       borderRadius: 6,
                       padding: '8px 10px',
-                      background: '#fafafa',
+                      background: 'var(--fo-bg-subtle)',
                       fontSize: 12,
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                         <strong>{s.label}</strong>
-                        <span style={{ color: '#555' }}>
+                        <span style={{ color: 'var(--fo-text-secondary)' }}>
                           {s.direction ? `${s.direction} — ` : ''}
                           {s.probabilityPct != null ? `${s.probabilityPct}%` : s.status ?? '—'}
                           {s.strongFlag ? ' · strong' : ''}
                         </span>
                       </div>
                       {s.explanation && (
-                        <div style={{ color: '#888', marginTop: 4, fontSize: 11 }}>{s.explanation}</div>
+                        <div style={{ color: 'var(--fo-text-muted)', marginTop: 4, fontSize: 11 }}>{s.explanation}</div>
                       )}
                       {s.cumulativeAdjustment != null && s.cumulativeAdjustment !== 0 && (
-                        <div style={{ color: '#888', marginTop: 2, fontSize: 11 }}>
+                        <div style={{ color: 'var(--fo-text-muted)', marginTop: 2, fontSize: 11 }}>
                           Cumulative adjustment: {s.cumulativeAdjustment > 0 ? '+' : ''}{s.cumulativeAdjustment}
                         </div>
                       )}
@@ -459,20 +459,20 @@ function ClassificationInspectorPanel({
                   )}
                 </div>
               ) : (
-                <div style={{ fontSize: 12, color: '#888', marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginBottom: 8 }}>
                   No confirmed ForgeOps job attached to this email.
                 </div>
               )}
               {data.jobCandidate.status === 'CANDIDATE' ? (
                 <div style={{
                   border: '1px solid #eee',
-                  background: '#fafafa',
+                  background: 'var(--fo-bg-subtle)',
                   borderRadius: 6,
                   padding: '8px 10px',
                   fontSize: 12,
                 }}>
                   <div style={{ fontWeight: 600, marginBottom: 2 }}>Job candidate (probabilistic)</div>
-                  <div style={{ color: '#666' }}>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>
                     {data.jobCandidate.confidencePct != null
                       ? `${data.jobCandidate.confidencePct}% job-reference confidence`
                       : 'AI/job hint only'}
@@ -481,11 +481,11 @@ function ClassificationInspectorPanel({
                       : ''}
                   </div>
                   {data.jobCandidate.explanation && (
-                    <div style={{ color: '#888', marginTop: 4, fontSize: 11 }}>
+                    <div style={{ color: 'var(--fo-text-muted)', marginTop: 4, fontSize: 11 }}>
                       {data.jobCandidate.explanation}
                     </div>
                   )}
-                  <div style={{ color: '#999', marginTop: 4, fontSize: 10 }}>
+                  <div style={{ color: 'var(--fo-text-muted)', marginTop: 4, fontSize: 10 }}>
                     Candidate alone does not confirm BUSINESS — only a persisted Job association does.
                   </div>
                 </div>
@@ -501,7 +501,7 @@ function ClassificationInspectorPanel({
                     {data.senderEvidence.displayName ? ` · ${data.senderEvidence.displayName}` : ''}
                   </div>
                 ) : (
-                  <div style={{ color: '#888' }}>Sender evidence: none stored</div>
+                  <div style={{ color: 'var(--fo-text-muted)' }}>Sender evidence: none stored</div>
                 )}
                 {data.domainEvidence ? (
                   <div>
@@ -509,7 +509,7 @@ function ClassificationInspectorPanel({
                     {' · '}{pct(data.domainEvidence.confidence)}
                   </div>
                 ) : (
-                  <div style={{ color: '#888' }}>Domain evidence: none stored</div>
+                  <div style={{ color: 'var(--fo-text-muted)' }}>Domain evidence: none stored</div>
                 )}
                 {data.entities.customer && (
                   <div><strong>Customer:</strong> {data.entities.customer.name}</div>
@@ -521,7 +521,7 @@ function ClassificationInspectorPanel({
                   <div>Entity match confidence: {pct(data.entities.entityMatchConfidence)}</div>
                 )}
                 {data.entities.matchEvidence.length > 0 && (
-                  <div style={{ color: '#666', fontSize: 11 }}>
+                  <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>
                     Match evidence entries: {data.entities.matchEvidence.length}
                   </div>
                 )}
@@ -531,7 +531,7 @@ function ClassificationInspectorPanel({
             {data.availableStages.includes('tasks') && (
               <Section title="Tasks">
                 {data.tasks.length === 0 ? (
-                  <p style={{ fontSize: 12, color: '#888', margin: 0 }}>None</p>
+                  <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>None</p>
                 ) : (
                   <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12 }}>
                     {data.tasks.map((t) => (
@@ -551,7 +551,7 @@ function ClassificationInspectorPanel({
                 <div style={{ fontSize: 12 }}>
                   <div><strong>{data.priorityDecision.displayLabel}</strong> — {data.priorityDecision.reason}</div>
                   {data.priorityDecision.showJobConfidence && data.priorityDecision.jobConfidencePct != null && (
-                    <div style={{ color: '#888', marginTop: 4 }}>
+                    <div style={{ color: 'var(--fo-text-muted)', marginTop: 4 }}>
                       Job confidence {data.priorityDecision.jobConfidencePct}%
                       {data.priorityDecision.jobThresholdPct != null
                         ? ` (threshold ${data.priorityDecision.jobThresholdPct}%)`
@@ -585,19 +585,19 @@ function ClassificationInspectorPanel({
                 onClick={() => void (showBody ? setShowBody(false) : expandBody())}
                 style={{
                   fontSize: 12, fontWeight: 600, padding: '6px 10px', borderRadius: 6,
-                  border: '1px solid #ddd', background: '#fff', cursor: 'pointer',
+                  border: '1px solid #ddd', background: 'var(--fo-bg-card)', cursor: 'pointer',
                 }}
               >
                 {showBody ? 'Hide Email Content' : 'View Email Content'}
               </button>
               {showBody && (
                 <div style={{ marginTop: 10, fontSize: 12, color: '#444', lineHeight: 1.45 }}>
-                  {bodyLoading && <div style={{ color: '#888' }}>Loading body…</div>}
+                  {bodyLoading && <div style={{ color: 'var(--fo-text-muted)' }}>Loading body…</div>}
                   <div><strong>From:</strong> {data.email.fromName ? `${data.email.fromName} <${data.email.fromEmail}>` : data.email.fromEmail}</div>
                   <div><strong>Subject:</strong> {data.email.subject || '(no subject)'}</div>
                   <div><strong>Date:</strong> {formatDate(data.email.date)}</div>
                   {data.email.snippet && !data.email.bodyText && (
-                    <div style={{ marginTop: 8, color: '#666' }}>{data.email.snippet}</div>
+                    <div style={{ marginTop: 8, color: 'var(--fo-text-secondary)' }}>{data.email.snippet}</div>
                   )}
                   {data.email.bodyText != null && (
                     <pre style={{
@@ -605,7 +605,7 @@ function ClassificationInspectorPanel({
                       whiteSpace: 'pre-wrap',
                       fontFamily: 'inherit',
                       fontSize: 12,
-                      background: '#fafafa',
+                      background: 'var(--fo-bg-subtle)',
                       border: '1px solid #eee',
                       borderRadius: 6,
                       padding: 10,
@@ -646,7 +646,7 @@ function ClassificationInspectorPanel({
           onClick={() => void handleReclassify()}
           style={{
             fontSize: 11, fontWeight: 600, padding: '6px 10px', borderRadius: 4,
-            border: '1px solid #ddd', background: '#fff', color: '#555', cursor: 'pointer',
+            border: '1px solid #ddd', background: 'var(--fo-bg-card)', color: 'var(--fo-text-secondary)', cursor: 'pointer',
           }}
         >
           Switch to {row.finalCategory === 'BUSINESS' ? 'Personal' : 'Business'}
@@ -841,7 +841,7 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
     borderRadius: 6,
     border: active ? '1px solid #1a1a2e' : '1px solid #ddd',
     background: active ? '#1a1a2e' : '#fff',
-    color: active ? '#fff' : '#555',
+    color: active ? '#fff' : 'var(--fo-text-secondary)',
     cursor: 'pointer' as const,
   })
 
@@ -850,16 +850,16 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
       <div style={{ flexShrink: 0, marginBottom: 12 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
           <h2 style={{ fontSize: 18, margin: 0, fontWeight: 700 }}>Email Classification Review</h2>
-          {refreshing && <span style={{ fontSize: 11, color: '#999' }}>Updating…</span>}
+          {refreshing && <span style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>Updating…</span>}
         </div>
-        <p style={{ fontSize: 13, color: '#888', margin: '0 0 12px' }}>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 12px' }}>
           Classification history and evidence inspector. Click a row to see why ForgeOps classified it —
           not an inbox review queue.
         </p>
 
-        <div style={{ marginBottom: 12, padding: 10, border: '1px solid #e5e5e5', borderRadius: 8, background: '#fafafa' }}>
+        <div style={{ marginBottom: 12, padding: 10, border: '1px solid #e5e5e5', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
           <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6 }}>Subtype validation</div>
-          <p style={{ fontSize: 12, color: '#666', margin: '0 0 8px' }}>
+          <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', margin: '0 0 8px' }}>
             Loads a stratified sample and hides the stored subtype until you choose a purpose.
             Saved labels stay on the correction history and do not change the classification.
             Reviewed {blindProgress.reviewed} / {blindProgress.target}. Remaining in this queue: {blindProgress.remaining}.
@@ -889,7 +889,7 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
             </div>
           )}
           {shadowScore && (
-            <div style={{ fontSize: 12, color: '#333', marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-primary)', marginBottom: 8 }}>
               <div>
                 Accuracy {shadowScore.accuracy == null ? '—' : `${Math.round(shadowScore.accuracy * 100)}%`}
                 {' · '}mistakes {shadowScore.incorrect}
@@ -907,8 +907,8 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
           {shadowCases.filter((row) => row.predicted !== row.expected).map((row) => (
             <div key={row.classificationId} style={{ fontSize: 11, padding: '6px 0', borderTop: '1px solid #eee' }}>
               <div><strong>{row.expected}</strong> predicted {row.predicted} · {Math.round(row.confidence * 100)}% · competing {row.competingType ?? 'null'} · {row.classifierVersion}</div>
-              <div style={{ color: '#555' }}>{row.subject}</div>
-              <div style={{ color: '#555' }}>{row.currentExcerpt}</div>
+              <div style={{ color: 'var(--fo-text-secondary)' }}>{row.subject}</div>
+              <div style={{ color: 'var(--fo-text-secondary)' }}>{row.currentExcerpt}</div>
               {row.threadExcerpts.length > 0 && <div style={{ color: '#777' }}>Thread: {row.threadExcerpts.join(' · ')}</div>}
               {row.attachmentNames.length > 0 && <div style={{ color: '#777' }}>Files: {row.attachmentNames.join(', ')}</div>}
               <div>Evidence: {row.evidence.join('; ')}</div>
@@ -933,19 +933,19 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
           <div style={{
-            padding: '8px 14px', borderRadius: 8, border: '1px solid #eaedf0', background: '#fafafa',
-            fontSize: 12, fontWeight: 600, color: '#555',
+            padding: '8px 14px', borderRadius: 8, border: '1px solid var(--fo-border)', background: 'var(--fo-bg-subtle)',
+            fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)',
           }}>
             Total: {summary.total}
           </div>
           <div style={{
-            padding: '8px 14px', borderRadius: 8, border: '1px solid #eaedf0', background: '#e8eaf6',
+            padding: '8px 14px', borderRadius: 8, border: '1px solid var(--fo-border)', background: '#e8eaf6',
             fontSize: 12, fontWeight: 600, color: '#3949ab',
           }}>
             Corrected: {summary.corrected}
           </div>
           <div style={{
-            padding: '8px 14px', borderRadius: 8, border: '1px solid #eaedf0', background: '#e8f5e9',
+            padding: '8px 14px', borderRadius: 8, border: '1px solid var(--fo-border)', background: '#e8f5e9',
             fontSize: 12, fontWeight: 600, color: '#2e7d32',
           }}>
             Confirmed: {summary.confirmed}
@@ -953,7 +953,7 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
-          <span style={{ fontSize: 11, color: '#999', fontWeight: 600 }}>History</span>
+          <span style={{ fontSize: 11, color: 'var(--fo-text-muted)', fontWeight: 600 }}>History</span>
           {([
             ['ALL', 'All'],
             ['CORRECTED', 'Corrected'],
@@ -963,8 +963,8 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
               {label}
             </button>
           ))}
-          <span style={{ color: '#ddd', margin: '0 4px' }}>|</span>
-          <span style={{ fontSize: 11, color: '#999', fontWeight: 600 }}>Category</span>
+          <span style={{ color: 'var(--fo-border)', margin: '0 4px' }}>|</span>
+          <span style={{ fontSize: 11, color: 'var(--fo-text-muted)', fontWeight: 600 }}>Category</span>
           {([
             ['ALL', 'All'],
             ['BUSINESS', 'Business'],
@@ -980,10 +980,10 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 0, border: '1px solid #e5e5e5', borderRadius: 8, overflow: 'hidden' }}>
         <div style={{ flex: 1, minWidth: 0, overflow: 'auto' }}>
           {loading && items.length === 0 ? (
-            <p style={{ color: '#888', padding: 16, fontSize: 13 }}>Loading classifications…</p>
+            <p style={{ color: 'var(--fo-text-muted)', padding: 16, fontSize: 13 }}>Loading classifications…</p>
           ) : items.length === 0 ? (
-            <div style={{ padding: 32, textAlign: 'center', color: '#888' }}>
-              <h3 style={{ margin: '0 0 6px', fontSize: 15, color: '#333' }}>No classification records</h3>
+            <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)' }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: 15, color: 'var(--fo-text-primary)' }}>No classification records</h3>
               <p style={{ margin: 0, fontSize: 13 }}>
                 Classified emails for this mailbox will appear here.
               </p>
@@ -991,16 +991,16 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
-                <tr style={{ background: '#fafafa', textAlign: 'left', position: 'sticky', top: 0, zIndex: 1 }}>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Date</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Sender</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Subject</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Category</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Type</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Job</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Priority</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>Conf.</th>
-                  <th style={{ padding: '8px 10px', fontWeight: 600, color: '#666', borderBottom: '1px solid #eee' }}>History</th>
+                <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left', position: 'sticky', top: 0, zIndex: 1 }}>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Date</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Sender</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Subject</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Category</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Type</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Job</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Priority</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>Conf.</th>
+                  <th style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #eee' }}>History</th>
                 </tr>
               </thead>
               <tbody>
@@ -1026,7 +1026,7 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
                       }}
                       onClick={() => setSelected(row)}
                     >
-                      <td style={{ padding: '7px 10px', whiteSpace: 'nowrap', color: '#666' }}>{formatDate(row.date)}</td>
+                      <td style={{ padding: '7px 10px', whiteSpace: 'nowrap', color: 'var(--fo-text-secondary)' }}>{formatDate(row.date)}</td>
                       <td style={{ padding: '7px 10px', maxWidth: 150 }}>
                         <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {row.senderName || row.senderEmail}
@@ -1038,14 +1038,14 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
                         </div>
                       </td>
                       <td style={{ padding: '7px 10px' }}><Badge {...fin} /></td>
-                      <td style={{ padding: '7px 10px', color: '#666', fontSize: 11, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '7px 10px', color: 'var(--fo-text-secondary)', fontSize: 11, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {row.businessTypeKey ?? '—'}
                       </td>
-                      <td style={{ padding: '7px 10px', color: '#666', fontSize: 11, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '7px 10px', color: 'var(--fo-text-secondary)', fontSize: 11, maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {row.job ? (row.job.jobNumber || row.job.name) : '—'}
                       </td>
-                      <td style={{ padding: '7px 10px', color: '#555' }}>{row.priority ?? '—'}</td>
-                      <td style={{ padding: '7px 10px', fontWeight: 600, color: '#555' }}>{pct(row.confidence)}</td>
+                      <td style={{ padding: '7px 10px', color: 'var(--fo-text-secondary)' }}>{row.priority ?? '—'}</td>
+                      <td style={{ padding: '7px 10px', fontWeight: 600, color: 'var(--fo-text-secondary)' }}>{pct(row.confidence)}</td>
                       <td style={{ padding: '7px 10px' }}><Badge {...hist} /></td>
                     </tr>
                   )
@@ -1083,7 +1083,7 @@ export function ReviewQueueView({ workspaceId, connectionId }: Props) {
       {totalPages > 1 && (
         <div style={{
           flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          padding: '10px 0 0', fontSize: 12, color: '#666',
+          padding: '10px 0 0', fontSize: 12, color: 'var(--fo-text-secondary)',
         }}>
           <span>
             Page {page} of {totalPages} · {totalCount} records · {PAGE_SIZE}/page

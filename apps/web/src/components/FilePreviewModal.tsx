@@ -84,7 +84,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           width: 'min(94vw, 1280px)',
           height: 'min(92vh, 960px)',
           background: '#0f172a',
-          color: '#f8fafc',
+          color: 'var(--fo-bg-subtle)',
           borderRadius: 12,
           display: 'flex',
           flexDirection: 'column',
@@ -97,7 +97,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           alignItems: 'center',
           gap: 10,
           padding: '10px 12px',
-          background: '#111827',
+          background: 'var(--fo-text-primary)',
           borderBottom: '1px solid #1f2937',
           flexShrink: 0,
         }}>
@@ -153,7 +153,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
               title={file.filename}
               src={file.previewUrl}
               onLoad={() => setPhase('ready')}
-              style={{ width: '100%', height: '100%', border: 0, background: '#fff' }}
+              style={{ width: '100%', height: '100%', border: 0, background: 'var(--fo-bg-card)' }}
             />
           )}
           {file.available && phase !== 'error' && file.kind === 'image' && (
@@ -227,7 +227,7 @@ export function FilePreviewModal({ files, index, onIndexChange, onClose }: Props
           alignItems: 'center',
           gap: 8,
           padding: '8px 12px',
-          background: '#111827',
+          background: 'var(--fo-text-primary)',
           borderTop: '1px solid #1f2937',
           flexShrink: 0,
           flexWrap: 'wrap',

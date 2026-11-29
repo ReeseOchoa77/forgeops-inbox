@@ -39,7 +39,7 @@ function periodLabel(start: string | null, end: string | null): string {
 function statusColor(status: JobInvoiceStatus): string {
   switch (status) {
     case 'DRAFT':
-      return '#6b7280'
+      return 'var(--fo-text-secondary)'
     case 'SUBMITTED':
       return '#2563eb'
     case 'APPROVED':
@@ -47,9 +47,9 @@ function statusColor(status: JobInvoiceStatus): string {
     case 'REJECTED':
       return '#b45309'
     case 'VOID':
-      return '#9ca3af'
+      return 'var(--fo-text-muted)'
     default:
-      return '#374151'
+      return 'var(--fo-text-primary)'
   }
 }
 
@@ -241,37 +241,37 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       )}
 
       {snapshot && (
-        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
             Billing summary
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isPhone ? '1fr' : '1fr 1fr 1fr', gap: 8, fontSize: 13 }}>
             <div>
-              <div style={{ color: '#6b7280', fontSize: 11 }}>Revised Contract</div>
+              <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>Revised Contract</div>
               <div style={{ fontWeight: 600 }}>
                 {moneyLabel(snapshot.revisedContractValue)}
                 {!snapshot.revisedContractValueComplete && (
-                  <span style={{ color: '#9ca3af', fontWeight: 400, fontStyle: 'italic' }}> (incomplete)</span>
+                  <span style={{ color: 'var(--fo-text-muted)', fontWeight: 400, fontStyle: 'italic' }}> (incomplete)</span>
                 )}
               </div>
             </div>
             <div>
-              <div style={{ color: '#6b7280', fontSize: 11 }}>Billed to Date</div>
+              <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>Billed to Date</div>
               <div style={{ fontWeight: 600 }}>{moneyLabel(snapshot.totalBilled)}</div>
-              <div style={{ fontSize: 11, color: '#9ca3af' }}>
+              <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
                 {snapshot.totalBilledInvoiceCount} submitted/approved
               </div>
             </div>
             <div>
-              <div style={{ color: '#6b7280', fontSize: 11 }}>Remaining Unbilled</div>
+              <div style={{ color: 'var(--fo-text-secondary)', fontSize: 11 }}>Remaining Unbilled</div>
               <div style={{ fontWeight: 600, color: snapshot.billingExceedsKnownContract ? '#b91c1c' : undefined }}>
                 {moneyLabel(snapshot.remainingToBill)}
                 {!snapshot.remainingToBillComplete && (
-                  <span style={{ color: '#9ca3af', fontWeight: 400, fontStyle: 'italic' }}> (incomplete)</span>
+                  <span style={{ color: 'var(--fo-text-muted)', fontWeight: 400, fontStyle: 'italic' }}> (incomplete)</span>
                 )}
               </div>
               {snapshot.billingPercentOfRevisedContract != null && (
-                <div style={{ fontSize: 11, color: '#6b7280' }}>
+                <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                   {formatMarginPercent(snapshot.billingPercentOfRevisedContract)} of contract
                 </div>
               )}
@@ -282,14 +282,14 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               Billing exceeds known revised contract — check unrecorded COs or invoice amounts.
             </div>
           )}
-          <div style={{ marginTop: 8, fontSize: 11, color: '#9ca3af' }}>
+          <div style={{ marginTop: 8, fontSize: 11, color: 'var(--fo-text-muted)' }}>
             Total billed includes Submitted + Approved only. Draft / Rejected / Void excluded. No payment tracking.
           </div>
         </div>
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div style={{ fontSize: 14, fontWeight: 600, color: '#1a1a2e' }}>Invoices</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--fo-text-brand)' }}>Invoices</div>
         <span style={{ flex: 1 }} />
         {canEdit && (
           <button
@@ -313,7 +313,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       </div>
 
       {showForm && (
-        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
             {editingId ? 'Edit Invoice' : 'New Invoice'}
           </div>
@@ -398,7 +398,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
           </Field>
           {changeOrders.length > 0 && (
             <div style={{ marginTop: 8 }}>
-              <div style={{ fontSize: 12, fontWeight: 500, color: '#374151', marginBottom: 4 }}>
+              <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', marginBottom: 4 }}>
                 Include Change Orders (optional provenance)
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -438,12 +438,12 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
           )}
 
           {evidence && (form.billingPeriodStart && form.billingPeriodEnd) && (
-            <div style={{ marginTop: 12, padding: 12, background: '#f9fafb', borderRadius: 6, fontSize: 12 }}>
-              <div style={{ fontWeight: 600, color: '#6b7280', marginBottom: 6 }}>
+            <div style={{ marginTop: 12, padding: 12, background: 'var(--fo-bg-subtle)', borderRadius: 6, fontSize: 12 }}>
+              <div style={{ fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6 }}>
                 Period evidence (context only — does not set amount)
               </div>
               {evidence.deliveries.length === 0 && evidence.installations.length === 0 ? (
-                <div style={{ color: '#9ca3af' }}>No deliveries or installation in this period.</div>
+                <div style={{ color: 'var(--fo-text-muted)' }}>No deliveries or installation in this period.</div>
               ) : (
                 <>
                   {evidence.deliveries.map((d) => (
@@ -488,7 +488,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               onClick={() => setShowForm(false)}
               style={{
                 padding: '7px 14px',
-                background: '#fff',
+                background: 'var(--fo-bg-card)',
                 border: '1px solid #d0d5dd',
                 borderRadius: 6,
                 fontSize: 12,
@@ -502,14 +502,14 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       )}
 
       {invoices.length === 0 ? (
-        <div style={{ padding: 24, color: '#888', fontSize: 13, background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8 }}>
+        <div style={{ padding: 24, color: 'var(--fo-text-muted)', fontSize: 13, background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8 }}>
           No invoices yet. Create a billing record when you submit a monthly invoice or pay application.
         </div>
       ) : (
-        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
             <thead>
-              <tr style={{ background: '#f9fafb', textAlign: 'left' }}>
+              <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left' }}>
                 <th style={th}>Invoice #</th>
                 {!isPhone && <th style={th}>Period</th>}
                 <th style={th}>Date</th>
@@ -579,7 +579,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
                   </tr>
                   {expandedId === inv.id && (
                     <tr>
-                      <td colSpan={isPhone ? 5 : 8} style={{ padding: '10px 12px', background: '#f9fafb', fontSize: 12 }}>
+                      <td colSpan={isPhone ? 5 : 8} style={{ padding: '10px 12px', background: 'var(--fo-bg-subtle)', fontSize: 12 }}>
                         <div>Due: {inv.dueDate ? formatOverviewDate(inv.dueDate) : '—'}</div>
                         {inv.notes && <div style={{ marginTop: 4 }}>Notes: {inv.notes}</div>}
                         {inv.documentRecord && (
@@ -618,8 +618,8 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
       )}
 
       {snapshot && snapshot.changeOrderBilled.length > 0 && (
-        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
             Change Order billing
           </div>
           {snapshot.changeOrderBilled.map((co) => (
@@ -629,7 +629,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
               </span>
               <span>
                 billed {moneyLabel(co.billedToDate)} · remaining {moneyLabel(co.remainingUnbilled)}
-                {!co.remainingComplete && <span style={{ color: '#9ca3af', fontStyle: 'italic' }}> (incomplete)</span>}
+                {!co.remainingComplete && <span style={{ color: 'var(--fo-text-muted)', fontStyle: 'italic' }}> (incomplete)</span>}
               </span>
             </div>
           ))}
@@ -657,7 +657,7 @@ export function JobBillingView({ workspaceId, jobId, canEdit, isPhone, onSnapsho
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div style={{ marginTop: 8 }}>
-      <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>{label}</label>
+      <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>{label}</label>
       {children}
     </div>
   )
@@ -669,13 +669,13 @@ const inputStyle: CSSProperties = {
   border: '1px solid #d0d5dd',
   borderRadius: 6,
   fontSize: 13,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
 }
 
 const th: CSSProperties = {
   padding: '8px 10px',
   fontWeight: 600,
-  color: '#6b7280',
+  color: 'var(--fo-text-secondary)',
   fontSize: 11,
   textTransform: 'uppercase',
   letterSpacing: 0.3,
@@ -683,7 +683,7 @@ const th: CSSProperties = {
 
 const td: CSSProperties = {
   padding: '8px 10px',
-  color: '#374151',
+  color: 'var(--fo-text-primary)',
   verticalAlign: 'middle',
 }
 
@@ -707,7 +707,7 @@ export function BillingOverviewSummary({
   if (!snapshot) return null
   return (
     <div style={{ marginTop: 4 }}>
-      <div style={{ fontSize: 11, fontWeight: 600, color: '#6b7280', marginBottom: 4, display: 'flex', alignItems: 'center' }}>
+      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 4, display: 'flex', alignItems: 'center' }}>
         Billing
         <span style={{ flex: 1 }} />
         {onViewBilling && (
@@ -719,7 +719,7 @@ export function BillingOverviewSummary({
               padding: '2px 8px',
               borderRadius: 4,
               border: '1px solid #d0d5dd',
-              background: '#fff',
+              background: 'var(--fo-bg-card)',
               cursor: 'pointer',
               color: '#1565c0',
               fontWeight: 600,
@@ -737,7 +737,7 @@ export function BillingOverviewSummary({
         <span>
           Remaining
           {!snapshot.remainingToBillComplete && (
-            <span style={{ color: '#9ca3af', fontStyle: 'italic' }}> (incomplete)</span>
+            <span style={{ color: 'var(--fo-text-muted)', fontStyle: 'italic' }}> (incomplete)</span>
           )}
         </span>
         <span
@@ -751,7 +751,7 @@ export function BillingOverviewSummary({
         </span>
       </div>
       {snapshot.billingPercentOfRevisedContract != null && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, lineHeight: 1.55, color: '#6b7280' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, lineHeight: 1.55, color: 'var(--fo-text-secondary)' }}>
           <span>Billing Progress</span>
           <span>{formatMarginPercent(snapshot.billingPercentOfRevisedContract)}</span>
         </div>

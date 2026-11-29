@@ -22,15 +22,15 @@ const badgeBase: CSSProperties = {
 
 function badgeStyle(info: InlineImageRelevanceInfo | null | undefined): CSSProperties {
   if (!info) {
-    return { ...badgeBase, background: '#f3f4f6', color: '#6b7280' }
+    return { ...badgeBase, background: 'var(--fo-bg-muted)', color: 'var(--fo-text-secondary)' }
   }
   if (info.relevance === 'NOISE') {
     return { ...badgeBase, background: '#fce8e8', color: '#b91c1c' }
   }
   if (info.relevance === 'UNCERTAIN') {
-    return { ...badgeBase, background: '#f3f4f6', color: '#4b5563' }
+    return { ...badgeBase, background: 'var(--fo-bg-muted)', color: 'var(--fo-text-secondary)' }
   }
-  return { ...badgeBase, background: '#eef2ff', color: '#4338ca' }
+  return { ...badgeBase, background: 'var(--fo-accent-soft)', color: '#4338ca' }
 }
 
 export function InlineImageRelevanceBadge({
@@ -52,14 +52,14 @@ export function InlineImageRelevanceDetails({
 }) {
   if (!info) {
     return (
-      <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.5 }}>
-        <div style={{ fontWeight: 700, color: '#374151' }}>Not analyzed</div>
+      <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', lineHeight: 1.5 }}>
+        <div style={{ fontWeight: 700, color: 'var(--fo-text-primary)' }}>Not analyzed</div>
         <div>Run Analyze inline images from Worker Jobs to classify this image.</div>
       </div>
     )
   }
   return (
-    <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.55 }}>
+    <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', lineHeight: 1.55 }}>
       <div style={{ fontWeight: 700, color: '#111', marginBottom: 4 }}>
         {info.relevance === 'NOISE'
           ? 'Likely irrelevant'
@@ -141,14 +141,14 @@ export function InlineImageRelevanceActions({
   }
 
   const btn: CSSProperties = {
-    background: '#fff',
+    background: 'var(--fo-bg-card)',
     border: '1px solid #d0d5dd',
     borderRadius: 4,
     fontSize: 11,
     fontWeight: 600,
     padding: '3px 8px',
     cursor: busy ? 'not-allowed' : 'pointer',
-    color: '#374151',
+    color: 'var(--fo-text-primary)',
     fontFamily: 'inherit',
   }
 
@@ -188,14 +188,14 @@ export function InlineImageRelevanceActions({
             left: 0,
             marginTop: 4,
             minWidth: 180,
-            background: '#fff',
+            background: 'var(--fo-bg-card)',
             border: '1px solid #e5e7eb',
             borderRadius: 8,
             boxShadow: '0 8px 24px rgba(15,23,42,0.12)',
             padding: 6,
           }}
         >
-          <div style={{ fontSize: 10, fontWeight: 700, color: '#6b7280', padding: '4px 8px' }}>
+          <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--fo-text-secondary)', padding: '4px 8px' }}>
             Why irrelevant?
           </div>
           {NOISE_REASON_OPTIONS.map((opt) => (
@@ -218,7 +218,7 @@ export function InlineImageRelevanceActions({
                 fontFamily: 'inherit',
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.background = '#f8fafc'
+                e.currentTarget.style.background = 'var(--fo-bg-subtle)'
               }}
               onMouseOut={(e) => {
                 e.currentTarget.style.background = 'none'

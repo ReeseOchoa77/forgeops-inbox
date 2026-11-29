@@ -309,7 +309,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
         borderRadius: 6,
         border: '1px solid #e5e7eb',
         background: sub === key ? '#eff6ff' : '#fff',
-        color: sub === key ? '#1d4ed8' : '#374151',
+        color: sub === key ? '#1d4ed8' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -335,7 +335,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
 
       {sub === 'deliveries' && (
         deliveries.length === 0 ? (
-          <div style={{ padding: 32, textAlign: 'center', color: '#888', fontSize: 13 }}>No deliveries yet.</div>
+          <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No deliveries yet.</div>
         ) : (
           deliveries.map((d) => (
             <div key={d.id} style={{ borderBottom: '1px solid #f3f4f6', padding: '10px 0' }}>
@@ -348,7 +348,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
                   >
                     <strong style={{ color: d.risk.atRisk ? '#b91c1c' : undefined }}>{d.deliveryNumber}</strong>
                   </button>
-                  <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     {d.status.replace(/_/g, ' ')}
                     {d.risk.lateToShip ? ' · Late to ship' : ''}
                     {d.risk.lateDelivery ? ' · Late delivery' : ''}
@@ -356,10 +356,10 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
                     {` · ${d.lineCount} line${d.lineCount === 1 ? '' : 's'}`}
                   </div>
                 </div>
-                <div style={{ fontSize: 12, color: '#374151' }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-primary)' }}>
                   <div>Ship {formatOverviewDate(d.plannedShipDate)} → {formatOverviewDate(d.actualShipDate)}</div>
                   <div>Del {formatOverviewDate(d.plannedDeliveryDate)} → {formatOverviewDate(d.actualDeliveryDate)}</div>
-                  <div style={{ color: '#6b7280' }}>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>
                     {[d.destinationName, d.destinationCity, d.destinationState].filter(Boolean).join(', ') || 'No destination'}
                     {d.carrierName ? ` · ${d.carrierName}` : ''}
                   </div>
@@ -382,9 +382,9 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
                 )}
               </Row>
               {expandedId === d.id && (
-                <div style={{ marginTop: 8, marginLeft: isPhone ? 0 : 8, fontSize: 12, color: '#374151' }}>
+                <div style={{ marginTop: 8, marginLeft: isPhone ? 0 : 8, fontSize: 12, color: 'var(--fo-text-primary)' }}>
                   {d.items.length === 0 ? (
-                    <div style={{ color: '#888' }}>No contents yet.</div>
+                    <div style={{ color: 'var(--fo-text-muted)' }}>No contents yet.</div>
                   ) : (
                     d.items.map((item) => (
                       <div key={item.id} style={{ padding: '4px 0', borderTop: '1px solid #f9fafb' }}>
@@ -396,7 +396,7 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
                     ))
                   )}
                   {d.documents.length > 0 && (
-                    <div style={{ marginTop: 6, color: '#6b7280' }}>
+                    <div style={{ marginTop: 6, color: 'var(--fo-text-secondary)' }}>
                       Docs: {d.documents.map((doc) => doc.documentNumber || doc.title || 'linked').join(', ')}
                     </div>
                   )}
@@ -409,19 +409,19 @@ export function JobDeliveriesView({ workspaceId, jobId, canEdit, isPhone, onSumm
 
       {sub === 'installation' && (
         installations.length === 0 ? (
-          <div style={{ padding: 32, textAlign: 'center', color: '#888', fontSize: 13 }}>No installation events.</div>
+          <div style={{ padding: 32, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>No installation events.</div>
         ) : (
           installations.map((ev) => (
             <Row key={ev.id} isPhone={isPhone}>
               <div>
                 <strong>{ev.eventType}</strong>
-                <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+                <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                   {ev.workPackage?.name ?? 'Job-level'}
                   {ev.shipment ? ` · ${ev.shipment.deliveryNumber}` : ''}
                 </div>
               </div>
               <div style={{ fontSize: 12 }}>{formatOverviewDate(ev.eventDate)}</div>
-              <div style={{ fontSize: 12, color: '#6b7280' }}>{ev.notes ?? ''}</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>{ev.notes ?? ''}</div>
             </Row>
           ))
         )
@@ -661,7 +661,7 @@ function Btn({ children, onClick, disabled }: { children: ReactNode; onClick: ()
       type="button"
       disabled={disabled}
       onClick={onClick}
-      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+      style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
     >
       {children}
     </button>
@@ -682,9 +682,9 @@ export function DeliveryOverviewSummary({
     !summary.nextDelivery
   )
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Deliveries
         </div>
         <span style={{ flex: 1 }} />
@@ -692,16 +692,16 @@ export function DeliveryOverviewSummary({
           <button
             type="button"
             onClick={onViewDeliveries}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
           >
             View Deliveries
           </button>
         )}
       </div>
       {empty ? (
-        <div style={{ fontSize: 13, color: '#888' }}>No planned or in-transit deliveries.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>No planned or in-transit deliveries.</div>
       ) : (
-        <div style={{ fontSize: 13, color: '#374151', lineHeight: 1.6 }}>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-primary)', lineHeight: 1.6 }}>
           {summary!.plannedCount > 0 && (
             <div>{summary!.plannedCount} planned deliver{summary!.plannedCount === 1 ? 'y' : 'ies'}</div>
           )}

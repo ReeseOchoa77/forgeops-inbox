@@ -178,9 +178,9 @@ export function JobProjectParties({
     : []
 
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Project Parties
         </div>
         <span style={{ flex: 1 }} />
@@ -191,7 +191,7 @@ export function JobProjectParties({
             onClick={() => setAdding((v) => !v)}
             style={{
               padding: '4px 10px', fontSize: 11, fontWeight: 600, borderRadius: 6,
-              border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer',
+              border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer',
             }}
           >
             {adding ? 'Cancel' : 'Add participant'}
@@ -206,7 +206,7 @@ export function JobProjectParties({
       )}
 
       {adding && (
-        <div style={{ marginBottom: 12, padding: 10, border: '1px solid #e5e7eb', borderRadius: 8, background: '#fafafa' }}>
+        <div style={{ marginBottom: 12, padding: 10, border: '1px solid #e5e7eb', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
             <select
               value={role}
@@ -224,9 +224,9 @@ export function JobProjectParties({
               style={{ flex: 1, minWidth: 180, padding: '6px 8px', fontSize: 12, borderRadius: 6, border: '1px solid #d0d5dd' }}
             />
           </div>
-          {searching && <div style={{ fontSize: 11, color: '#888' }}>Searching…</div>}
+          {searching && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>Searching…</div>}
           {!searching && query.trim() && flatCandidates.length === 0 && (
-            <div style={{ fontSize: 11, color: '#888' }}>
+            <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
               No matches. Create contacts/customers in Company Data if needed.
             </div>
           )}
@@ -237,24 +237,24 @@ export function JobProjectParties({
               disabled={busy}
               onClick={() => void addParty(item.party)}
               style={{
-                display: 'block', width: '100%', textAlign: 'left', background: '#fff',
+                display: 'block', width: '100%', textAlign: 'left', background: 'var(--fo-bg-card)',
                 border: '1px solid #eee', borderRadius: 6, padding: '7px 10px', marginBottom: 4,
                 cursor: busy ? 'not-allowed' : 'pointer', fontFamily: 'inherit',
               }}
             >
               <div style={{ fontSize: 12, fontWeight: 600 }}>{item.label}</div>
-              <div style={{ fontSize: 11, color: '#6b7280' }}>{item.sub}</div>
+              <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>{item.sub}</div>
             </button>
           ))}
         </div>
       )}
 
       {participants.length === 0 ? (
-        <div style={{ fontSize: 13, color: '#888' }}>No additional project parties yet.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>No additional project parties yet.</div>
       ) : (
         <div>
           {!isPhone && (
-            <div style={{ ...rowStyle, color: '#9ca3af', fontWeight: 600, borderBottom: '1px solid #e5e7eb' }}>
+            <div style={{ ...rowStyle, color: 'var(--fo-text-muted)', fontWeight: 600, borderBottom: '1px solid #e5e7eb' }}>
               <div>Role</div>
               <div>Name / Org</div>
               <div>Contact</div>
@@ -270,18 +270,18 @@ export function JobProjectParties({
                   : rowStyle
               }
             >
-              <div style={{ fontWeight: 600, color: '#374151' }}>
+              <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>
                 {ROLE_LABELS[p.role]}
                 {p.role === 'PROJECT_MANAGER' && p.isPrimary ? ' · Primary' : ''}
               </div>
               <div>
                 <div style={{ fontWeight: 600 }}>{partyLabel(p.name)}</div>
                 {p.organizationName && p.organizationName !== p.name && (
-                  <div style={{ color: '#6b7280' }}>{p.organizationName}</div>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>{p.organizationName}</div>
                 )}
-                {p.title ? <div style={{ color: '#9ca3af' }}>{p.title}</div> : null}
+                {p.title ? <div style={{ color: 'var(--fo-text-muted)' }}>{p.title}</div> : null}
               </div>
-              <div style={{ color: '#6b7280', lineHeight: 1.4 }}>
+              <div style={{ color: 'var(--fo-text-secondary)', lineHeight: 1.4 }}>
                 {p.email || '—'}
                 {p.phone ? <><br />{p.phone}</> : null}
               </div>

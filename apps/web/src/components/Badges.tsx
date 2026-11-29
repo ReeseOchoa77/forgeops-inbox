@@ -8,11 +8,11 @@ const badgeBase: React.CSSProperties = {
 }
 
 export function BusinessBadge({ category }: { category: string | null }) {
-  if (!category) return <span style={{ ...badgeBase, background: '#f5f5f5', color: '#aaa' }}>Unclassified</span>
+  if (!category) return <span style={{ ...badgeBase, background: 'var(--fo-border-subtle)', color: 'var(--fo-text-muted)' }}>Unclassified</span>
   if (category === 'BUSINESS') {
     return <span style={{ ...badgeBase, background: '#e3f2fd', color: '#1565c0' }}>Business</span>
   }
-  return <span style={{ ...badgeBase, background: '#f0f0f0', color: '#888' }}>Non-Business</span>
+  return <span style={{ ...badgeBase, background: 'var(--fo-border-subtle)', color: 'var(--fo-text-muted)' }}>Non-Business</span>
 }
 
 import { BUSINESS_SUBTYPE_LABELS } from '@forgeops/shared/business-subtypes'
@@ -36,8 +36,8 @@ const businessTypeColors: Record<string, { bg: string; fg: string }> = {
   FIELD_INSTALLATION: { bg: '#fff3e0', fg: '#e65100' },
   INVOICE_PAYMENT: { bg: '#e8f5e9', fg: '#2e7d32' },
   COMPLIANCE_LEGAL: { bg: '#fce4ec', fg: '#c62828' },
-  INTERNAL_ADMIN: { bg: '#f0f0f0', fg: '#555' },
-  OTHER_BUSINESS: { bg: '#f0f0f0', fg: '#555' }
+  INTERNAL_ADMIN: { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-secondary)' },
+  OTHER_BUSINESS: { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-secondary)' }
 }
 
 const actionLabels: Record<string, string> = {
@@ -85,7 +85,7 @@ export function TypeBadge({
           }
         : badgeBase
   if (businessTypeKey && businessTypeLabels[businessTypeKey]) {
-    const c = businessTypeColors[businessTypeKey] ?? { bg: '#eee', fg: '#333' }
+    const c = businessTypeColors[businessTypeKey] ?? { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-primary)' }
     const label = businessTypeLabels[businessTypeKey]
     return (
       <span style={{ ...style, background: c.bg, color: c.fg }} title={label}>
@@ -96,7 +96,7 @@ export function TypeBadge({
   // Do not surface NEEDS_REVIEW as a type label — show real classification subtypes only.
   if (!type || type === 'NEEDS_REVIEW') return null
   const label = businessTypeLabels[type] ?? actionLabels[type] ?? type.replace(/_/g, ' ')
-  const c = businessTypeColors[type] ?? { bg: '#eee', fg: '#333' }
+  const c = businessTypeColors[type] ?? { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-primary)' }
   return (
     <span style={{ ...style, background: c.bg, color: c.fg }} title={label}>
       {label}
@@ -124,11 +124,11 @@ export function PriorityBadge({ priority }: { priority: string | null | undefine
   const colors: Record<string, { bg: string; fg: string }> = {
     URGENT: { bg: '#c62828', fg: '#fff' },
     HIGH: { bg: '#ef6c00', fg: '#fff' },
-    MEDIUM: { bg: '#fdd835', fg: '#333' },
-    NORMAL: { bg: '#fdd835', fg: '#333' },
+    MEDIUM: { bg: '#fdd835', fg: 'var(--fo-text-primary)' },
+    NORMAL: { bg: '#fdd835', fg: 'var(--fo-text-primary)' },
     LOW: { bg: '#e8f5e9', fg: '#2e7d32' }
   }
-  const c = colors[priority] ?? { bg: '#eee', fg: '#333' }
+  const c = colors[priority] ?? { bg: 'var(--fo-border-subtle)', fg: 'var(--fo-text-primary)' }
   return <span style={{ ...badgeBase, background: c.bg, color: c.fg }}>{priorityLabels[priority] ?? priority}</span>
 }
 
@@ -143,7 +143,7 @@ export function ConfidenceBadge({ confidence }: { confidence: number }) {
 }
 
 const reviewLabels: Record<string, { label: string; color: string }> = {
-  NOT_REQUIRED: { label: 'Auto-approved', color: '#888' },
+  NOT_REQUIRED: { label: 'Auto-approved', color: 'var(--fo-text-muted)' },
   PENDING: { label: 'Pending review', color: '#e65100' },
   IN_REVIEW: { label: 'In review', color: '#1565c0' },
   APPROVED: { label: 'Approved', color: '#2e7d32' },
@@ -151,7 +151,7 @@ const reviewLabels: Record<string, { label: string; color: string }> = {
 }
 
 export function ReviewStatusBadge({ status }: { status: string }) {
-  const r = reviewLabels[status] ?? { label: status, color: '#888' }
+  const r = reviewLabels[status] ?? { label: status, color: 'var(--fo-text-muted)' }
   return <span style={{ fontSize: 12, color: r.color, fontWeight: 500 }}>{r.label}</span>
 }
 
@@ -163,7 +163,7 @@ export function StatusBadge({ status }: { status: string }) {
     DONE: 'Done',
     CANCELLED: 'Cancelled'
   }
-  return <span style={{ ...badgeBase, background: '#f0f0f0', color: '#555' }}>{labels[status] ?? status}</span>
+  return <span style={{ ...badgeBase, background: 'var(--fo-border-subtle)', color: 'var(--fo-text-secondary)' }}>{labels[status] ?? status}</span>
 }
 
 /**

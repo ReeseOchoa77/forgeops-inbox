@@ -155,12 +155,12 @@ export function JobDocumentControlForm({
       padding: 10,
       border: '1px solid #e5e7eb',
       borderRadius: 6,
-      background: '#fafafa',
+      background: 'var(--fo-bg-subtle)',
       display: 'flex',
       flexDirection: 'column',
       gap: 8,
     }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: '#374151' }}>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--fo-text-primary)' }}>
         {existing ? 'Edit document details' : 'Add document details'}
       </div>
       {error && <div style={{ fontSize: 12, color: '#b91c1c' }}>{error}</div>}
@@ -227,7 +227,7 @@ export function JobDocumentControlForm({
           type="button"
           disabled={busy}
           onClick={onClose}
-          style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+          style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
         >
           Cancel
         </button>
@@ -236,7 +236,7 @@ export function JobDocumentControlForm({
             type="button"
             disabled={busy}
             onClick={() => void clear()}
-            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #e5e7eb', background: '#fff', color: '#b91c1c', cursor: 'pointer', marginLeft: 'auto' }}
+            style={{ fontSize: 11, padding: '5px 10px', borderRadius: 4, border: '1px solid #e5e7eb', background: 'var(--fo-bg-card)', color: '#b91c1c', cursor: 'pointer', marginLeft: 'auto' }}
           >
             Clear details
           </button>
@@ -248,12 +248,12 @@ export function JobDocumentControlForm({
 
 export function DocumentControlSummary({ control }: { control: JobDocumentControl }) {
   return (
-    <div style={{ fontSize: 11, color: '#374151', lineHeight: 1.4 }}>
+    <div style={{ fontSize: 11, color: 'var(--fo-text-primary)', lineHeight: 1.4 }}>
       <div style={{ fontWeight: 600 }}>
         {[control.documentNumber, control.title].filter(Boolean).join(' · ') || control.documentTypeLabel}
         {control.revision ? ` · Rev ${control.revision}` : ''}
       </div>
-      <div style={{ color: '#6b7280' }}>
+      <div style={{ color: 'var(--fo-text-secondary)' }}>
         {control.documentTypeLabel}
         {control.submittalStatusLabel ? ` · ${control.submittalStatusLabel}` : ''}
         {control.workPackageName ? ` · ${control.workPackageName}` : ''}

@@ -66,7 +66,7 @@ export function BlindSubtypeReview({
       width: 520,
       maxWidth: '100%',
       borderLeft: '1px solid #e5e5e5',
-      background: '#fff',
+      background: 'var(--fo-bg-card)',
       display: 'flex',
       flexDirection: 'column',
       minHeight: 0,
@@ -75,23 +75,23 @@ export function BlindSubtypeReview({
       <div style={{ padding: '12px 14px', borderBottom: '1px solid #eee', display: 'flex', justifyContent: 'space-between', gap: 8 }}>
         <div>
           <div style={{ fontSize: 14, fontWeight: 700 }}>Blind subtype validation</div>
-          <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>
+          <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 2 }}>
             Reviewed {progress.reviewed} / {progress.target}
             {' · '}{progress.labeled} labeled
             {' · '}{progress.ambiguous} ambiguous
             {' · '}{progress.remaining} remaining
           </div>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close validation" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: '#888' }}>
+        <button type="button" onClick={onClose} aria-label="Close validation" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: 'var(--fo-text-muted)' }}>
           &times;
         </button>
       </div>
       <div style={{ flex: 1, overflow: 'auto', padding: 14, fontSize: 12 }}>
         {loading || !packet ? (
-          <p style={{ color: '#888' }}>Loading email evidence…</p>
+          <p style={{ color: 'var(--fo-text-muted)' }}>Loading email evidence…</p>
         ) : (
           <>
-            <p style={{ marginTop: 0, color: '#555' }}>
+            <p style={{ marginTop: 0, color: 'var(--fo-text-secondary)' }}>
               Choose the primary business purpose from the email. The stored subtype stays hidden until you submit.
             </p>
             <div style={{ display: 'grid', gap: 8, marginBottom: 12 }}>
@@ -107,14 +107,14 @@ export function BlindSubtypeReview({
               </div>
               <div>
                 <strong>Current message</strong>
-                <div style={{ whiteSpace: 'pre-wrap', marginTop: 4, color: '#222', lineHeight: 1.45 }}>
+                <div style={{ whiteSpace: 'pre-wrap', marginTop: 4, color: 'var(--fo-text-primary)', lineHeight: 1.45 }}>
                   {packet.currentMessage || '(empty)'}
                 </div>
               </div>
               <div>
                 <strong>Recent thread</strong>
                 {packet.thread.length === 0 ? (
-                  <div style={{ color: '#888' }}>None</div>
+                  <div style={{ color: 'var(--fo-text-muted)' }}>None</div>
                 ) : (
                   packet.thread.map((row) => (
                     <div key={`${row.senderEmail}-${row.subject}-${row.snippet}`} style={{ color: '#444', marginTop: 4 }}>
@@ -140,7 +140,7 @@ export function BlindSubtypeReview({
                     cursor: 'pointer',
                     border: choice === key ? '1px solid #1a1a2e' : '1px solid #ddd',
                     background: choice === key ? '#1a1a2e' : '#fff',
-                    color: choice === key ? '#fff' : '#333',
+                    color: choice === key ? '#fff' : 'var(--fo-text-primary)',
                   }}
                 >
                   {label}
@@ -174,7 +174,7 @@ export function BlindSubtypeReview({
                 type="button"
                 disabled={busy || !ambiguity || Boolean(reveal)}
                 onClick={() => onSubmitAmbiguous(ambiguity)}
-                style={{ fontSize: 12, padding: '6px 10px', borderRadius: 4, border: '1px solid #ddd', background: '#fff', cursor: 'pointer' }}
+                style={{ fontSize: 12, padding: '6px 10px', borderRadius: 4, border: '1px solid #ddd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
               >
                 Save ambiguous
               </button>
@@ -201,7 +201,7 @@ export function BlindSubtypeReview({
                 <button
                   type="button"
                   onClick={onNext}
-                  style={{ marginTop: 10, fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid #1a1a2e', background: '#fff', cursor: 'pointer' }}
+                  style={{ marginTop: 10, fontSize: 12, fontWeight: 700, padding: '6px 12px', borderRadius: 4, border: '1px solid #1a1a2e', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
                 >
                   Next (N)
                 </button>

@@ -347,25 +347,25 @@ export function EmailJobAssignmentDialog({
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: 'min(480px, 100%)', background: '#fff', borderRadius: 10,
+          width: 'min(480px, 100%)', background: 'var(--fo-bg-card)', borderRadius: 10,
           border: '1px solid #e5e7eb', padding: 18, boxShadow: '0 16px 40px rgba(15,23,42,0.12)',
           maxHeight: 'min(90vh, 720px)', display: 'flex', flexDirection: 'column',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <div style={{ fontSize: 16, fontWeight: 650, color: '#111827' }}>{title}</div>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#6b7280', fontSize: 18 }}>×</button>
+          <div style={{ fontSize: 16, fontWeight: 650, color: 'var(--fo-text-primary)' }}>{title}</div>
+          <button type="button" onClick={onClose} aria-label="Close" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--fo-text-secondary)', fontSize: 18 }}>×</button>
         </div>
 
         {mode === 'assign' ? (
           <>
-            <div style={{ fontSize: 12, color: '#6b7280', lineHeight: 1.45, marginBottom: 10 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', lineHeight: 1.45, marginBottom: 10 }}>
               Assign this email to a Job, or capture it as a Bid Candidate opportunity (no Job number).
             </div>
             {currentJob && (
               <div style={{
                 fontSize: 12, marginBottom: 10, padding: '8px 10px', borderRadius: 6,
-                background: '#f8fafc', border: '1px solid #e5e7eb', color: '#374151',
+                background: 'var(--fo-bg-subtle)', border: '1px solid #e5e7eb', color: 'var(--fo-text-primary)',
               }}>
                 Currently assigned to <strong>{currentJob.name}</strong>
                 {currentJob.jobNumber ? ` (#${currentJob.jobNumber})` : ''}
@@ -416,7 +416,7 @@ export function EmailJobAssignmentDialog({
           </>
         ) : mode === 'assign-candidate' ? (
           <>
-            <div style={{ fontSize: 12, color: '#6b7280', lineHeight: 1.45, marginBottom: 10 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', lineHeight: 1.45, marginBottom: 10 }}>
               Link this email to an existing Bid Candidate. Manual assignment survives analysis reruns.
             </div>
             <button
@@ -435,10 +435,10 @@ export function EmailJobAssignmentDialog({
             />
             <div style={{ flex: 1, minHeight: 120, overflow: 'auto', border: '1px solid #e5e7eb', borderRadius: 6 }}>
               {candidatesLoading && (
-                <div style={{ padding: 12, fontSize: 12, color: '#6b7280' }}>Loading…</div>
+                <div style={{ padding: 12, fontSize: 12, color: 'var(--fo-text-secondary)' }}>Loading…</div>
               )}
               {!candidatesLoading && candidates.length === 0 && (
-                <div style={{ padding: 12, fontSize: 12, color: '#6b7280' }}>No Bid Candidates found.</div>
+                <div style={{ padding: 12, fontSize: 12, color: 'var(--fo-text-secondary)' }}>No Bid Candidates found.</div>
               )}
               {candidates.map((c) => (
                 <button
@@ -448,12 +448,12 @@ export function EmailJobAssignmentDialog({
                   onClick={() => void handleAssignCandidate(c.id)}
                   style={{
                     display: 'block', width: '100%', textAlign: 'left', padding: '10px 12px',
-                    border: 'none', borderBottom: '1px solid #f3f4f6', background: '#fff',
+                    border: 'none', borderBottom: '1px solid #f3f4f6', background: 'var(--fo-bg-card)',
                     cursor: candidateBusy ? 'not-allowed' : 'pointer', fontSize: 13,
                   }}
                 >
-                  <div style={{ fontWeight: 600, color: '#111827' }}>{c.projectName}</div>
-                  <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+                  <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{c.projectName}</div>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     {c.customerName ?? 'No customer'}
                     {c.lifecycle ? ` · ${c.lifecycle}` : ''}
                     {typeof c.quoteCount === 'number' ? ` · ${c.quoteCount} quote${c.quoteCount === 1 ? '' : 's'}` : ''}
@@ -470,7 +470,7 @@ export function EmailJobAssignmentDialog({
           </>
         ) : (
           <>
-            <div style={{ fontSize: 12, color: '#6b7280', lineHeight: 1.45, marginBottom: 10 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', lineHeight: 1.45, marginBottom: 10 }}>
               Creates a permanent Bid Candidate and links this email as evidence. No Job and no ForgeOps Job number are created.
             </div>
             <button
@@ -482,9 +482,9 @@ export function EmailJobAssignmentDialog({
             </button>
             <div style={{ display: 'grid', gap: 8, overflow: 'auto', flex: 1, minHeight: 0 }}>
               {suggestLoading && (
-                <div style={{ fontSize: 11, color: '#6b7280' }}>Preparing suggestions…</div>
+                <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>Preparing suggestions…</div>
               )}
-              <div style={{ fontSize: 11, color: '#6b7280' }}>
+              <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
                 Lifecycle: <strong style={{ color: '#1d4ed8' }}>OPEN</strong>
               </div>
               <label style={labelStyle}>
@@ -607,7 +607,7 @@ function primaryButton(busy: boolean): CSSProperties {
 }
 
 const quietButton: CSSProperties = {
-  padding: '8px 12px', borderRadius: 6, border: '1px solid #d0d5dd', background: '#fff',
+  padding: '8px 12px', borderRadius: 6, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)',
   fontSize: 13, cursor: 'pointer',
 }
 
@@ -615,6 +615,6 @@ const fieldStyle: CSSProperties = {
   width: '100%', marginTop: 4, padding: '8px 10px', border: '1px solid #d0d5dd', borderRadius: 6, fontSize: 13,
 }
 
-const labelStyle: CSSProperties = { fontSize: 12, color: '#374151', fontWeight: 600 }
+const labelStyle: CSSProperties = { fontSize: 12, color: 'var(--fo-text-primary)', fontWeight: 600 }
 
-const hintStyle: CSSProperties = { fontWeight: 500, color: '#6b7280', fontSize: 11 }
+const hintStyle: CSSProperties = { fontWeight: 500, color: 'var(--fo-text-secondary)', fontSize: 11 }

@@ -1,0 +1,122 @@
+/**
+ * ForgeOps global appearance tokens.
+ * Preference is applied via <html data-theme="light|dark">.
+ * Default (no attribute / light) preserves the existing ForgeOps look.
+ */
+
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --fo-bg-app: #f5f5f6;
+  --fo-bg-sidebar: #1a1a2e;
+  --fo-bg-card: #ffffff;
+  --fo-bg-elevated: #ffffff;
+  --fo-bg-subtle: #fafafa;
+  --fo-bg-muted: #f3f4f6;
+  --fo-bg-input: #ffffff;
+  --fo-bg-hover: #f8f9fb;
+  --fo-bg-selected: #eef2ff;
+  --fo-bg-modal: #ffffff;
+  --fo-bg-tooltip: #1a1a2e;
+  --fo-bg-email-surface: #ffffff;
+
+  --fo-text-primary: #222222;
+  --fo-text-secondary: #4b5563;
+  --fo-text-muted: #888888;
+  --fo-text-inverse: #ffffff;
+  --fo-text-link: #0066cc;
+  --fo-text-brand: #1a1a2e;
+
+  --fo-border: #e5e5e5;
+  --fo-border-strong: #d0d5dd;
+  --fo-border-subtle: #f0f0f0;
+
+  --fo-accent: #5c7cfa;
+  --fo-accent-soft: #eef2ff;
+  --fo-focus: #5c7cfa;
+
+  --fo-success: #2e7d32;
+  --fo-success-bg: #e6f4ea;
+  --fo-warning: #e65100;
+  --fo-warning-bg: #fff3e0;
+  --fo-danger: #c62828;
+  --fo-danger-bg: #ffebee;
+
+  --fo-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --fo-shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.14);
+
+  --fo-chart-1: #1565c0;
+  --fo-chart-2: #2e7d32;
+  --fo-chart-3: #e65100;
+  --fo-chart-4: #6a1b9a;
+  --fo-chart-5: #00838f;
+
+  --fo-btn-primary-bg: #1a1a2e;
+  --fo-btn-primary-fg: #ffffff;
+
+  --fo-sidebar-text: #cccccc;
+  --fo-sidebar-muted: #9999aa;
+  --fo-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --fo-sidebar-active: rgba(255, 255, 255, 0.08);
+  --fo-sidebar-section: #555566;
+  --fo-sidebar-border: rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --fo-bg-app: #101318;
+  --fo-bg-sidebar: #181d25;
+  --fo-bg-card: #202630;
+  --fo-bg-elevated: #29313d;
+  --fo-bg-subtle: #181d25;
+  --fo-bg-muted: #242b36;
+  --fo-bg-input: #181d25;
+  --fo-bg-hover: #29313d;
+  --fo-bg-selected: #2a3548;
+  --fo-bg-modal: #202630;
+  --fo-bg-tooltip: #29313d;
+  --fo-bg-email-surface: #ffffff;
+
+  --fo-text-primary: #f1f5f9;
+  --fo-text-secondary: #94a3b8;
+  --fo-text-muted: #94a3b8;
+  --fo-text-inverse: #f1f5f9;
+  --fo-text-link: #7aa2ff;
+  --fo-text-brand: #f1f5f9;
+
+  --fo-border: #343d4b;
+  --fo-border-strong: #3f4a5a;
+  --fo-border-subtle: #2a313c;
+
+  --fo-accent: #7aa2ff;
+  --fo-accent-soft: #243148;
+  --fo-focus: #7aa2ff;
+
+  --fo-success: #4ade80;
+  --fo-success-bg: #143525;
+  --fo-warning: #fb923c;
+  --fo-warning-bg: #3a2818;
+  --fo-danger: #f87171;
+  --fo-danger-bg: #3a1c1c;
+
+  --fo-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --fo-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --fo-chart-1: #60a5fa;
+  --fo-chart-2: #4ade80;
+  --fo-chart-3: #fb923c;
+  --fo-chart-4: #c084fc;
+  --fo-chart-5: #2dd4bf;
+
+  --fo-btn-primary-bg: #3b82f6;
+  --fo-btn-primary-fg: #ffffff;
+
+  --fo-sidebar-text: #cbd5e1;
+  --fo-sidebar-muted: #94a3b8;
+  --fo-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --fo-sidebar-active: rgba(255, 255, 255, 0.09);
+  --fo-sidebar-section: #64748b;
+  --fo-sidebar-border: rgba(255, 255, 255, 0.08);
+}

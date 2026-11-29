@@ -40,6 +40,7 @@ import {
   persistNavState,
   type RestorablePage,
 } from './workspace-state'
+import { ThemeProvider } from './theme'
 
 const SHOW_DEV_INDICATOR = shouldShowDevelopmentIndicator(import.meta.env)
 
@@ -323,12 +324,12 @@ export default function App() {
 
   if (accessDenied) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#f7f7f8', padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--fo-bg-app)', padding: 16 }}>
         <div style={{ textAlign: 'center', padding: 48, maxWidth: 460 }}>
           <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#fce4ec', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 28 }}>&#128274;</div>
           <h2 style={{ margin: '0 0 10px', fontSize: 22, fontWeight: 700 }}>Access Restricted</h2>
-          <p style={{ color: '#666', margin: '0 0 8px', fontSize: 15, lineHeight: 1.6 }}>Your email address is not authorized for ForgeOps Inbox.</p>
-          <p style={{ color: '#999', margin: '0 0 28px', fontSize: 14, lineHeight: 1.5 }}>This is a private application. Contact your administrator for access.</p>
+          <p style={{ color: 'var(--fo-text-secondary)', margin: '0 0 8px', fontSize: 15, lineHeight: 1.6 }}>Your email address is not authorized for ForgeOps Inbox.</p>
+          <p style={{ color: 'var(--fo-text-muted)', margin: '0 0 28px', fontSize: 14, lineHeight: 1.5 }}>This is a private application. Contact your administrator for access.</p>
           <a href={googleSignInUrl} className="btn btn-outline">Try a different account</a>
         </div>
       </div>
@@ -337,10 +338,10 @@ export default function App() {
 
   if (error) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#f7f7f8', padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--fo-bg-app)', padding: 16 }}>
         <div style={{ textAlign: 'center', padding: 48, maxWidth: 460 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 20 }}>Something went wrong</h2>
-          <p style={{ color: '#888', fontSize: 14, margin: '0 0 20px' }}>{error}</p>
+          <p style={{ color: 'var(--fo-text-muted)', fontSize: 14, margin: '0 0 20px' }}>{error}</p>
           <a href={googleSignInUrl} className="btn btn-primary">Sign in with Google</a>
         </div>
       </div>
@@ -349,8 +350,8 @@ export default function App() {
 
   if (!session) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#f7f7f8' }}>
-        <p style={{ color: '#888', fontSize: 15 }}>Loading...</p>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--fo-bg-app)' }}>
+        <p style={{ color: 'var(--fo-text-muted)', fontSize: 15 }}>Loading...</p>
       </div>
     )
   }
@@ -359,12 +360,12 @@ export default function App() {
     const showMicrosoft = session.microsoftAuthAvailable
 
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#f7f7f8', padding: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--fo-bg-app)', padding: 16 }}>
         <div style={{ textAlign: 'center', padding: 48, maxWidth: 480 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 12, background: '#1a1a2e', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 24, color: '#fff' }}>&#9993;</div>
-          <h1 style={{ fontSize: 28, margin: '0 0 8px', fontWeight: 700, letterSpacing: '-0.5px', color: '#1a1a2e' }}>ForgeOps Inbox</h1>
-          <p style={{ color: '#666', margin: '0 0 6px', fontSize: 16, lineHeight: 1.5 }}>Multi-provider inbox operations platform.</p>
-          <p style={{ color: '#999', margin: '0 0 32px', fontSize: 14, lineHeight: 1.5 }}>Sync email from Gmail and Outlook, classify messages automatically, and extract actionable tasks for your team.</p>
+          <div style={{ width: 56, height: 56, borderRadius: 12, background: 'var(--fo-bg-sidebar)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 24, color: 'var(--fo-text-inverse)' }}>&#9993;</div>
+          <h1 style={{ fontSize: 28, margin: '0 0 8px', fontWeight: 700, letterSpacing: '-0.5px', color: 'var(--fo-text-brand)' }}>ForgeOps Inbox</h1>
+          <p style={{ color: 'var(--fo-text-secondary)', margin: '0 0 6px', fontSize: 16, lineHeight: 1.5 }}>Multi-provider inbox operations platform.</p>
+          <p style={{ color: 'var(--fo-text-muted)', margin: '0 0 32px', fontSize: 14, lineHeight: 1.5 }}>Sync email from Gmail and Outlook, classify messages automatically, and extract actionable tasks for your team.</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
             <a
               href={googleSignInUrl}
@@ -372,7 +373,7 @@ export default function App() {
                 display: 'inline-flex', alignItems: 'center', gap: 10,
                 padding: '12px 28px', fontSize: 15, fontWeight: 500,
                 border: '1px solid #dadce0', borderRadius: 6,
-                background: '#fff', color: '#3c4043',
+                background: 'var(--fo-bg-card)', color: '#3c4043',
                 textDecoration: 'none', cursor: 'pointer',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                 transition: 'box-shadow 0.2s, background 0.2s',
@@ -389,7 +390,7 @@ export default function App() {
                   display: 'inline-flex', alignItems: 'center', gap: 10,
                   padding: '12px 28px', fontSize: 15, fontWeight: 500,
                   border: '1px solid #dadce0', borderRadius: 6,
-                  background: '#fff', color: '#3c4043',
+                  background: 'var(--fo-bg-card)', color: '#3c4043',
                   textDecoration: 'none', cursor: 'pointer',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                   transition: 'box-shadow 0.2s, background 0.2s',
@@ -418,8 +419,8 @@ export default function App() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: '#f7f7f8', padding: 16 }}>
         <div style={{ textAlign: 'center', padding: 48, maxWidth: 480 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 700 }}>Access Approved</h2>
-          <p style={{ color: '#666', margin: '0 0 8px', fontSize: 15, lineHeight: 1.5 }}>Your account has been approved, but you haven't been assigned to a workspace yet.</p>
-          <p style={{ color: '#999', margin: '0 0 24px', fontSize: 14 }}>Contact your administrator to be added to a workspace.</p>
+          <p style={{ color: 'var(--fo-text-secondary)', margin: '0 0 8px', fontSize: 15, lineHeight: 1.5 }}>Your account has been approved, but you haven't been assigned to a workspace yet.</p>
+          <p style={{ color: 'var(--fo-text-muted)', margin: '0 0 24px', fontSize: 14 }}>Contact your administrator to be added to a workspace.</p>
           <button onClick={handleSignOut} className="btn btn-outline">Sign out</button>
         </div>
       </div>
@@ -668,7 +669,7 @@ export default function App() {
               style={{ width: '100%', padding: '6px 8px', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 4, fontSize: 12, background: 'rgba(255,255,255,0.08)', color: '#dde', cursor: 'pointer' }}
             >
               {session.memberships.map(m => (
-                <option key={m.workspace.id} value={m.workspace.id} style={{ color: '#333' }}>{m.workspace.name}</option>
+                <option key={m.workspace.id} value={m.workspace.id} style={{ color: 'var(--fo-text-primary)' }}>{m.workspace.name}</option>
               ))}
             </select>
           ) : (
@@ -741,6 +742,7 @@ export default function App() {
   )
 
   return (
+    <ThemeProvider userId={session.user?.id}>
     <div className="app-layout">
       {/* Desktop / Tablet sidebar */}
       {!isPhone && (
@@ -788,7 +790,7 @@ export default function App() {
         {/* Phone top bar */}
         {isPhone ? (
           <header className="mobile-header" style={{
-            height: 52, padding: '0 12px', background: '#fff', borderBottom: '1px solid #e5e5e5',
+            height: 52, padding: '0 12px', background: 'var(--fo-bg-card)', borderBottom: '1px solid #e5e5e5',
             display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0,
           }}>
             <button
@@ -798,7 +800,7 @@ export default function App() {
               aria-expanded={drawerOpen}
               style={{
                 background: 'none', border: 'none', fontSize: 22, cursor: 'pointer',
-                padding: '4px 6px', color: '#333', lineHeight: 1,
+                padding: '4px 6px', color: 'var(--fo-text-primary)', lineHeight: 1,
                 minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}
             >
@@ -828,7 +830,7 @@ export default function App() {
                 <select
                   value={connectionId}
                   onChange={e => setConnectionId(e.target.value)}
-                  style={{ padding: '4px 8px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 12, background: '#fff' }}
+                  style={{ padding: '4px 8px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 12, background: 'var(--fo-bg-card)' }}
                 >
                   {showAllMailboxesOption && (
                     <option value={ALL_MAILBOXES_CONNECTION_ID}>All Mailboxes</option>
@@ -860,11 +862,11 @@ export default function App() {
 
         {/* Phone-only topbar extras (connection selector) */}
         {isPhone && connections.length > 0 && ['inbox', 'tasks', 'review', 'message-detail'].includes(page) && (
-          <div style={{ padding: '6px 12px', background: '#fafafa', borderBottom: '1px solid #eee', display: 'flex', gap: 8, alignItems: 'center' }}>
+          <div style={{ padding: '6px 12px', background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #eee', display: 'flex', gap: 8, alignItems: 'center' }}>
             <select
               value={connectionId}
               onChange={e => setConnectionId(e.target.value)}
-              style={{ flex: 1, padding: '6px 8px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 12, background: '#fff' }}
+              style={{ flex: 1, padding: '6px 8px', border: '1px solid #d0d0d0', borderRadius: 4, fontSize: 12, background: 'var(--fo-bg-card)' }}
             >
               {showAllMailboxesOption && (
                 <option value={ALL_MAILBOXES_CONNECTION_ID}>All Mailboxes</option>
@@ -1114,15 +1116,15 @@ export default function App() {
           <div style={{
             width: isPhone ? '100%' : 'min(920px, 96vw)', maxHeight: isPhone ? '100vh' : '90vh',
             height: isPhone ? '100%' : undefined,
-            background: '#fff', borderRadius: isPhone ? 0 : 12,
+            background: 'var(--fo-bg-card)', borderRadius: isPhone ? 0 : 12,
             boxShadow: '0 16px 48px rgba(0,0,0,0.22)', display: 'flex', flexDirection: 'column', overflow: 'hidden'
           }}>
             <div style={{
-              padding: '14px 18px', borderBottom: '1px solid #e5e5e5',
+              padding: '14px 18px', borderBottom: '1px solid var(--fo-border)',
               display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0
             }}>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>Compose Email</h3>
-              <button onClick={() => setShowCompose(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: '#999', minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--fo-text-primary)' }}>Compose Email</h3>
+              <button onClick={() => setShowCompose(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: 'var(--fo-text-muted)', minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
             </div>
             <div style={{ padding: 18, overflow: 'auto', flex: 1, minHeight: 0 }}>
               <ComposeEditor
@@ -1140,5 +1142,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </ThemeProvider>
   )
 }

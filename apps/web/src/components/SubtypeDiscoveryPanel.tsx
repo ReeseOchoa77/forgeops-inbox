@@ -268,7 +268,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
             )}
           </div>
           {preview && (
-            <div style={{ fontSize: 13, color: '#374151' }}>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-primary)' }}>
               Eligible: {preview.eligibleCount} · Will sample: {preview.willSample}
               {preview.capped ? ' (requested size exceeds available — capped)' : ''}
             </div>
@@ -285,7 +285,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
       {run && (
         <section style={card}>
           <h4 style={h4}>Run {run.id.slice(0, 10)}… · {run.status}</h4>
-          <div style={{ fontSize: 13, color: '#4b5563', marginBottom: 10 }}>
+          <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginBottom: 10 }}>
             Phase: {run.progress.phase}
             {run.progress.message ? ` — ${run.progress.message}` : ''}
             {run.errorMessage ? (
@@ -305,7 +305,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
                   onClick={() => setSelectedRecId(rec.id)}
                   style={{
                     ...cardBtn,
-                    borderColor: selectedRecId === rec.id ? '#1d4ed8' : '#e5e7eb',
+                    borderColor: selectedRecId === rec.id ? '#1d4ed8' : 'var(--fo-border)',
                   }}
                 >
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -314,13 +314,13 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
                     </strong>
                     <KindBadge kind={rec.kind} />
                     {dec && <KindBadge kind={dec.status} />}
-                    <span style={{ fontSize: 12, color: '#6b7280' }}>
+                    <span style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                       {rec.supportingEmailCount} emails ·{' '}
                       {Math.round(rec.shareOfAnalyzed * 1000) / 10}% of analyzed · cohesion{' '}
                       {rec.clusterCohesion}
                     </span>
                   </div>
-                  <div style={{ fontSize: 13, color: '#4b5563', marginTop: 6, textAlign: 'left' }}>
+                  <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 6, textAlign: 'left' }}>
                     {rec.definition ?? rec.rationale}
                   </div>
                 </button>
@@ -354,7 +354,7 @@ export function SubtypeDiscoveryPanel({ workspaceId }: Props) {
                   {h.id.slice(0, 12)}… · {h.status} · {new Date(h.createdAt).toLocaleString()}
                 </button>
                 {h.summary && (
-                  <span style={{ color: '#6b7280' }}>
+                  <span style={{ color: 'var(--fo-text-secondary)' }}>
                     {' '}
                     · {h.summary.emailsAnalyzed} analyzed · {h.summary.proposedNewSubtypes} new
                   </span>
@@ -392,17 +392,17 @@ function SummaryStrip({ summary }: { summary: NonNullable<SubtypeDiscoveryRunDto
           key={label}
           style={{
             padding: '8px 10px',
-            background: '#f9fafb',
+            background: 'var(--fo-bg-subtle)',
             border: '1px solid #e5e7eb',
             borderRadius: 8,
             fontSize: 12,
           }}
         >
-          <div style={{ color: '#6b7280' }}>{label}</div>
+          <div style={{ color: 'var(--fo-text-secondary)' }}>{label}</div>
           <div style={{ fontWeight: 650, fontSize: 15 }}>{value}</div>
         </div>
       ))}
-      <div style={{ gridColumn: '1 / -1', fontSize: 11, color: '#6b7280' }}>
+      <div style={{ gridColumn: '1 / -1', fontSize: 11, color: 'var(--fo-text-secondary)' }}>
         Sampling: {summary.samplingMethod} · Embed: {summary.embeddingModel} · Cluster:{' '}
         {summary.clusterAlgorithm}
       </div>
@@ -457,10 +457,10 @@ function RecommendationDetail({
             }}
           >
             <div style={{ fontWeight: 600 }}>{ex.subject || '(no subject)'}</div>
-            <div style={{ color: '#6b7280' }}>
+            <div style={{ color: 'var(--fo-text-secondary)' }}>
               {ex.businessTypeKey ?? 'untyped'} · {ex.emailMessageId.slice(0, 12)}…
             </div>
-            <div style={{ color: '#4b5563', marginTop: 4, whiteSpace: 'pre-wrap' }}>
+            <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4, whiteSpace: 'pre-wrap' }}>
               {ex.snippet}
             </div>
           </div>
@@ -484,9 +484,9 @@ function KindBadge({ kind }: { kind: string }) {
     EXISTING_MATCH: ['#e0e7ff', '#3730a3'],
     REFINEMENT: ['#fef3c7', '#92400e'],
     MERGE_CANDIDATE: ['#fce7f3', '#9d174d'],
-    UNCLEAR: ['#f3f4f6', '#4b5563'],
+    UNCLEAR: ['var(--fo-bg-muted)', 'var(--fo-text-secondary)'],
   }
-  const [bg, fg] = colors[kind] ?? ['#f3f4f6', '#374151']
+  const [bg, fg] = colors[kind] ?? ['var(--fo-bg-muted)', 'var(--fo-text-primary)']
   return (
     <span
       style={{
@@ -507,16 +507,16 @@ function KindBadge({ kind }: { kind: string }) {
 function KV({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: 8, fontSize: 13, marginBottom: 6 }}>
-      <span style={{ color: '#6b7280' }}>{label}</span>
-      <span style={{ color: '#111827', whiteSpace: 'pre-wrap' }}>{value}</span>
+      <span style={{ color: 'var(--fo-text-secondary)' }}>{label}</span>
+      <span style={{ color: 'var(--fo-text-primary)', whiteSpace: 'pre-wrap' }}>{value}</span>
     </div>
   )
 }
 
 const h3: CSSProperties = { fontSize: 15, fontWeight: 700, margin: '0 0 6px' }
 const h4: CSSProperties = { fontSize: 13, fontWeight: 650, margin: '0 0 10px' }
-const muted: CSSProperties = { fontSize: 13, color: '#6b7280', margin: '0 0 8px' }
-const label: CSSProperties = { display: 'grid', gap: 4, fontSize: 12, fontWeight: 600, color: '#374151' }
+const muted: CSSProperties = { fontSize: 13, color: 'var(--fo-text-secondary)', margin: '0 0 8px' }
+const label: CSSProperties = { display: 'grid', gap: 4, fontSize: 12, fontWeight: 600, color: 'var(--fo-text-primary)' }
 const input: CSSProperties = {
   padding: '7px 10px',
   border: '1px solid #d0d5dd',
@@ -528,7 +528,7 @@ const card: CSSProperties = {
   padding: 14,
   border: '1px solid #e5e7eb',
   borderRadius: 10,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
 }
 const cardBtn: CSSProperties = {
   display: 'block',
@@ -537,7 +537,7 @@ const cardBtn: CSSProperties = {
   padding: 12,
   border: '1px solid #e5e7eb',
   borderRadius: 8,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   cursor: 'pointer',
 }
 const primaryBtn: CSSProperties = {
@@ -554,8 +554,8 @@ const secondaryBtn: CSSProperties = {
   padding: '8px 14px',
   border: '1px solid #d0d5dd',
   borderRadius: 6,
-  background: '#fff',
-  color: '#111827',
+  background: 'var(--fo-bg-card)',
+  color: 'var(--fo-text-primary)',
   fontSize: 13,
   fontWeight: 600,
   cursor: 'pointer',

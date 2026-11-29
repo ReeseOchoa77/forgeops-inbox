@@ -353,7 +353,7 @@ function EmailBody({
   }, [resolvedHtml, showHtml, storedRows, workspaceId])
 
   if (!bodyHtml && !bodyText) {
-    return <div style={{ color: '#aaa', fontSize: 13, padding: 16 }}>(empty body)</div>
+    return <div style={{ color: 'var(--fo-text-muted)', fontSize: 13, padding: 16 }}>(empty body)</div>
   }
 
   const htmlToRender = resolvedHtml
@@ -364,7 +364,7 @@ function EmailBody({
         <div style={{ marginBottom: 8, textAlign: 'right' }}>
           <button
             onClick={() => setShowHtml(v => !v)}
-            style={{ background: 'none', border: 'none', fontSize: 11, color: '#888', cursor: 'pointer', textDecoration: 'underline' }}
+            style={{ background: 'none', border: 'none', fontSize: 11, color: 'var(--fo-text-muted)', cursor: 'pointer', textDecoration: 'underline' }}
           >
             {showHtml ? 'Show plain text' : 'Show HTML'}
           </button>
@@ -374,22 +374,25 @@ function EmailBody({
         <div style={{ fontSize: 11, color: '#bbb', padding: '0 0 4px' }}>Refreshing inline images…</div>
       )}
       {showHtml && htmlToRender ? (
-        <div
-          ref={htmlBodyRef}
-          className="email-html-body"
-          style={{
-            fontSize: 14, lineHeight: 1.6, padding: '8px 0',
-            wordBreak: 'break-word',
-          }}
-          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(htmlToRender, { ADD_ATTR: ['target'] }) }}
-        />
+        <div className="email-content-surface">
+          <div
+            ref={htmlBodyRef}
+            className="email-html-body"
+            style={{
+              fontSize: 14, lineHeight: 1.6, padding: '8px 0',
+              wordBreak: 'break-word',
+            }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(htmlToRender, { ADD_ATTR: ['target'] }) }}
+          />
+        </div>
       ) : (
-        <div style={{
-          whiteSpace: 'pre-wrap', wordBreak: 'break-word',
-          fontSize: 13, lineHeight: 1.6, padding: '8px 0',
-          maxWidth: 720,
-        }}>
-          {bodyText}
+        <div className="email-content-surface" style={{ maxWidth: 720 }}>
+          <div style={{
+            whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+            fontSize: 13, lineHeight: 1.6, padding: '8px 0',
+          }}>
+            {bodyText}
+          </div>
         </div>
       )}
       {preview && (
@@ -484,10 +487,10 @@ function ThreadMessageRow({
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'baseline' }}>
-        <span style={{ fontWeight: selected ? 700 : 600, fontSize: 12, color: '#1a1a2e', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ fontWeight: selected ? 700 : 600, fontSize: 12, color: 'var(--fo-text-brand)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {senderDisplay}
         </span>
-        <span style={{ fontSize: 10, color: '#999', flexShrink: 0 }}>{when}</span>
+        <span style={{ fontSize: 10, color: 'var(--fo-text-muted)', flexShrink: 0 }}>{when}</span>
       </div>
       <div style={{
         fontSize: 11, color: '#777', marginTop: 2,
@@ -502,7 +505,7 @@ function ThreadMessageRow({
           </span>
         )}
         {isSent && (
-          <span style={{ fontSize: 9, fontWeight: 600, color: '#666', background: '#eee', padding: '0 5px', borderRadius: 3 }}>
+          <span style={{ fontSize: 9, fontWeight: 600, color: 'var(--fo-text-secondary)', background: 'var(--fo-border-subtle)', padding: '0 5px', borderRadius: 3 }}>
             Sent
           </span>
         )}
@@ -552,14 +555,14 @@ function SelectedMessagePane({
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontWeight: 600, fontSize: 14 }}>{senderDisplay}</div>
                 {msg.senderName && (
-                  <div style={{ fontSize: 12, color: '#888' }}>&lt;{msg.senderEmail}&gt;</div>
+                  <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>&lt;{msg.senderEmail}&gt;</div>
                 )}
               </div>
-              <div style={{ fontSize: 12, color: '#999', flexShrink: 0 }}>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', flexShrink: 0 }}>
                 {formatDate(msg.receivedAt ?? msg.sentAt)}
               </div>
             </div>
-            <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
               to {showAllRecipients ? toList.join(', ') : toPreview}
               {showAllRecipients && ccList.length > 0 && (
                 <span>; cc {ccList.join(', ')}</span>
@@ -585,14 +588,14 @@ function SelectedMessagePane({
         {needsBody ? (
           <div style={{ padding: '16px 0' }}>
             {bodyLoading ? (
-              <span style={{ fontSize: 13, color: '#888' }}>Loading message…</span>
+              <span style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>Loading message…</span>
             ) : (
               <button
                 type="button"
                 onClick={onLoadBody}
                 style={{
-                  background: '#f5f5f5', border: '1px solid #ddd', borderRadius: 4,
-                  padding: '6px 14px', fontSize: 12, cursor: 'pointer', color: '#555', minHeight: 36,
+                  background: 'var(--fo-border-subtle)', border: '1px solid #ddd', borderRadius: 4,
+                  padding: '6px 14px', fontSize: 12, cursor: 'pointer', color: 'var(--fo-text-secondary)', minHeight: 36,
                 }}
               >
                 Show full message
@@ -614,7 +617,7 @@ function SelectedMessagePane({
       <div style={{
         display: 'flex', gap: 8, flexWrap: 'wrap', flexShrink: 0,
         padding: isPhone ? '10px 12px' : '10px 18px',
-        borderTop: '1px solid #f0f0f0', background: '#fafafa',
+        borderTop: '1px solid #f0f0f0', background: 'var(--fo-bg-subtle)',
       }}>
         <button className="btn btn-sm btn-outline" onClick={onReply} style={isPhone ? { flex: 1, minHeight: 40 } : undefined}>Reply</button>
         <button className="btn btn-sm btn-outline" onClick={onForward} style={isPhone ? { flex: 1, minHeight: 40 } : undefined}>Forward</button>
@@ -698,7 +701,7 @@ function SelectedAttachmentsPanel({
   }
 
   if (loading) {
-    return <div style={{ fontSize: 11, color: '#999', padding: '6px 0' }}>Loading attachments…</div>
+    return <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', padding: '6px 0' }}>Loading attachments…</div>
   }
   if (error && attachments.length === 0) {
     return <div style={{ fontSize: 11, color: '#c62828', padding: '6px 0' }}>Failed to load attachments</div>
@@ -712,7 +715,7 @@ function SelectedAttachmentsPanel({
 
   return (
     <div>
-      <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span>Selected message{downloadable.length ? ` · ${downloadable.length}` : ''}</span>
         {downloadable.length > 0 && (
           <CopyAllAttachmentsButton
@@ -727,7 +730,7 @@ function SelectedAttachmentsPanel({
         )}
       </div>
       {downloadable.length === 0 ? (
-        <div style={{ fontSize: 11, color: '#999', marginBottom: 6 }}>No downloadable attachments</div>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginBottom: 6 }}>No downloadable attachments</div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 5, maxHeight: compact ? 180 : 260, overflowY: 'auto' }}>
           {visible.map(att => (
@@ -735,7 +738,7 @@ function SelectedAttachmentsPanel({
               key={att.id}
               style={{
                 display: 'flex', alignItems: 'center', gap: 8, padding: '5px 8px',
-                border: '1px solid #f0f0f0', borderRadius: 5, background: '#fafafa', fontSize: 12,
+                border: '1px solid #f0f0f0', borderRadius: 5, background: 'var(--fo-bg-subtle)', fontSize: 12,
               }}
             >
               <span style={{ fontSize: 14, flexShrink: 0 }}>{fileIcon(att.mimeType)}</span>
@@ -752,7 +755,7 @@ function SelectedAttachmentsPanel({
                     </button>
                   ) : att.filename}
                 </div>
-                <div style={{ fontSize: 10, color: '#888' }}>{formatSize(att.sizeBytes)}</div>
+                <div style={{ fontSize: 10, color: 'var(--fo-text-muted)' }}>{formatSize(att.sizeBytes)}</div>
               </div>
               {statusBadge(att.uploadStatus)}
               {att.uploadStatus === 'UPLOADED' && (
@@ -802,7 +805,7 @@ function SelectedAttachmentsPanel({
             </button>
           ) : (
             <>
-              <div style={{ fontSize: 11, fontWeight: 600, color: '#555', marginBottom: 6 }}>
+              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 6 }}>
                 Other messages · {threadDownloadable.length}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5, maxHeight: 140, overflowY: 'auto' }}>
@@ -811,7 +814,7 @@ function SelectedAttachmentsPanel({
                     key={att.id}
                     style={{
                       display: 'flex', alignItems: 'center', gap: 8, padding: '5px 8px',
-                      border: '1px solid #f0f0f0', borderRadius: 5, background: '#fafafa', fontSize: 12,
+                      border: '1px solid #f0f0f0', borderRadius: 5, background: 'var(--fo-bg-subtle)', fontSize: 12,
                     }}
                   >
                     <span style={{ fontSize: 14 }}>{fileIcon(att.mimeType)}</span>
@@ -1079,21 +1082,21 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
           ← Back
         </button>
         <div style={{
-          background: '#fff', border: '1px solid #e5e5e5', borderRadius: 8,
+          background: 'var(--fo-bg-card)', border: '1px solid #e5e5e5', borderRadius: 8,
           padding: '16px 18px', marginBottom: 12,
         }}>
-          <div style={{ height: 14, width: '40%', background: '#f0f0f0', borderRadius: 4, marginBottom: 10 }} />
-          <div style={{ height: 20, width: '70%', background: '#eee', borderRadius: 4, marginBottom: 14 }} />
+          <div style={{ height: 14, width: '40%', background: 'var(--fo-border-subtle)', borderRadius: 4, marginBottom: 10 }} />
+          <div style={{ height: 20, width: '70%', background: 'var(--fo-border-subtle)', borderRadius: 4, marginBottom: 14 }} />
           <div style={{ height: 12, width: '55%', background: '#f3f3f3', borderRadius: 4 }} />
         </div>
         <div style={{
-          background: '#fff', border: '1px solid #e5e5e5', borderRadius: 8,
+          background: 'var(--fo-bg-card)', border: '1px solid #e5e5e5', borderRadius: 8,
           padding: 16, minHeight: 180,
         }}>
-          <div style={{ height: 12, width: '92%', background: '#f5f5f5', borderRadius: 4, marginBottom: 10 }} />
-          <div style={{ height: 12, width: '88%', background: '#f5f5f5', borderRadius: 4, marginBottom: 10 }} />
-          <div style={{ height: 12, width: '75%', background: '#f5f5f5', borderRadius: 4 }} />
-          <p style={{ color: '#aaa', fontSize: 12, marginTop: 16 }}>Loading conversation…</p>
+          <div style={{ height: 12, width: '92%', background: 'var(--fo-border-subtle)', borderRadius: 4, marginBottom: 10 }} />
+          <div style={{ height: 12, width: '88%', background: 'var(--fo-border-subtle)', borderRadius: 4, marginBottom: 10 }} />
+          <div style={{ height: 12, width: '75%', background: 'var(--fo-border-subtle)', borderRadius: 4 }} />
+          <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, marginTop: 16 }}>Loading conversation…</p>
         </div>
       </div>
     )
@@ -1205,7 +1208,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
   const threadList = (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: showThreadNav ? 1 : undefined }}>
       <div style={{
-        padding: '8px 10px', fontSize: 11, fontWeight: 700, color: '#555',
+        padding: '8px 10px', fontSize: 11, fontWeight: 700, color: 'var(--fo-text-secondary)',
         borderBottom: '1px solid #eee', flexShrink: 0, letterSpacing: 0.2,
       }}>
         THREAD · {messages.length}
@@ -1232,7 +1235,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
       maxHeight: showThreadNav ? '38%' : undefined,
       overflow: 'auto',
     }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: '#555', marginBottom: 6, letterSpacing: 0.2 }}>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--fo-text-secondary)', marginBottom: 6, letterSpacing: 0.2 }}>
         ATTACHMENTS
       </div>
       <SelectedAttachmentsPanel
@@ -1252,7 +1255,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
       flexShrink: 0,
       display: 'flex',
       flexDirection: 'column',
-      background: '#fff',
+      background: 'var(--fo-bg-card)',
       border: '1px solid #e5e5e5',
       borderRadius: 8,
       overflow: 'hidden',
@@ -1275,7 +1278,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
       {/* Sticky thread header */}
       <div style={{
         position: 'sticky', top: 0, zIndex: 20, marginBottom: 10, flexShrink: 0,
-        padding: '8px 0 10px', background: '#f5f5f6',
+        padding: '8px 0 10px', background: 'var(--fo-bg-app)',
         borderBottom: '1px solid #e8e8e8',
       }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
@@ -1286,8 +1289,8 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
             style={{
               flexShrink: 0, width: 32, height: 32, marginTop: 2,
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              border: '1px solid #d0d5dd', borderRadius: 6, background: '#fff',
-              color: '#374151', fontSize: 16, cursor: 'pointer', padding: 0, lineHeight: 1,
+              border: '1px solid #d0d5dd', borderRadius: 6, background: 'var(--fo-bg-card)',
+              color: 'var(--fo-text-primary)', fontSize: 16, cursor: 'pointer', padding: 0, lineHeight: 1,
             }}
           >
             ←
@@ -1303,7 +1306,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
                   {subject}
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: 11, color: '#999' }}>
+                  <span style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
                     {messages.length} message{messages.length !== 1 ? 's' : ''}
                   </span>
                   {clickedMessage?.previousCategory && (
@@ -1328,7 +1331,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
                     title={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
                     style={{
                       fontSize: 11, padding: '4px 8px', borderRadius: 5, border: '1px solid #ddd',
-                      background: '#fff', cursor: 'pointer', color: '#555', minHeight: 32,
+                      background: 'var(--fo-bg-card)', cursor: 'pointer', color: 'var(--fo-text-secondary)', minHeight: 32,
                     }}
                   >
                     {sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
@@ -1392,7 +1395,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
                       onClick={() => setJobAssignOpen(true)}
                       style={{
                         padding: '4px 10px', fontSize: 12, borderRadius: 5, border: '1px solid #ddd',
-                        minHeight: 32, background: '#fff', cursor: 'pointer',
+                        minHeight: 32, background: 'var(--fo-bg-card)', cursor: 'pointer',
                         fontWeight: 500,
                       }}
                     >
@@ -1460,7 +1463,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
       )}
       {!isDesktop && mobilePanel === 'attachments' && anyAttachments && (
         <div style={{
-          marginBottom: 10, padding: 10, background: '#fff', border: '1px solid #e5e5e5',
+          marginBottom: 10, padding: 10, background: 'var(--fo-bg-card)', border: '1px solid #e5e5e5',
           borderRadius: 8, flexShrink: 0, maxHeight: 280, overflow: 'auto',
         }}>
           <SelectedAttachmentsPanel
@@ -1483,7 +1486,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
           flex: 1,
           minWidth: 0,
           minHeight: isDesktop ? 0 : 320,
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           border: '1px solid #e5e5e5',
           borderRadius: 8,
           overflow: 'hidden',

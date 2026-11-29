@@ -183,12 +183,12 @@ export function WorkerJobsView(props: {
   return (
     <div style={{ padding: '4px 2px 24px' }}>
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Worker Jobs</h2>
-      <p style={{ fontSize: 13, color: '#666', margin: '0 0 14px', maxWidth: 760 }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-secondary)', margin: '0 0 14px', maxWidth: 760 }}>
         Platform administrators can see every workspace. Abort stops a waiting job immediately. A running import, reclassify, or folder analysis stops at its next checkpoint. Mail already saved stays saved.
       </p>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginBottom: 14 }}>
         {/* Analyze inline images paused — set INLINE_IMAGE_AI_ANALYZE_ENABLED=true to re-enable */}
-        <span style={{ fontSize: 12, color: '#666' }}>
+        <span style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
           {relevance
             ? `Inline image AI analysis is paused. Existing classifications remain: ${relevance.classified} classified of ${relevance.totalInlineImages} · ${relevance.relevant} relevant · ${relevance.noise} noise · ${relevance.uncertain} uncertain · ${relevance.remaining} remaining`
             : 'Inline image AI analysis is paused. Existing relevance markings and human corrections remain available on Job Documents.'}
@@ -210,7 +210,7 @@ export function WorkerJobsView(props: {
           ] as const
         ).map(([label, value]) => (
           <div key={label} style={{ minWidth: 88, padding: '8px 10px', border: '1px solid #e6e6e6', borderRadius: 6 }}>
-            <div style={{ fontSize: 11, color: '#888' }}>{label}</div>
+            <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{label}</div>
             <div style={{ fontSize: 18 }}>{value ?? '—'}</div>
           </div>
         ))}
@@ -305,12 +305,12 @@ export function WorkerJobsView(props: {
                   {row.displayState}
                   {row.attention === 'INCONSISTENT' && <div style={{ color: '#9b1c1c' }}>STALE / ORPHANED</div>}
                   {row.attention === 'LONG_RUNNING' && <div style={{ color: '#9a6700' }}>Running a long time</div>}
-                  <div style={{ color: '#555' }}>App: {row.runState ?? '—'}</div>
-                  <div style={{ color: '#555' }}>BullMQ: {bullLabel(row)}</div>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>App: {row.runState ?? '—'}</div>
+                  <div style={{ color: 'var(--fo-text-secondary)' }}>BullMQ: {bullLabel(row)}</div>
                 </td>
                 <td style={cell}>
                   <div>{row.displayName}</div>
-                  <div style={{ color: '#888' }}>{row.origin}</div>
+                  <div style={{ color: 'var(--fo-text-muted)' }}>{row.origin}</div>
                 </td>
                 <td style={cell}>{row.queue}</td>
                 <td style={cell}>{progressText(row)}</td>
@@ -355,14 +355,14 @@ export function WorkerJobsView(props: {
           </tbody>
         </table>
       </div>
-      <div style={{ marginTop: 10, fontSize: 12, color: '#666' }}>
+      <div style={{ marginTop: 10, fontSize: 12, color: 'var(--fo-text-secondary)' }}>
         Showing {data?.jobs.length ?? 0} of {data?.total ?? 0}
         {data?.truncated ? ' · history is limited to recent jobs kept by each queue' : ''}
         <button type="button" style={btn} disabled={page <= 1} onClick={() => setPage((n) => Math.max(1, n - 1))}>Prev</button>
         <button type="button" style={btn} disabled={!data || page * data.pageSize >= data.total} onClick={() => setPage((n) => n + 1)}>Next</button>
       </div>
       {detail && (
-        <div style={{ position: 'fixed', top: 0, right: 0, width: 420, maxWidth: '100%', height: '100%', background: '#fff', borderLeft: '1px solid #ddd', padding: 16, overflow: 'auto', zIndex: 20 }}>
+        <div style={{ position: 'fixed', top: 0, right: 0, width: 420, maxWidth: '100%', height: '100%', background: 'var(--fo-bg-card)', borderLeft: '1px solid #ddd', padding: 16, overflow: 'auto', zIndex: 20 }}>
           <button type="button" style={btn} onClick={() => setDetail(null)}>Close</button>
           <h3 style={{ fontSize: 16 }}>{detail.job.displayName}</h3>
           <DetailLine label="Job ID" value={detail.job.jobId} />
@@ -394,8 +394,8 @@ export function WorkerJobsView(props: {
               Abort
             </button>
           )}
-          <p style={{ fontSize: 12, color: '#666' }}>Revert unavailable. {detail.job.revertReason}</p>
-          <p style={{ fontSize: 12, color: '#666' }}>
+          <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>Revert unavailable. {detail.job.revertReason}</p>
+          <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
             {detail.queuePaused
               ? 'This queue is paused. Waiting jobs will not start. Running jobs may finish.'
               : 'Per-job pause is unavailable. Use Pause queue above to stop new work on a queue.'}
@@ -455,7 +455,7 @@ function RowActions(props: {
 function DetailLine(props: { label: string; value: string }) {
   return (
     <div style={{ fontSize: 12, marginBottom: 6 }}>
-      <span style={{ color: '#888' }}>{props.label}: </span>
+      <span style={{ color: 'var(--fo-text-muted)' }}>{props.label}: </span>
       {props.value}
     </div>
   )
@@ -473,7 +473,7 @@ const btn: CSSProperties = {
   padding: '3px 8px',
   border: '1px solid #ccc',
   borderRadius: 4,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   cursor: 'pointer',
 }
 

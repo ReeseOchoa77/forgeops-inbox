@@ -223,7 +223,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
           <h2 style={{ margin: 0, fontSize: 18 }}>
             Calendar{canInspectWorkspace && calendarFor !== 'ME' ? ` — ${calendarTitle}` : ''}
           </h2>
-          <p style={{ margin: '4px 0 0', fontSize: 12, color: '#888' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--fo-text-muted)' }}>
             {canInspectWorkspace && calendarFor !== 'ME'
               ? `Viewing ${calendarTitle}. Task deadlines are user-scoped; Job Bid Due and events remain workspace-wide.`
               : 'My Calendar: your assigned Task due dates, plus workspace events and Bid Due.'}
@@ -241,7 +241,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                 fontSize: 12,
                 border: '1px solid #ddd',
                 borderRadius: 6,
-                background: '#fff',
+                background: 'var(--fo-bg-card)',
                 maxWidth: 220,
               }}
             >
@@ -271,10 +271,10 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: 12, minHeight: 0, flex: 1 }}>
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, background: '#fff', overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid #eee', background: '#fafafa' }}>
+        <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, background: 'var(--fo-bg-card)', overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', borderBottom: '1px solid #eee', background: 'var(--fo-bg-subtle)' }}>
             {WEEKDAYS.map((d) => (
-              <div key={d} style={{ padding: '8px 6px', fontSize: 11, fontWeight: 600, color: '#666', textAlign: 'center' }}>{d}</div>
+              <div key={d} style={{ padding: '8px 6px', fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', textAlign: 'center' }}>{d}</div>
             ))}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', flex: 1, minHeight: 420 }}>
@@ -291,7 +291,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                   onDoubleClick={() => cell.date && openCreateForDay(key)}
                   style={{
                     border: '1px solid #f0f0f0',
-                    background: selected ? '#eef2ff' : cell.inMonth ? '#fff' : '#fafafa',
+                    background: selected ? 'var(--fo-accent-soft)' : cell.inMonth ? '#fff' : 'var(--fo-bg-subtle)',
                     textAlign: 'left',
                     padding: 6,
                     minHeight: 84,
@@ -301,7 +301,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                 >
                   {cell.date && (
                     <>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: '#333', marginBottom: 4 }}>{cell.date.getDate()}</div>
+                      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-primary)', marginBottom: 4 }}>{cell.date.getDate()}</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                         {dayItems.slice(0, 3).map((item) => {
                           const who = showAssigneeOnTasks ? assigneeLabel(item) : null
@@ -329,7 +329,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                           )
                         })}
                         {dayItems.length > 3 && (
-                          <div style={{ fontSize: 10, color: '#888' }}>+{dayItems.length - 3} more</div>
+                          <div style={{ fontSize: 10, color: 'var(--fo-text-muted)' }}>+{dayItems.length - 3} more</div>
                         )}
                       </div>
                     </>
@@ -339,11 +339,11 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
             })}
           </div>
           {loading && (
-            <div style={{ padding: 8, fontSize: 12, color: '#888', borderTop: '1px solid #eee' }}>Loading…</div>
+            <div style={{ padding: 8, fontSize: 12, color: 'var(--fo-text-muted)', borderTop: '1px solid #eee' }}>Loading…</div>
           )}
         </div>
 
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, background: '#fff', padding: 12, overflow: 'auto', minHeight: 0 }}>
+        <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, background: 'var(--fo-bg-card)', padding: 12, overflow: 'auto', minHeight: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
             <h3 style={{ margin: 0, fontSize: 14 }}>{selectedDay ?? 'Select a day'}</h3>
             {!isViewer && selectedDay && (
@@ -400,7 +400,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
           )}
 
           {selectedDay && selectedItems.length === 0 && !creating && !editing && (
-            <p style={{ fontSize: 12, color: '#aaa', margin: 0 }}>No items. Double-click a day or press Add.</p>
+            <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>No items. Double-click a day or press Add.</p>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -417,18 +417,18 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                     opacity: item.kind === 'task' && item.taskStatus === 'DONE' ? 0.7 : 1,
                   }}
                 >
-                  <div style={{ fontSize: 11, color: '#888', marginBottom: 2 }}>
+                  <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginBottom: 2 }}>
                     {item.type}
                     {item.kind === 'task' && item.taskStatus === 'DONE' ? ' · Completed' : ''}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 600 }}>{item.title}</div>
                   {who && item.kind === 'task' && (
-                    <div style={{ fontSize: 11, color: '#666', marginTop: 2 }}>
+                    <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                       {who === 'Unassigned' ? 'Unassigned' : `Assigned to ${who}`}
                     </div>
                   )}
                   {item.description && (
-                    <div style={{ fontSize: 12, color: '#666', marginTop: 4 }}>{item.description}</div>
+                    <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>{item.description}</div>
                   )}
                   {item.linkedJob && (
                     <button
@@ -437,7 +437,7 @@ export function CalendarView({ workspaceId, userRole, currentUserId, onOpenJob }
                       style={{
                         marginTop: 6,
                         border: '1px solid #ddd',
-                        background: '#f8fafc',
+                        background: 'var(--fo-bg-subtle)',
                         borderRadius: 4,
                         fontSize: 11,
                         padding: '2px 6px',

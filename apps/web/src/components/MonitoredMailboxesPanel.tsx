@@ -160,7 +160,7 @@ function ClearEmailsDialog({
     >
       <div
         style={{
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           borderRadius: 8,
           maxWidth: 560,
           width: '100%',
@@ -170,8 +170,8 @@ function ClearEmailsDialog({
           boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
         }}
       >
-        <div style={{ fontSize: 16, fontWeight: 700, color: '#1a1a2e' }}>Clear emails</div>
-        <div style={{ fontSize: 12, color: '#555', marginTop: 4, marginBottom: 14 }}>{email}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--fo-text-brand)' }}>Clear emails</div>
+        <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4, marginBottom: 14 }}>{email}</div>
         <div style={{ display: 'grid', gap: 8 }}>
           {CLEAR_EMAIL_OPTIONS.map((option) => {
             const active = choice === option.mode
@@ -218,11 +218,11 @@ function ClearEmailsDialog({
                   >
                     {option.title}
                   </span>
-                  <span style={{ display: 'block', fontSize: 12, color: '#555', marginTop: 4, lineHeight: 1.45 }}>
+                  <span style={{ display: 'block', fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.45 }}>
                     {option.detail}
                   </span>
                   {active && countLine(option.mode, preview) && (
-                    <span style={{ display: 'block', fontSize: 12, color: '#1a1a2e', marginTop: 6, fontWeight: 600 }}>
+                    <span style={{ display: 'block', fontSize: 12, color: 'var(--fo-text-brand)', marginTop: 6, fontWeight: 600 }}>
                       {countLine(option.mode, preview)}
                     </span>
                   )}
@@ -258,7 +258,7 @@ function ClearEmailsDialog({
                 <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#9b1c1c' }}>
                   Include Bid Candidates
                 </span>
-                <span style={{ display: 'block', fontSize: 12, color: '#555', marginTop: 4, lineHeight: 1.45 }}>
+                <span style={{ display: 'block', fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.45 }}>
                   Also permanently remove all Bid Candidates in this workspace, including
                   candidates with Quotes. Existing Jobs will not be deleted.
                   {preview != null
@@ -569,7 +569,7 @@ export function MonitoredMailboxesPanel({
   if (connections.length === 0) {
     return (
       <div>
-        <p style={{ color: '#aaa', fontSize: 12, margin: '0 0 10px' }}>
+        <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, margin: '0 0 10px' }}>
           No inboxes connected yet.
           {canManage
             ? ' Add a monitored mailbox from a team member to begin authorization.'
@@ -589,7 +589,7 @@ export function MonitoredMailboxesPanel({
   if (visibleConnections.length === 0) {
     return (
       <div>
-        <p style={{ color: '#aaa', fontSize: 12, margin: '0 0 10px' }}>
+        <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, margin: '0 0 10px' }}>
           No monitored mailboxes yet.
           {canManage ? ' Add a mailbox to start monitoring email.' : ''}
         </p>
@@ -628,13 +628,13 @@ export function MonitoredMailboxesPanel({
                 border: '1px solid #eee',
                 borderRadius: 6,
                 padding: '12px 14px',
-                background: '#fafafa',
+                background: 'var(--fo-bg-subtle)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>{c.email}</div>
-                  <div style={{ fontSize: 12, color: '#666', marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     {providerLabel(c.provider)}
                     {isDisconnected ? ' · Disconnected' : ''}
                   </div>
@@ -787,8 +787,8 @@ export function MonitoredMailboxesPanel({
                   }}
                 >
                   <div style={{ minWidth: 220, flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: '#1a1a2e' }}>Clear Emails</div>
-                    <div style={{ fontSize: 12, color: '#555', marginTop: 2, lineHeight: 1.4 }}>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--fo-text-brand)' }}>Clear Emails</div>
+                    <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
                       Choose what to remove for this mailbox.
                     </div>
                   </div>
@@ -812,12 +812,12 @@ export function MonitoredMailboxesPanel({
                       gap: 8,
                       marginBottom: 6,
                       fontSize: 11,
-                      color: '#555',
+                      color: 'var(--fo-text-secondary)',
                     }}
                   >
                     <span>{importProgressLabel(mailboxImport)}</span>
                     {!importProgressIndeterminate(mailboxImport) && (
-                      <span style={{ fontVariantNumeric: 'tabular-nums', color: '#888' }}>
+                      <span style={{ fontVariantNumeric: 'tabular-nums', color: 'var(--fo-text-muted)' }}>
                         {importProgressPercent(mailboxImport)}%
                       </span>
                     )}
@@ -861,7 +861,7 @@ export function MonitoredMailboxesPanel({
                 }}
               >
                 <div>
-                  <div style={{ color: '#888', fontSize: 10 }}>Authorization</div>
+                  <div style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Authorization</div>
                   <span
                     style={{
                       display: 'inline-block',
@@ -881,31 +881,31 @@ export function MonitoredMailboxesPanel({
                   </span>
                 </div>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10 }}>Sending</div>
+                  <div style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Sending</div>
                   <div style={{ marginTop: 2 }}>
                     {c.capabilities.emailSending ? 'Available' : 'Unavailable'}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10 }}>Attachments</div>
+                  <div style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Attachments</div>
                   <div style={{ marginTop: 2 }}>
                     {c.capabilities.attachmentIngestion ? 'Available' : 'Unavailable'}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10 }}>Native Listener</div>
+                  <div style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Native Listener</div>
                   <div style={{ marginTop: 2, fontWeight: 600 }}>
                     {c.nativeListeningEnabled ? 'ON' : 'OFF'}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10 }}>Processing</div>
+                  <div style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Processing</div>
                   <div style={{ marginTop: 2, fontWeight: 600 }}>
                     {processingLabel(c.ingestionSource)}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10 }}>Last Activity</div>
+                  <div style={{ color: 'var(--fo-text-muted)', fontSize: 10 }}>Last Activity</div>
                   <div style={{ marginTop: 2 }}>{formatDateTime(lastActivity)}</div>
                 </div>
                 {c.lastSyncError && (
@@ -1054,13 +1054,13 @@ export function MonitoredMailboxesPanel({
                       }}
                     />
                   </label>
-                  <p style={{ fontSize: 11, color: '#666', margin: 0, lineHeight: 1.4 }}>
+                  <p style={{ fontSize: 11, color: 'var(--fo-text-secondary)', margin: 0, lineHeight: 1.4 }}>
                     {settings.providerSupportsDeleteFromProvider
                       ? 'When enabled, deleting an email in ForgeOps also deletes it from the connected email account. Default is off.'
                       : 'Provider deletion is only supported for Outlook mailboxes.'}
                   </p>
                 </div>
-                <p style={{ fontSize: 11, color: '#666', margin: 0, lineHeight: 1.4 }}>
+                <p style={{ fontSize: 11, color: 'var(--fo-text-secondary)', margin: 0, lineHeight: 1.4 }}>
                   Authorizing the mailbox does not turn the native listener on. Use Start
                   Listening only after switching processing to NATIVE.
                 </p>
@@ -1101,7 +1101,7 @@ export function MonitoredMailboxesPanel({
           >
             <h3 style={{ margin: '0 0 12px', fontSize: 15 }}>Import Previous Emails</h3>
             <>
-              <p style={{ fontSize: 12, color: '#666', marginTop: 0 }}>
+              <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
                 Runs in the background. Progress appears on the mailbox card. Does not enable
                 the native listener.
               </p>
@@ -1156,7 +1156,7 @@ export function MonitoredMailboxesPanel({
                     onChange={(e) => setImportSinceDate(e.target.value)}
                     style={{ display: 'block', marginTop: 6, width: '100%', padding: '6px 8px' }}
                   />
-                  <span style={{ fontSize: 11, color: '#888', display: 'block', marginTop: 6 }}>
+                  <span style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block', marginTop: 6 }}>
                     Imports all available inbox emails on or after this date. Large imports run
                     in batches in the background and may take several minutes.
                   </span>
@@ -1165,7 +1165,7 @@ export function MonitoredMailboxesPanel({
               {importOpenFor &&
                 importsByConnection[importOpenFor] &&
                 isImportInProgress(importsByConnection[importOpenFor].status) && (
-                  <p style={{ fontSize: 12, color: '#666' }}>
+                  <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)' }}>
                     An import is already running for this mailbox — check the progress bar on
                     the card.
                   </p>

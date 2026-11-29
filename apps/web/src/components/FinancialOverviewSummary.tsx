@@ -24,7 +24,7 @@ function Row({
         gap: 12,
         fontSize: emphasize ? 13 : 12,
         fontWeight: emphasize ? 600 : 400,
-        color: muted || unknown ? '#9ca3af' : '#374151',
+        color: muted || unknown ? 'var(--fo-text-muted)' : 'var(--fo-text-primary)',
         fontStyle: unknown ? 'italic' : undefined,
         lineHeight: 1.55,
       }}
@@ -32,7 +32,7 @@ function Row({
       <span>
         {label}
         {incomplete ? (
-          <span style={{ fontWeight: 400, fontStyle: 'italic', color: '#9ca3af' }}> (incomplete)</span>
+          <span style={{ fontWeight: 400, fontStyle: 'italic', color: 'var(--fo-text-muted)' }}> (incomplete)</span>
         ) : null}
       </span>
       <span style={{ fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}>{value}</span>
@@ -55,11 +55,11 @@ export function FinancialOverviewSummary({
 }) {
   if (!snapshot) {
     return (
-      <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Financial
         </div>
-        <div style={{ fontSize: 13, color: '#888', marginTop: 8 }}>Financial baselines not loaded.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)', marginTop: 8 }}>Financial baselines not loaded.</div>
       </div>
     )
   }
@@ -67,9 +67,9 @@ export function FinancialOverviewSummary({
   const rows = buildFinancialOverviewRows(snapshot)
 
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Financial
         </div>
         <span style={{ flex: 1 }} />
@@ -77,7 +77,7 @@ export function FinancialOverviewSummary({
           <button
             type="button"
             onClick={onViewChanges}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
           >
             Changes
           </button>
@@ -86,7 +86,7 @@ export function FinancialOverviewSummary({
           <button
             type="button"
             onClick={onViewProcurement}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
           >
             Procurement
           </button>
@@ -95,7 +95,7 @@ export function FinancialOverviewSummary({
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 14 }}>
         <section>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#6b7280', marginBottom: 4 }}>Contract</div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Contract</div>
           {rows.contract.map((r) => (
             <Row key={r.label} {...r} />
           ))}
@@ -106,7 +106,7 @@ export function FinancialOverviewSummary({
         </section>
 
         <section>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#6b7280', marginBottom: 4 }}>Estimate</div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Estimate</div>
           {rows.estimate.map((r) => (
             <Row key={r.label} {...r} />
           ))}
@@ -116,14 +116,14 @@ export function FinancialOverviewSummary({
         </section>
 
         <section>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#6b7280', marginBottom: 4 }}>Commitments</div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Commitments</div>
           {rows.commitments.map((r) => (
             <Row key={r.label} {...r} />
           ))}
           {rows.fabricationHours != null && (
-            <div style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
               Estimated fabrication hours: {rows.fabricationHours}
-              <span style={{ fontStyle: 'italic', color: '#9ca3af' }}> (operational — no labor rate)</span>
+              <span style={{ fontStyle: 'italic', color: 'var(--fo-text-muted)' }}> (operational — no labor rate)</span>
             </div>
           )}
         </section>

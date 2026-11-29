@@ -54,7 +54,7 @@ export function JobCrmModal({ title, open, onClose, children, footer, wide }: Pr
         style={{
           width: '100%',
           maxWidth: wide ? 640 : 480,
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           borderRadius: 10,
           border: '1px solid #e5e7eb',
           boxShadow: '0 16px 48px rgba(0,0,0,0.18)',
@@ -72,7 +72,7 @@ export function JobCrmModal({ title, open, onClose, children, footer, wide }: Pr
             gap: 8,
           }}
         >
-          <div style={{ fontSize: 15, fontWeight: 650, color: '#1a1a2e', flex: 1 }}>{title}</div>
+          <div style={{ fontSize: 15, fontWeight: 650, color: 'var(--fo-text-brand)', flex: 1 }}>{title}</div>
           <button
             type="button"
             onClick={onClose}
@@ -83,7 +83,7 @@ export function JobCrmModal({ title, open, onClose, children, footer, wide }: Pr
               fontSize: 18,
               lineHeight: 1,
               cursor: 'pointer',
-              color: '#6b7280',
+              color: 'var(--fo-text-secondary)',
               padding: 4,
             }}
           >
@@ -122,12 +122,12 @@ export function JobCrmField({
 }) {
   return (
     <div style={{ marginBottom: 12 }}>
-      <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>
+      <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>
         {label}
         {required ? <span style={{ color: '#b91c1c' }}> *</span> : null}
       </label>
       {children}
-      {hint && <div style={{ fontSize: 11, color: '#6b7280', marginTop: 4, lineHeight: 1.4 }}>{hint}</div>}
+      {hint && <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4, lineHeight: 1.4 }}>{hint}</div>}
     </div>
   )
 }
@@ -138,7 +138,7 @@ export const jobCrmInputStyle: CSSProperties = {
   border: '1px solid #d0d5dd',
   borderRadius: 6,
   fontSize: 13,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
 }
 
 export function JobCrmPrimaryButton({
@@ -190,8 +190,8 @@ export function JobCrmSecondaryButton({
       disabled={disabled}
       style={{
         padding: '8px 14px',
-        background: '#fff',
-        color: '#374151',
+        background: 'var(--fo-bg-card)',
+        color: 'var(--fo-text-primary)',
         border: '1px solid #d0d5dd',
         borderRadius: 6,
         fontSize: 13,
@@ -254,12 +254,12 @@ export function JobConfirmDialog({
         </>
       }
     >
-      <p style={{ margin: 0, fontSize: 13, color: '#374151', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
+      <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-primary)', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
         {message}
       </p>
       {confirmPhrase ? (
         <div style={{ marginTop: 14 }}>
-          <label style={{ fontSize: 12, fontWeight: 500, color: '#374151', display: 'block', marginBottom: 4 }}>
+          <label style={{ fontSize: 12, fontWeight: 500, color: 'var(--fo-text-primary)', display: 'block', marginBottom: 4 }}>
             {confirmPhraseHint ?? `Type ${confirmPhrase} to confirm`}
           </label>
           <input

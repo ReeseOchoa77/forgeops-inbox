@@ -167,7 +167,7 @@ export function PlatformAdminView() {
     }
   }
 
-  if (loading) return <p style={{ color: '#888', padding: 8 }}>Loading admin data...</p>
+  if (loading) return <p style={{ color: 'var(--fo-text-muted)', padding: 8 }}>Loading admin data...</p>
 
   const detailWsName = (wsId: string) =>
     workspaces.find((w) => w.id === wsId)?.name ?? 'Workspace'
@@ -175,7 +175,7 @@ export function PlatformAdminView() {
   return (
     <div>
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Platform Admin</h2>
-      <p style={{ fontSize: 13, color: '#888', margin: '0 0 16px' }}>
+      <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: '0 0 16px' }}>
         Manage workspaces and members. Connections match Workspace → Monitored Mailboxes
         (disconnected mailboxes are excluded). Message totals update after Clear Inbox / sync.
         Ingest Mailbox lets you authorize a different Outlook mailbox than your ForgeOps login —
@@ -208,7 +208,7 @@ export function PlatformAdminView() {
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'flex-end' }}>
         <div>
-          <label style={{ fontSize: 11, color: '#888', display: 'block' }}>Name</label>
+          <label style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block' }}>Name</label>
           <input
             value={newWsName}
             onChange={(e) => setNewWsName(e.target.value)}
@@ -223,7 +223,7 @@ export function PlatformAdminView() {
           />
         </div>
         <div>
-          <label style={{ fontSize: 11, color: '#888', display: 'block' }}>Slug</label>
+          <label style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block' }}>Slug</label>
           <input
             value={newWsSlug}
             onChange={(e) => setNewWsSlug(e.target.value)}
@@ -256,13 +256,13 @@ export function PlatformAdminView() {
         }}
       >
         <h3 style={{ fontSize: 14, margin: '0 0 8px' }}>Ingest Mailbox</h3>
-        <p style={{ fontSize: 12, color: '#888', margin: '0 0 10px' }}>
+        <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: '0 0 10px' }}>
           Register an Outlook mailbox on a workspace, then complete Microsoft authorization.
           Sign in as an account that has Full Access / shared mailbox rights to the target.
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div>
-            <label style={{ fontSize: 11, color: '#888', display: 'block' }}>Workspace</label>
+            <label style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block' }}>Workspace</label>
             <select
               value={ingestWorkspaceId}
               onChange={(e) => setIngestWorkspaceId(e.target.value)}
@@ -283,7 +283,7 @@ export function PlatformAdminView() {
             </select>
           </div>
           <div>
-            <label style={{ fontSize: 11, color: '#888', display: 'block' }}>
+            <label style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block' }}>
               Mailbox email
             </label>
             <input
@@ -300,7 +300,7 @@ export function PlatformAdminView() {
             />
           </div>
           <div>
-            <label style={{ fontSize: 11, color: '#888', display: 'block' }}>Provider</label>
+            <label style={{ fontSize: 11, color: 'var(--fo-text-muted)', display: 'block' }}>Provider</label>
             <input
               value="Outlook"
               disabled
@@ -327,7 +327,7 @@ export function PlatformAdminView() {
 
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
         <thead>
-          <tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
+          <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left' }}>
             <th style={{ padding: '8px 12px' }}>Workspace</th>
             <th style={{ padding: '8px 12px' }}>Slug</th>
             <th style={{ padding: '8px 12px' }}>Members</th>
@@ -344,7 +344,7 @@ export function PlatformAdminView() {
               <td
                 style={{
                   padding: '7px 12px',
-                  color: '#888',
+                  color: 'var(--fo-text-muted)',
                   fontFamily: 'monospace',
                   fontSize: 12,
                 }}
@@ -383,7 +383,7 @@ export function PlatformAdminView() {
                 </button>
               </td>
               <td style={{ padding: '7px 12px' }}>{w.counts.messages.toLocaleString()}</td>
-              <td style={{ padding: '7px 12px', color: '#999', fontSize: 12 }}>
+              <td style={{ padding: '7px 12px', color: 'var(--fo-text-muted)', fontSize: 12 }}>
                 {formatDate(w.createdAt)}
               </td>
               <td style={{ padding: '7px 12px' }}>
@@ -401,7 +401,7 @@ export function PlatformAdminView() {
       </table>
 
       {detailLoading && (
-        <p style={{ color: '#888', fontSize: 12, marginTop: 12 }}>Loading details…</p>
+        <p style={{ color: 'var(--fo-text-muted)', fontSize: 12, marginTop: 12 }}>Loading details…</p>
       )}
 
       {members && (
@@ -432,10 +432,10 @@ export function PlatformAdminView() {
               {members.list.map((m) => (
                 <tr key={m.membershipId} style={{ borderBottom: '1px solid #f5f5f5' }}>
                   <td style={{ padding: '5px 8px' }}>{m.email}</td>
-                  <td style={{ padding: '5px 8px', color: '#888' }}>{m.name ?? '—'}</td>
+                  <td style={{ padding: '5px 8px', color: 'var(--fo-text-muted)' }}>{m.name ?? '—'}</td>
                   <td style={{ padding: '5px 8px' }}>{m.role}</td>
                   <td style={{ padding: '5px 8px' }}>{m.isPlatformAdmin ? 'Yes' : '—'}</td>
-                  <td style={{ padding: '5px 8px', color: '#999' }}>
+                  <td style={{ padding: '5px 8px', color: 'var(--fo-text-muted)' }}>
                     {formatDate(m.lastLoginAt)}
                   </td>
                 </tr>
@@ -460,7 +460,7 @@ export function PlatformAdminView() {
             </button>
           </div>
           {connections.list.length === 0 ? (
-            <p style={{ fontSize: 12, color: '#888', margin: 0 }}>
+            <p style={{ fontSize: 12, color: 'var(--fo-text-muted)', margin: 0 }}>
               No monitored mailboxes for this workspace.
             </p>
           ) : (
@@ -490,7 +490,7 @@ export function PlatformAdminView() {
                     <td style={{ padding: '5px 8px' }}>
                       {c.counts.messages.toLocaleString()}
                     </td>
-                    <td style={{ padding: '5px 8px', color: '#999' }}>
+                    <td style={{ padding: '5px 8px', color: 'var(--fo-text-muted)' }}>
                       {formatDate(c.lastSyncedAt)}
                     </td>
                     <td style={{ padding: '5px 8px' }}>
@@ -511,7 +511,7 @@ export function PlatformAdminView() {
               </tbody>
             </table>
           )}
-          <p style={{ fontSize: 11, color: '#999', margin: '10px 0 0' }}>
+          <p style={{ fontSize: 11, color: 'var(--fo-text-muted)', margin: '10px 0 0' }}>
             Workspace message total:{' '}
             {connections.list
               .reduce((sum, c) => sum + c.counts.messages, 0)

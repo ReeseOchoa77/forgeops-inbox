@@ -94,7 +94,7 @@ export function SearchableFilterSelect({
           ...triggerStyle,
           maxWidth,
           border: isActive ? '1px solid #1a1a2e' : '1px solid #ddd',
-          background: isActive ? '#f3f4f6' : '#fff',
+          background: isActive ? 'var(--fo-bg-muted)' : '#fff',
           fontWeight: isActive ? 600 : 500,
         }}
       >
@@ -149,7 +149,7 @@ export function SearchableFilterSelect({
                 style={{
                   padding: '12px 10px',
                   fontSize: 12,
-                  color: '#6b7280',
+                  color: 'var(--fo-text-secondary)',
                   textAlign: 'center',
                 }}
               >
@@ -184,7 +184,7 @@ const triggerStyle: CSSProperties = {
   padding: '6px 10px',
   fontSize: 12,
   borderRadius: 6,
-  color: '#374151',
+  color: 'var(--fo-text-primary)',
   cursor: 'pointer',
   height: 32,
   boxSizing: 'border-box',
@@ -196,7 +196,7 @@ const menuStyle: CSSProperties = {
   left: 0,
   zIndex: 50,
   marginTop: 4,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   border: '1px solid #ddd',
   borderRadius: 6,
   boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
@@ -226,8 +226,8 @@ function optionStyle(selected: boolean): CSSProperties {
     fontSize: 12,
     border: 'none',
     borderBottom: '1px solid #f5f5f5',
-    background: selected ? '#eef2ff' : '#fff',
-    color: '#111827',
+    background: selected ? 'var(--fo-accent-soft)' : '#fff',
+    color: 'var(--fo-text-primary)',
     cursor: 'pointer',
     fontWeight: selected ? 600 : 400,
   }

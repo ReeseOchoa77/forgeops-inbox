@@ -22,7 +22,7 @@ export function IntelligencePipelineView({
   edges: PipelineEdgeDto[]
 }) {
   if (!nodes.length) {
-    return <div style={{ color: '#9ca3af', fontSize: 13 }}>No pipeline metadata.</div>
+    return <div style={{ color: 'var(--fo-text-muted)', fontSize: 13 }}>No pipeline metadata.</div>
   }
 
   const children = new Map<string, PipelineEdgeDto[]>()
@@ -59,18 +59,18 @@ export function IntelligencePipelineView({
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '2px 0' }}>
               <div style={{ width: 2, height: 14, background: '#d1d5db' }} />
               {row.edgeLabel ? (
-                <span style={{ fontSize: 11, color: '#6b7280', margin: '2px 0' }}>{row.edgeLabel}</span>
+                <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)', margin: '2px 0' }}>{row.edgeLabel}</span>
               ) : null}
               <div style={{ width: 2, height: 14, background: '#d1d5db' }} />
             </div>
           )}
           <div style={nodeCard(row.node.kind)}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.4, color: '#6b7280', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.4, color: 'var(--fo-text-secondary)', textTransform: 'uppercase' }}>
               {row.node.kind}
             </div>
-            <div style={{ fontSize: 14, fontWeight: 650, color: '#111827', marginTop: 2 }}>{row.node.label}</div>
+            <div style={{ fontSize: 14, fontWeight: 650, color: 'var(--fo-text-primary)', marginTop: 2 }}>{row.node.label}</div>
             {row.node.description ? (
-              <div style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>{row.node.description}</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>{row.node.description}</div>
             ) : null}
           </div>
         </div>
@@ -89,7 +89,7 @@ function nodeCard(kind: string): CSSProperties {
           ? '#fef3c7'
           : kind === 'PERSISTENCE'
             ? '#f3e8ff'
-            : '#f9fafb'
+            : 'var(--fo-bg-subtle)'
   return {
     border: '1px solid #e5e7eb',
     borderRadius: 8,

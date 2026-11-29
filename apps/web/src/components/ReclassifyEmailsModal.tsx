@@ -290,7 +290,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
-          background: '#fff',
+          background: 'var(--fo-bg-card)',
           borderRadius: 10,
           width: 'min(920px, 100%)',
           padding: 20,
@@ -300,7 +300,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
           <div>
             <h2 style={{ margin: 0, fontSize: 18 }}>Reclassify Emails</h2>
-            <div style={{ fontSize: 13, color: '#555', marginTop: 4 }}>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
               {connection.email} · {connection.provider} · {connection.ingestionSource} ·{' '}
               {connection.status}
             </div>
@@ -310,7 +310,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
           </button>
         </div>
 
-        <p style={{ fontSize: 12, color: '#666', marginTop: 0 }}>
+        <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 0 }}>
           Uses the canonical classification queue. Does not re-import or delete mail. Protected
           USER_ASSIGNED / VERIFIED_PROJECT_FOLDER Jobs are preserved. Preview does not enqueue.
         </p>
@@ -450,7 +450,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                           padding: '2px 6px',
                           border: '1px solid #ddd',
                           borderRadius: 8,
-                          background: '#fafafa',
+                          background: 'var(--fo-bg-subtle)',
                           cursor: 'pointer',
                         }}
                       >
@@ -470,7 +470,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                     style={{ display: 'block', width: '100%', marginTop: 4, boxSizing: 'border-box' }}
                   />
                   {filters.jobId && (
-                    <div style={{ fontSize: 11, color: '#555', marginTop: 4 }}>
+                    <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                       Selected job id: {filters.jobId}
                     </div>
                   )}
@@ -593,7 +593,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                 />
                 <span>
                   <strong>Remove old tasks; do not regenerate</strong> (default)
-                  <div style={{ color: '#666', marginTop: 2 }}>
+                  <div style={{ color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     Classifier-generated tasks for matching emails are removed after successful
                     reclassification. No replacement tasks are created.
                   </div>
@@ -608,7 +608,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
                 />
                 <span>
                   <strong>Remove old tasks and regenerate</strong>
-                  <div style={{ color: '#666', marginTop: 2 }}>
+                  <div style={{ color: 'var(--fo-text-secondary)', marginTop: 2 }}>
                     After successful reclassification, run canonical task extraction and replace the
                     previous classifier-generated task set. Manual tasks are preserved.
                   </div>
@@ -629,11 +629,11 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
             <div style={{ fontWeight: 600, marginBottom: 6 }}>
               Matching emails: {preview.totalMatched}
             </div>
-            <div style={{ fontSize: 12, color: '#555', marginBottom: 4 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>
               Existing classifier-generated tasks that will be removed:{' '}
               {preview.classifierTasksToRemove}
             </div>
-            <div style={{ fontSize: 12, color: '#555', marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
               Task behavior:{' '}
               {preview.taskMode === 'REGENERATE'
                 ? 'Remove and regenerate tasks'
@@ -649,7 +649,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
             <div style={{ maxHeight: 220, overflow: 'auto', border: '1px solid #eee', borderRadius: 6 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
                 <thead>
-                  <tr style={{ background: '#fafafa', textAlign: 'left' }}>
+                  <tr style={{ background: 'var(--fo-bg-subtle)', textAlign: 'left' }}>
                     <th style={{ padding: 6 }} />
                     <th style={{ padding: 6 }}>Date</th>
                     <th style={{ padding: 6 }}>Sender</th>
@@ -714,7 +714,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
             <div style={{ fontWeight: 600, marginBottom: 6 }}>
               Reclassify {matchCount} emails from {connection.email}?
             </div>
-            <div style={{ fontSize: 12, color: '#555', marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
               Existing classifier-generated tasks associated with these emails will be removed
               {preview ? ` (${preview.classifierTasksToRemove} currently matched)` : ''}.
               Manual tasks are not deleted. Provider mail is not deleted or re-imported. Protected
@@ -754,7 +754,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
               Matched {run.totalMatched} · Queued {run.queued} · Completed {run.completed} · Failed{' '}
               {run.failed} · Skipped {run.skipped} · ~{pct}%
             </div>
-            <div style={{ fontSize: 12, color: '#555', marginBottom: 8 }}>
+            <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
               Task mode: {run.taskMode ?? taskMode}
               {' · '}
               Tasks removed {run.tasksRemoved ?? 0}
@@ -766,7 +766,7 @@ export function ReclassifyEmailsModal({ workspaceId, connection, onClose }: Prop
             <div
               style={{
                 height: 8,
-                background: '#eee',
+                background: 'var(--fo-border-subtle)',
                 borderRadius: 4,
                 overflow: 'hidden',
                 marginBottom: 10,

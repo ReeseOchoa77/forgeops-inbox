@@ -23,7 +23,7 @@ export function jobTabShouldShowLoadError(
 
 export function JobTabLoading({ label }: { label: string }): ReactNode {
   return (
-    <div style={{ padding: 24, textAlign: 'center', color: '#888', fontSize: 13 }}>
+    <div style={{ padding: 24, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>
       {label}
     </div>
   )
@@ -57,8 +57,8 @@ export function JobTabLoadError({
           padding: '8px 14px',
           borderRadius: 6,
           border: '1px solid #d1d5db',
-          background: '#fff',
-          color: '#111827',
+          background: 'var(--fo-bg-card)',
+          color: 'var(--fo-text-primary)',
           cursor: 'pointer',
         }}
       >

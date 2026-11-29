@@ -126,7 +126,7 @@ export function RecipientField({
 
   return (
     <div style={{ marginBottom: 10 }} ref={wrapRef}>
-      <label style={{ fontSize: 12, color: '#888', display: 'block', marginBottom: 4 }}>{label}</label>
+      <label style={{ fontSize: 12, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>{label}</label>
       <div style={{
         display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center',
         border: '1px solid #ddd', borderRadius: 6, padding: '6px 8px', background: disabled ? '#f7f7f7' : '#fff',
@@ -135,7 +135,7 @@ export function RecipientField({
         {emails.map((email, i) => (
           <span key={`${email}-${i}`} style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
-            background: '#eef2ff', color: '#334', borderRadius: 999,
+            background: 'var(--fo-accent-soft)', color: '#334', borderRadius: 999,
             padding: '3px 8px', fontSize: 12, fontWeight: 500,
           }}>
             {email}
@@ -167,7 +167,7 @@ export function RecipientField({
         {open && suggestions.length > 0 && (
           <div style={{
             position: 'absolute', left: 0, right: 0, top: '100%', marginTop: 4, zIndex: 20,
-            background: '#fff', border: '1px solid #e5e5e5', borderRadius: 8,
+            background: 'var(--fo-bg-card)', border: '1px solid #e5e5e5', borderRadius: 8,
             boxShadow: '0 8px 24px rgba(0,0,0,0.12)', maxHeight: 220, overflowY: 'auto',
           }}>
             {suggestions.map((s, i) => (
@@ -181,7 +181,7 @@ export function RecipientField({
                   background: i === activeIndex ? '#f3f6ff' : '#fff', fontSize: 13,
                 }}
               >
-                <div style={{ fontWeight: 600, color: '#222' }}>{s.name || s.email}</div>
+                <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{s.name || s.email}</div>
                 <div style={{ fontSize: 12, color: '#777' }}>
                   {s.email}{s.organization ? ` · ${s.organization}` : ''}
                 </div>

@@ -108,14 +108,14 @@ export function JobMatcherEvalRestorePanel(props: {
         padding: '10px 12px',
         border: '1px solid #e5e7eb',
         borderRadius: 8,
-        background: '#fff',
+        background: 'var(--fo-bg-card)',
         fontSize: 12,
       }}
     >
       <div style={{ fontWeight: 650, marginBottom: 4 }}>
         Restore original evaluation data
       </div>
-      <div style={{ color: '#6b7280', marginBottom: 8 }}>
+      <div style={{ color: 'var(--fo-text-secondary)', marginBottom: 8 }}>
         Reverse historical database correction overlays (ACTIVE → REVERSED). Does
         not clear temporary Mark Correct overrides, rewrite evaluation snapshots,
         or change production Job assignments. Admin only.
@@ -187,7 +187,7 @@ export function JobMatcherEvalRestorePanel(props: {
               display: 'flex',
               flexWrap: 'wrap',
               gap: '6px 14px',
-              color: '#4b5563',
+              color: 'var(--fo-text-secondary)',
               marginBottom: 8,
             }}
           >
@@ -225,7 +225,7 @@ export function JobMatcherEvalRestorePanel(props: {
                 </tbody>
               </table>
               {preview.truncated ? (
-                <div style={{ color: '#6b7280', marginTop: 4 }}>
+                <div style={{ color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                   Showing first {preview.items.length} of {preview.activeCount}{' '}
                   ACTIVE rows.
                 </div>
@@ -290,7 +290,7 @@ const btn: CSSProperties = {
   padding: '4px 10px',
   border: '1px solid #d1d5db',
   borderRadius: 6,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   fontSize: 12,
   cursor: 'pointer',
 }
@@ -299,7 +299,7 @@ const th: CSSProperties = {
   textAlign: 'left',
   padding: '3px 6px',
   borderBottom: '1px solid #e5e7eb',
-  color: '#6b7280',
+  color: 'var(--fo-text-secondary)',
   fontWeight: 650,
 }
 

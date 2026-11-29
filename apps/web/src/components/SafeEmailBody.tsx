@@ -16,7 +16,7 @@ export function SafeEmailBody({
   const hasHtml = Boolean(bodyHtml)
 
   if (!bodyHtml && !bodyText) {
-    return <div style={{ color: '#aaa', fontSize: 13, padding: '8px 0' }}>(empty body)</div>
+    return <div style={{ color: 'var(--fo-text-muted)', fontSize: 13, padding: '8px 0' }}>(empty body)</div>
   }
 
   return (
@@ -30,7 +30,7 @@ export function SafeEmailBody({
               background: 'none',
               border: 'none',
               fontSize: 11,
-              color: '#888',
+              color: 'var(--fo-text-muted)',
               cursor: 'pointer',
               textDecoration: 'underline',
             }}
@@ -40,15 +40,19 @@ export function SafeEmailBody({
         </div>
       )}
       {showHtml && bodyHtml ? (
-        <div
-          className="email-html-body"
-          style={htmlBodyStyle}
-          dangerouslySetInnerHTML={{
-            __html: DOMPurify.sanitize(bodyHtml, { ADD_ATTR: ['target'] }),
-          }}
-        />
+        <div className="email-content-surface">
+          <div
+            className="email-html-body"
+            style={htmlBodyStyle}
+            dangerouslySetInnerHTML={{
+              __html: DOMPurify.sanitize(bodyHtml, { ADD_ATTR: ['target'] }),
+            }}
+          />
+        </div>
       ) : (
-        <div style={textBodyStyle}>{bodyText}</div>
+        <div className="email-content-surface">
+          <div style={textBodyStyle}>{bodyText}</div>
+        </div>
       )}
     </div>
   )

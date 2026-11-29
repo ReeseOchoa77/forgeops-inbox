@@ -260,7 +260,7 @@ export function areMetricSetsComparable(
 export function deltaToneColor(tone: MetricDeltaTone): string {
   if (tone === 'improve') return '#166534'
   if (tone === 'regress') return '#991b1b'
-  return '#6b7280'
+  return 'var(--fo-text-secondary)'
 }
 
 export function deltaArrow(_tone: MetricDeltaTone, delta: number | null): string {

@@ -40,7 +40,7 @@ const idleEditableStyle: CSSProperties = {
 const hoverHintStyle: CSSProperties = {
   ...idleEditableStyle,
   borderColor: '#dbe3f0',
-  background: '#f8fafc',
+  background: 'var(--fo-bg-subtle)',
 }
 
 const inputStyle: CSSProperties = {
@@ -50,7 +50,7 @@ const inputStyle: CSSProperties = {
   border: '1px solid #93c5fd',
   borderRadius: 4,
   font: 'inherit',
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   outline: 'none',
   boxShadow: '0 0 0 2px rgba(59, 130, 246, 0.15)',
 }
@@ -126,7 +126,7 @@ export function JobsInlineFieldCell({
           />
         )}
         {saving ? (
-          <div style={{ fontSize: 10, color: '#6b7280', marginTop: 2 }}>Saving…</div>
+          <div style={{ fontSize: 10, color: 'var(--fo-text-secondary)', marginTop: 2 }}>Saving…</div>
         ) : null}
         {error ? (
           <div role="alert" style={{ fontSize: 11, color: '#dc2626', marginTop: 2 }}>{error}</div>
@@ -156,7 +156,7 @@ export function JobsInlineFieldCell({
         ...hoverHintStyle,
         fontFamily: mono ? 'monospace' : undefined,
         fontSize: mono ? 12 : undefined,
-        color: display === '—' ? '#9ca3af' : 'inherit',
+        color: display === '—' ? 'var(--fo-text-muted)' : 'inherit',
       }}
       title="Click to edit"
     >

@@ -77,7 +77,7 @@ export function CustomerDetailView({
   }
 
   if (loading && !data) {
-    return <div style={{ color: '#6b7280', fontSize: 13, padding: 12 }}>Loading customer…</div>
+    return <div style={{ color: 'var(--fo-text-secondary)', fontSize: 13, padding: 12 }}>Loading customer…</div>
   }
   if (!data) {
     return (
@@ -94,7 +94,7 @@ export function CustomerDetailView({
     <div>
       <button type="button" onClick={onBack} style={linkBtn}>← Customers</button>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: 10, marginBottom: 16 }}>
-        <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#111827' }}>{c.name}</h2>
+        <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--fo-text-primary)' }}>{c.name}</h2>
         {canEdit && !editing && (
           <button type="button" onClick={() => setEditing(true)} style={secondaryBtn}>Edit</button>
         )}
@@ -261,7 +261,7 @@ export function CustomerDetailView({
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section style={{ marginBottom: 22 }}>
-      <h3 style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 650, color: '#111827' }}>{title}</h3>
+      <h3 style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 650, color: 'var(--fo-text-primary)' }}>{title}</h3>
       {children}
     </section>
   )
@@ -269,7 +269,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function Labeled({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label style={{ display: 'block', fontSize: 12, color: '#374151' }}>
+    <label style={{ display: 'block', fontSize: 12, color: 'var(--fo-text-primary)' }}>
       <div style={{ marginBottom: 4 }}>{label}</div>
       {children}
     </label>
@@ -279,14 +279,14 @@ function Labeled({ label, children }: { label: string; children: ReactNode }) {
 function KV({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: 'flex', gap: 12 }}>
-      <span style={{ width: 110, color: '#6b7280' }}>{label}</span>
-      <span style={{ color: '#111827', whiteSpace: 'pre-wrap' }}>{value}</span>
+      <span style={{ width: 110, color: 'var(--fo-text-secondary)' }}>{label}</span>
+      <span style={{ color: 'var(--fo-text-primary)', whiteSpace: 'pre-wrap' }}>{value}</span>
     </div>
   )
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <div style={{ fontSize: 13, color: '#9ca3af' }}>{children}</div>
+  return <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>{children}</div>
 }
 
 function formatUtcDate(iso: string | null): string {
@@ -313,7 +313,7 @@ const secondaryBtn: CSSProperties = {
   padding: '6px 12px',
   border: '1px solid #d0d5dd',
   borderRadius: 6,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   fontSize: 12,
   fontWeight: 600,
   cursor: 'pointer',
@@ -336,7 +336,7 @@ const tableStyle: CSSProperties = {
   width: '100%',
   borderCollapse: 'collapse',
   fontSize: 13,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   border: '1px solid #e5e7eb',
   borderRadius: 8,
   overflow: 'hidden',
@@ -344,14 +344,14 @@ const tableStyle: CSSProperties = {
 const th: CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
-  background: '#f9fafb',
+  background: 'var(--fo-bg-subtle)',
   borderBottom: '1px solid #e5e7eb',
-  color: '#6b7280',
+  color: 'var(--fo-text-secondary)',
   fontWeight: 600,
   fontSize: 12,
 }
 const td: CSSProperties = {
   padding: '8px 10px',
   borderBottom: '1px solid #f3f4f6',
-  color: '#111827',
+  color: 'var(--fo-text-primary)',
 }

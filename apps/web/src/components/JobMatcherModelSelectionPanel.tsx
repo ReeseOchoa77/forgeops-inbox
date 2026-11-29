@@ -127,7 +127,7 @@ export function JobMatcherModelSelectionPanel({
         border: '1px solid #e5e7eb',
         borderRadius: 8,
         padding: '10px 12px',
-        background: '#fff',
+        background: 'var(--fo-bg-card)',
         display: 'flex',
         flexDirection: 'column',
         gap: 8,
@@ -197,7 +197,7 @@ export function JobMatcherModelSelectionPanel({
           Select at least two models to run a comparison.
         </div>
       ) : (
-        <div style={{ fontSize: 11, color: '#6b7280' }}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
           Production remains {production}. Experimental models never change
           production assignment.
         </div>
@@ -227,8 +227,8 @@ function ModeChip({
       onClick={onClick}
       style={{
         ...chipStyle,
-        background: active ? '#111827' : '#fff',
-        color: active ? '#fff' : '#111827',
+        background: active ? 'var(--fo-text-primary)' : '#fff',
+        color: active ? '#fff' : 'var(--fo-text-primary)',
         opacity: disabled ? 0.5 : 1,
       }}
     >
@@ -256,8 +256,8 @@ function SingleCard({
       onClick={onSelect}
       style={{
         ...cardStyle,
-        borderColor: selected ? '#111827' : '#e5e7eb',
-        background: selected ? '#f9fafb' : '#fff',
+        borderColor: selected ? 'var(--fo-text-primary)' : 'var(--fo-border)',
+        background: selected ? 'var(--fo-bg-subtle)' : '#fff',
         textAlign: 'left',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
@@ -298,8 +298,8 @@ function CompareCard({
       data-testid={`job-matcher-model-compare-${entry.id}`}
       style={{
         ...cardStyle,
-        borderColor: checked ? '#111827' : '#e5e7eb',
-        background: checked ? '#f9fafb' : '#fff',
+        borderColor: checked ? 'var(--fo-text-primary)' : 'var(--fo-border)',
+        background: checked ? 'var(--fo-bg-subtle)' : '#fff',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.5 : 1,
       }}
@@ -337,10 +337,10 @@ function CardBody({ entry }: { entry: JobMatchPolicyRegistryEntry }) {
           <span style={badge('#fef3c7', '#92400e')}>Experimental</span>
         ) : null}
       </div>
-      <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>
+      <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)', marginTop: 2 }}>
         {entry.description}
       </div>
-      <div style={{ fontSize: 10, color: '#9ca3af', marginTop: 2 }}>
+      <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 2 }}>
         {entry.id}
         {entry.experimentSummary ? ` · ${entry.experimentSummary}` : ''}
       </div>

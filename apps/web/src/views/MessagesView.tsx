@@ -153,12 +153,12 @@ function InboxAttachmentsButton({
         title="View attachments"
         onClick={onToggle}
         style={{
-          background: open ? '#eef2ff' : 'none',
+          background: open ? 'var(--fo-accent-soft)' : 'none',
           border: open ? '1px solid #c7d2fe' : '1px solid transparent',
           borderRadius: 4,
           cursor: 'pointer',
           fontSize: 13,
-          color: open ? '#4338ca' : '#6b7280',
+          color: open ? '#4338ca' : 'var(--fo-text-secondary)',
           padding: '2px 5px',
           lineHeight: 1,
           minHeight: 28,
@@ -170,21 +170,21 @@ function InboxAttachmentsButton({
         <div
           style={{
             position: 'absolute', top: '100%', left: 0, zIndex: 30,
-            background: '#fff', border: '1px solid #ddd', borderRadius: 8,
+            background: 'var(--fo-bg-card)', border: '1px solid #ddd', borderRadius: 8,
             boxShadow: '0 6px 18px rgba(0,0,0,0.14)', width: 280, maxHeight: 240,
             overflowY: 'auto', marginTop: 4,
           }}
           onClick={e => e.stopPropagation()}
         >
-          <div style={{ padding: '8px 10px', fontSize: 11, fontWeight: 600, color: '#555', borderBottom: '1px solid #f0f0f0' }}>
+          <div style={{ padding: '8px 10px', fontSize: 11, fontWeight: 600, color: 'var(--fo-text-secondary)', borderBottom: '1px solid #f0f0f0' }}>
             Attachments
           </div>
-          {loading && <div style={{ padding: '12px 10px', fontSize: 12, color: '#999' }}>Loading…</div>}
+          {loading && <div style={{ padding: '12px 10px', fontSize: 12, color: 'var(--fo-text-muted)' }}>Loading…</div>}
           {!loading && error && (
             <div style={{ padding: '12px 10px', fontSize: 12, color: '#c62828' }}>Failed to load attachments</div>
           )}
           {!loading && !error && downloadable.length === 0 && (
-            <div style={{ padding: '12px 10px', fontSize: 12, color: '#999' }}>
+            <div style={{ padding: '12px 10px', fontSize: 12, color: 'var(--fo-text-muted)' }}>
               No downloadable files yet. Open the email for details.
             </div>
           )}
@@ -225,7 +225,7 @@ function InboxAttachmentsButton({
                     </button>
                   ) : att.filename}
                 </div>
-                <div style={{ fontSize: 10, color: '#999', marginTop: 1 }}>
+                <div style={{ fontSize: 10, color: 'var(--fo-text-muted)', marginTop: 1 }}>
                   {formatAttachmentSize(att.sizeBytes)}
                   {att.uploadStatus !== 'UPLOADED' ? ` · ${att.uploadStatus.toLowerCase()}` : ''}
                 </div>
@@ -1119,7 +1119,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
     const status = autoResponseStatus[m.id] ?? 'idle'
     const cardBg = massDeleteMode
       ? (m.isRead ? '#fff5f5' : '#ffe8e8')
-      : (m.isPinned ? '#fffde7' : m.isRead ? '#fff' : '#f0f4ff')
+      : (m.isPinned ? '#fffde7' : m.isRead ? '#fff' : 'var(--fo-accent-soft)')
     return (
       <div
         key={m.id}
@@ -1151,13 +1151,13 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             )}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: 14 }}>{m.senderName ?? m.senderEmail}</div>
-              {m.senderName && <div style={{ fontSize: 11, color: '#aaa' }}>{m.senderEmail}</div>}
+              {m.senderName && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{m.senderEmail}</div>}
               {isAllMailboxes && mailboxEmailFor(m) && (
                 <div style={{ fontSize: 10, color: '#7c6a00', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
               )}
             </div>
           </div>
-          <div style={{ fontSize: 11, color: '#999', whiteSpace: 'nowrap', marginLeft: 8 }}>
+          <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', whiteSpace: 'nowrap', marginLeft: 8 }}>
             {formatDate(m.receivedAt ?? m.sentAt)}
           </div>
         </div>
@@ -1178,7 +1178,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         </div>
 
         {m.snippet && (
-          <div style={{ fontSize: 12, color: '#888', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {m.snippet.slice(0, 60)}
           </div>
         )}
@@ -1249,11 +1249,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             <div style={{ marginTop: 6, fontSize: 11, color: '#2e7d32', fontWeight: 600 }}>Sent ✓</div>
           )
           if (status === 'sending') return (
-            <div style={{ marginTop: 6, fontSize: 11, color: '#999' }}>Sending...</div>
+            <div style={{ marginTop: 6, fontSize: 11, color: 'var(--fo-text-muted)' }}>Sending...</div>
           )
           return (
             <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', gap: 6 }} onClick={e => e.stopPropagation()}>
-              <span style={{ fontSize: 11, color: '#666', fontStyle: 'italic' }}>Suggested response</span>
+              <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)', fontStyle: 'italic' }}>Suggested response</span>
               <button onClick={() => handleAutoResponse(m, true)}
                 style={{ fontSize: 10, padding: '4px 10px', borderRadius: 4, border: '1px solid #4caf50', background: '#e8f5e9', color: '#2e7d32', cursor: 'pointer', fontWeight: 600, minHeight: 28 }}>Yes</button>
               <button onClick={() => handleAutoResponse(m, false)}
@@ -1296,7 +1296,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#bbb', padding: 2, minHeight: 28, fontWeight: 500 }}>✕</button>
             ) : (
               <button title="Restore" onClick={() => handleTrash(m.id, true)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: '#888', padding: 2, minHeight: 28 }}>{'\u21A9'}</button>
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--fo-text-muted)', padding: 2, minHeight: 28 }}>{'\u21A9'}</button>
             )}
           </div>
         )}
@@ -1307,8 +1307,8 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   const renderTableRow = (m: MessageSummary) => {
     const rowBg = massDeleteMode
       ? (m.isRead ? '#fff5f5' : '#ffe8e8')
-      : (m.isPinned ? '#fffde7' : m.isRead ? '' : '#f0f4ff')
-    const hoverBg = massDeleteMode ? '#ffebee' : '#f8f9fb'
+      : (m.isPinned ? '#fffde7' : m.isRead ? '' : 'var(--fo-accent-soft)')
+    const hoverBg = massDeleteMode ? '#ffebee' : 'var(--fo-bg-hover)'
     return (
     <tr key={m.id}
       onClick={() => handleMessageActivate(m.id)}
@@ -1343,7 +1343,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
       )}
       <td style={{ padding: '7px 12px' }}>
         <div style={{ fontWeight: m.isRead ? 500 : 700, fontSize: 13 }}>{m.senderName ?? m.senderEmail}</div>
-        {m.senderName && <div style={{ fontSize: 11, color: '#aaa' }}>{m.senderEmail}</div>}
+        {m.senderName && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{m.senderEmail}</div>}
         {isAllMailboxes && mailboxEmailFor(m) && (
           <div style={{ fontSize: 10, color: '#7c6a00', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
         )}
@@ -1370,11 +1370,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             <div style={{ marginTop: 4, fontSize: 11, color: '#2e7d32', fontWeight: 600 }}>Sent ✓</div>
           )
           if (status === 'sending') return (
-            <div style={{ marginTop: 4, fontSize: 11, color: '#999' }}>Sending...</div>
+            <div style={{ marginTop: 4, fontSize: 11, color: 'var(--fo-text-muted)' }}>Sending...</div>
           )
           return (
             <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }} onClick={e => e.stopPropagation()}>
-              <span style={{ fontSize: 11, color: '#666', fontStyle: 'italic' }}>Suggested response available</span>
+              <span style={{ fontSize: 11, color: 'var(--fo-text-secondary)', fontStyle: 'italic' }}>Suggested response available</span>
               <button onClick={() => handleAutoResponse(m, true)}
                 style={{ fontSize: 10, padding: '2px 8px', borderRadius: 4, border: '1px solid #4caf50', background: '#e8f5e9', color: '#2e7d32', cursor: 'pointer', fontWeight: 600 }}>Yes</button>
               <button onClick={() => handleAutoResponse(m, false)}
@@ -1454,7 +1454,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         <td style={{ padding: '7px 12px' }}>
           {m.classification && !isSentEmail(m)
             ? <PriorityBadge priority={m.classification.priority} />
-            : <span style={{ color: '#ddd', fontSize: 12 }}>—</span>}
+            : <span style={{ color: 'var(--fo-border)', fontSize: 12 }}>—</span>}
         </td>
       )}
       <td style={inboxDateCellStyle}>{formatDate(m.receivedAt ?? m.sentAt)}</td>
@@ -1510,7 +1510,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#bbb', padding: 2, fontWeight: 500 }}>✕</button>
             ) : (
               <button title="Restore" onClick={() => handleTrash(m.id, true)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: '#888', padding: 2 }}>{'\u21A9'}</button>
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--fo-text-muted)', padding: 2 }}>{'\u21A9'}</button>
             )}
           </div>
         )}
@@ -1525,7 +1525,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, gap: 12, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
           <h2 style={{ fontSize: 17, margin: 0 }}>Inbox</h2>
-          <span style={{ fontSize: 12, color: '#999' }}>
+          <span style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>
             {refreshing
               ? 'Updating…'
               : totalCount != null
@@ -1542,7 +1542,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               disabled={deletingAllPersonal}
               style={{
                 padding: '5px 12px', fontSize: 12, fontWeight: 500, borderRadius: 5,
-                border: '1px solid #fca5a5', background: '#fff', color: '#dc2626',
+                border: '1px solid #fca5a5', background: 'var(--fo-bg-card)', color: '#dc2626',
                 cursor: deletingAllPersonal ? 'not-allowed' : 'pointer',
                 opacity: deletingAllPersonal ? 0.6 : 1, whiteSpace: 'nowrap',
               }}
@@ -1572,7 +1572,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 onClick={() => void handleRetryClassificationBulk('all')}
                 style={{
                   padding: '5px 10px', fontSize: 12, fontWeight: 500, borderRadius: 5,
-                  border: '1px solid #9fa8da', background: '#fff', color: '#303f9f',
+                  border: '1px solid #9fa8da', background: 'var(--fo-bg-card)', color: '#303f9f',
                   cursor: reclassifyBusy ? 'not-allowed' : 'pointer',
                   opacity: reclassifyBusy ? 0.6 : 1,
                   whiteSpace: 'nowrap',
@@ -1592,7 +1592,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 padding: '5px 10px', fontSize: 14, fontWeight: 600, borderRadius: 5, lineHeight: 1,
                 border: massDeleteMode ? '1px solid #ef5350' : '1px solid #ddd',
                 background: massDeleteMode ? '#ffebee' : '#fff',
-                color: massDeleteMode ? '#c62828' : '#888',
+                color: massDeleteMode ? '#c62828' : 'var(--fo-text-muted)',
                 cursor: 'pointer', whiteSpace: 'nowrap',
               }}
             >
@@ -1654,7 +1654,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             onClick={() => setMassDeleteMode(false)}
             style={{
               padding: '3px 10px', fontSize: 11, fontWeight: 600, borderRadius: 4,
-              border: '1px solid #ef9a9a', background: '#fff', color: '#c62828', cursor: 'pointer',
+              border: '1px solid #ef9a9a', background: 'var(--fo-bg-card)', color: '#c62828', cursor: 'pointer',
             }}
           >
             Done
@@ -1677,7 +1677,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             onClick={() => setReclassifyNotice(null)}
             style={{
               padding: '3px 10px', fontSize: 11, fontWeight: 600, borderRadius: 4,
-              border: '1px solid #c5cae9', background: '#fff', color: '#3949ab', cursor: 'pointer',
+              border: '1px solid #c5cae9', background: 'var(--fo-bg-card)', color: '#3949ab', cursor: 'pointer',
             }}
           >
             Dismiss
@@ -1852,16 +1852,16 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 : 'Emails will appear here after syncing and classification.'}</p>
           </div>
         ) : isPhone ? (
-          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 6, background: '#fff' }}>
+          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)' }}>
             {filteredMessages.map(renderPhoneCard)}
-            {loadingMore && <div style={{ padding: 12, textAlign: 'center', color: '#999', fontSize: 13 }}>Loading more...</div>}
+            {loadingMore && <div style={{ padding: 12, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading more...</div>}
             {!hasMore && filteredMessages.length > 0 && <div style={{ padding: 10, textAlign: 'center', color: '#ccc', fontSize: 12 }}>End of list</div>}
           </div>
         ) : (
-          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 6, background: '#fff' }}>
+          <div ref={scrollRef} onScroll={handleScroll} style={{ flex: 1, minHeight: 0, overflow: 'auto', border: '1px solid #e5e5e5', borderRadius: 6, background: 'var(--fo-bg-card)' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#fafafa', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0, zIndex: 1 }}>
+                <tr style={{ background: 'var(--fo-bg-subtle)', borderBottom: '1px solid #e5e5e5', textAlign: 'left', position: 'sticky', top: 0, zIndex: 1 }}>
                   <th style={{ padding: '8px 4px', width: 28 }}></th>
                   {showBusinessChrome && <th style={{ padding: '8px 6px', width: 28 }}></th>}
                   <th style={{ padding: '8px 12px', fontWeight: 600 }}>From</th>
@@ -1885,7 +1885,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
                 {filteredMessages.map(renderTableRow)}
               </tbody>
             </table>
-            {loadingMore && <div style={{ padding: 12, textAlign: 'center', color: '#999', fontSize: 13 }}>Loading more...</div>}
+            {loadingMore && <div style={{ padding: 12, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13 }}>Loading more...</div>}
             {!hasMore && filteredMessages.length > 0 && <div style={{ padding: 10, textAlign: 'center', color: '#ccc', fontSize: 12 }}>End of list</div>}
           </div>
         )}

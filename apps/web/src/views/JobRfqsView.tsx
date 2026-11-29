@@ -92,7 +92,7 @@ export function JobRfqsView({
     <div>
       <div style={{ marginBottom: 12 }}>
         <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>RFQs</h3>
-        <p style={{ margin: '4px 0 0', fontSize: 12, color: '#6b7280' }}>
+        <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--fo-text-secondary)' }}>
           Request for Quote — outside pricing needed before bid day. Distinct from RFI (clarification).
         </p>
       </div>
@@ -130,10 +130,10 @@ export function JobRfqsView({
       )}
 
       {loading ? (
-        <p style={{ fontSize: 13, color: '#9ca3af' }}>Loading…</p>
+        <p style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>Loading…</p>
       ) : rfqs.length === 0 ? (
-        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20 }}>
-          <p style={{ margin: 0, fontSize: 13, color: '#6b7280' }}>
+        <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 20 }}>
+          <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-secondary)' }}>
             No RFQs yet. Track supplier, galvanizing, erection, or specialty quotes here.
           </p>
         </div>
@@ -143,7 +143,7 @@ export function JobRfqsView({
             <div
               key={rfq.id}
               style={{
-                background: '#fff',
+                background: 'var(--fo-bg-card)',
                 border: '1px solid #e5e7eb',
                 borderRadius: 8,
                 padding: 12,
@@ -152,7 +152,7 @@ export function JobRfqsView({
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600 }}>{rfq.title}</div>
-                  <div style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 4 }}>
                     {rfq.vendorName ? `Vendor: ${rfq.vendorName}` : 'Vendor not set'}
                     {' · '}Due {dateLabel(rfq.dueDate)}
                     {' · '}Quote {moneyLabel(rfq.quotedAmount)}
@@ -182,7 +182,7 @@ export function JobRfqsView({
                 </div>
               </div>
               {rfq.description && (
-                <div style={{ fontSize: 12, color: '#4b5563', marginTop: 8, whiteSpace: 'pre-wrap' }}>
+                <div style={{ fontSize: 12, color: 'var(--fo-text-secondary)', marginTop: 8, whiteSpace: 'pre-wrap' }}>
                   {rfq.description}
                 </div>
               )}
@@ -207,11 +207,11 @@ export function RfqOverviewSummary({
 }) {
   if (!summary || summary.totalCount === 0) {
     return (
-      <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
           RFQs
         </div>
-        <p style={{ margin: 0, fontSize: 13, color: '#9ca3af' }}>No RFQs yet.</p>
+        <p style={{ margin: 0, fontSize: 13, color: 'var(--fo-text-muted)' }}>No RFQs yet.</p>
         {onViewRfqs && (
           <button type="button" onClick={onViewRfqs} style={{ marginTop: 8, fontSize: 12, background: 'none', border: 'none', color: '#2563eb', cursor: 'pointer', padding: 0 }}>
             Open RFQs →
@@ -221,9 +221,9 @@ export function RfqOverviewSummary({
     )
   }
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginBottom: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           RFQs
         </div>
         {onViewRfqs && (
@@ -235,7 +235,7 @@ export function RfqOverviewSummary({
       <div style={{ display: 'flex', gap: 16, marginTop: 8, fontSize: 13 }}>
         <span><strong>{summary.outstandingCount}</strong> outstanding</span>
         <span><strong>{summary.receivedCount}</strong> received</span>
-        <span style={{ color: '#6b7280' }}>{summary.totalCount} total</span>
+        <span style={{ color: 'var(--fo-text-secondary)' }}>{summary.totalCount} total</span>
       </div>
     </div>
   )

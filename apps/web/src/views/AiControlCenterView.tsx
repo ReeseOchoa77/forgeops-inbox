@@ -11,7 +11,7 @@ const cardStyle: CSSProperties = {
   border: '1px solid #d8dde6',
   borderRadius: 10,
   padding: 16,
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   display: 'grid',
   gap: 12,
 }

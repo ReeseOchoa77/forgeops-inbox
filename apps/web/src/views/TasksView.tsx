@@ -519,9 +519,9 @@ export function TasksView({
     padding: '4px 8px',
     fontSize: 11,
     borderRadius: 4,
-    border: `1px solid ${danger ? '#ef9a9a' : '#ddd'}`,
-    background: '#fff',
-    color: danger ? '#c62828' : '#555',
+    border: `1px solid ${danger ? '#ef9a9a' : 'var(--fo-border)'}`,
+    background: 'var(--fo-bg-card)',
+    color: danger ? '#c62828' : 'var(--fo-text-secondary)',
     cursor: 'pointer',
   })
 
@@ -542,7 +542,7 @@ export function TasksView({
         >
           <div>
             <h2 style={{ fontSize: 18, margin: '0 0 2px' }}>Tasks</h2>
-            <p style={{ fontSize: 13, color: '#888', margin: 0 }}>
+            <p style={{ fontSize: 13, color: 'var(--fo-text-muted)', margin: 0 }}>
               {loading
                 ? 'Loading…'
                 : totalCount != null
@@ -588,7 +588,7 @@ export function TasksView({
                   fontWeight: 600,
                   borderRadius: 6,
                   border: '1px solid #ef9a9a',
-                  background: '#fff',
+                  background: 'var(--fo-bg-card)',
                   color: '#c62828',
                   cursor: 'pointer',
                 }}
@@ -606,7 +606,7 @@ export function TasksView({
               padding: 14,
               border: '1px solid #ddd',
               borderRadius: 8,
-              background: '#fafafa',
+              background: 'var(--fo-bg-subtle)',
             }}
           >
             <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10 }}>Create Task</div>
@@ -717,7 +717,7 @@ export function TasksView({
             <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6, color: '#b71c1c' }}>
               Delete tasks before a cutoff date
             </div>
-            <p style={{ fontSize: 12, color: '#666', margin: '0 0 10px' }}>
+            <p style={{ fontSize: 12, color: 'var(--fo-text-secondary)', margin: '0 0 10px' }}>
               Uses each task&apos;s <strong>source date</strong> (email date for email-sourced tasks).
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -791,7 +791,7 @@ export function TasksView({
                 top: '50%',
                 transform: 'translateY(-50%)',
                 fontSize: 13,
-                color: '#9ca3af',
+                color: 'var(--fo-text-muted)',
                 pointerEvents: 'none',
               }}
             >
@@ -810,8 +810,8 @@ export function TasksView({
                 fontSize: 13,
                 border: sender ? '1px solid #1a1a2e' : '1px solid #d0d5dd',
                 borderRadius: 8,
-                background: '#fff',
-                color: '#111827',
+                background: 'var(--fo-bg-card)',
+                color: 'var(--fo-text-primary)',
               }}
             />
           </div>
@@ -854,7 +854,7 @@ export function TasksView({
               border: '1px solid #ddd',
               borderRadius: 6,
               overflow: 'hidden',
-              background: '#fff',
+              background: 'var(--fo-bg-card)',
               height: 32,
             }}
           >
@@ -881,7 +881,7 @@ export function TasksView({
                     border: 'none',
                     borderLeft: i === 0 ? 'none' : '1px solid #ddd',
                     background: active ? '#1a1a2e' : '#fff',
-                    color: active ? '#fff' : '#374151',
+                    color: active ? '#fff' : 'var(--fo-text-primary)',
                     cursor: 'pointer',
                     height: 32,
                   }}
@@ -935,7 +935,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: statusFilter !== 'OPEN' ? 600 : 500,
-              background: statusFilter !== 'OPEN' ? '#f3f4f6' : '#fff',
+              background: statusFilter !== 'OPEN' ? 'var(--fo-bg-muted)' : '#fff',
             }}
           >
             <option value="OPEN">Open</option>
@@ -950,7 +950,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: due !== 'ALL' ? 600 : 500,
-              background: due !== 'ALL' ? '#f3f4f6' : '#fff',
+              background: due !== 'ALL' ? 'var(--fo-bg-muted)' : '#fff',
             }}
           >
             <option value="ALL">All dates</option>
@@ -968,7 +968,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: priority !== 'ALL' ? 600 : 500,
-              background: priority !== 'ALL' ? '#f3f4f6' : '#fff',
+              background: priority !== 'ALL' ? 'var(--fo-bg-muted)' : '#fff',
             }}
           >
             <option value="ALL">All priorities</option>
@@ -985,7 +985,7 @@ export function TasksView({
               ...selectStyle,
               height: 32,
               fontWeight: source !== 'ALL' ? 600 : 500,
-              background: source !== 'ALL' ? '#f3f4f6' : '#fff',
+              background: source !== 'ALL' ? 'var(--fo-bg-muted)' : '#fff',
             }}
           >
             <option value="ALL">All sources</option>
@@ -1004,7 +1004,7 @@ export function TasksView({
               fontWeight: pinnedOnly ? 600 : 500,
               border: pinnedOnly ? '1px solid #e09400' : selectStyle.border,
               background: pinnedOnly ? '#fff8e1' : '#fff',
-              color: pinnedOnly ? '#e09400' : '#374151',
+              color: pinnedOnly ? '#e09400' : 'var(--fo-text-primary)',
               cursor: 'pointer',
             }}
           >
@@ -1044,7 +1044,7 @@ export function TasksView({
 
       <div ref={scrollRef} style={{ flex: 1, overflow: 'auto', border: '1px solid #eee', borderRadius: 8 }}>
         {loading && (
-          <div style={{ padding: 48, textAlign: 'center', color: '#888' }}>Loading tasks…</div>
+          <div style={{ padding: 48, textAlign: 'center', color: 'var(--fo-text-muted)' }}>Loading tasks…</div>
         )}
         {!loading && error && (
           <div style={{ padding: 48, textAlign: 'center' }}>
@@ -1055,7 +1055,7 @@ export function TasksView({
           </div>
         )}
         {!loading && !error && tasks.length === 0 && (
-          <div style={{ padding: 48, textAlign: 'center', color: '#888', fontSize: 14 }}>
+          <div style={{ padding: 48, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 14 }}>
             {ownershipView === 'REQUESTS'
               ? 'No requests match these filters.'
               : 'No tasks match these filters.'}
@@ -1124,13 +1124,13 @@ export function TasksView({
           })}
         <div ref={sentinelRef} style={{ height: 1 }} />
         {loadingMore && (
-          <div style={{ padding: 16, textAlign: 'center', color: '#888', fontSize: 12 }}>
+          <div style={{ padding: 16, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 12 }}>
             Loading more…
           </div>
         )}
       </div>
       {!loading && !error && totalPages != null && totalPages > 1 && (
-        <div style={{ fontSize: 11, color: '#aaa', padding: '6px 0', textAlign: 'center' }}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', padding: '6px 0', textAlign: 'center' }}>
           Page {page} of {totalPages}
         </div>
       )}

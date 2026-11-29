@@ -287,7 +287,7 @@ export function JobScheduleView({
         borderRadius: 12,
         border: '1px solid #e5e7eb',
         background: statusFilter === key ? '#1a1a2e' : '#fff',
-        color: statusFilter === key ? '#fff' : '#374151',
+        color: statusFilter === key ? '#fff' : 'var(--fo-text-primary)',
         cursor: 'pointer',
       }}
     >
@@ -336,7 +336,7 @@ export function JobScheduleView({
       )}
 
       {adding && (
-        <div style={{ marginBottom: 12, padding: 12, border: '1px solid #e5e7eb', borderRadius: 8, background: '#fafafa' }}>
+        <div style={{ marginBottom: 12, padding: 12, border: '1px solid #e5e7eb', borderRadius: 8, background: 'var(--fo-bg-subtle)' }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <select
               value={draftType}
@@ -385,7 +385,7 @@ export function JobScheduleView({
       )}
 
       {milestones.length === 0 && (
-        <div style={{ padding: 28, textAlign: 'center', color: '#888', fontSize: 13, border: '1px dashed #e5e7eb', borderRadius: 8 }}>
+        <div style={{ padding: 28, textAlign: 'center', color: 'var(--fo-text-muted)', fontSize: 13, border: '1px dashed #e5e7eb', borderRadius: 8 }}>
           No milestones yet. Add shop drawings, field measure, fabrication, delivery, and install dates here.
         </div>
       )}
@@ -417,7 +417,7 @@ export function JobScheduleView({
         <>
           <Section title="Upcoming">
             {upcoming.filter((m) => m.plannedDate).length === 0 ? (
-              <div style={{ fontSize: 12, color: '#9ca3af', padding: '4px 0 8px' }}>No upcoming dated milestones</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', padding: '4px 0 8px' }}>No upcoming dated milestones</div>
             ) : (
               upcoming.filter((m) => m.plannedDate).map((m) => (
                 <MilestoneRow
@@ -567,12 +567,12 @@ function Section({
   return (
     <div style={{ marginBottom: 16 }}>
       <div style={{
-        fontSize: 12, fontWeight: 700, color: accent ?? '#6b7280',
+        fontSize: 12, fontWeight: 700, color: accent ?? 'var(--fo-text-secondary)',
         textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6,
       }}>
         {title}
       </div>
-      <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: '4px 12px' }}>
+      <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: '4px 12px' }}>
         {children}
       </div>
     </div>
@@ -663,7 +663,7 @@ function MilestoneRow({
           <button
             type="button"
             onClick={onCancelEdit}
-            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer' }}
+            style={{ fontSize: 11, padding: '4px 10px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer' }}
           >
             Cancel
           </button>
@@ -701,7 +701,7 @@ function MilestoneRow({
       }}>
         {dateLabel}
         {m.status === 'COMPLETE' && m.plannedDate && m.actualDate && m.plannedDate !== m.actualDate && (
-          <div style={{ fontWeight: 400, color: '#9ca3af', fontSize: 10 }}>
+          <div style={{ fontWeight: 400, color: 'var(--fo-text-muted)', fontSize: 10 }}>
             planned {formatOverviewDate(`${m.plannedDate}T00:00:00.000Z`)}
           </div>
         )}
@@ -716,7 +716,7 @@ function MilestoneRow({
           {m.workPackageName ? `${m.workPackageName} · ` : ''}
           {m.name}
         </div>
-        <div style={{ fontSize: 11, color: '#6b7280' }}>
+        <div style={{ fontSize: 11, color: 'var(--fo-text-secondary)' }}>
           {m.typeLabel}
           {' · '}
           <span style={{ color: m.overdue ? '#b91c1c' : undefined, fontWeight: m.overdue ? 600 : 400 }}>
@@ -748,7 +748,7 @@ const btnStyle: CSSProperties = {
   padding: '3px 8px',
   borderRadius: 4,
   border: '1px solid #d0d5dd',
-  background: '#fff',
+  background: 'var(--fo-bg-card)',
   cursor: 'pointer',
 }
 
@@ -761,9 +761,9 @@ export function ScheduleOverviewSummary({
 }) {
   const empty = !summary || (summary.upcomingCount === 0 && summary.overdueCount === 0 && summary.undatedOpenCount === 0)
   return (
-    <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
+    <div style={{ background: 'var(--fo-bg-card)', border: '1px solid #e5e7eb', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--fo-text-secondary)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
           Schedule
         </div>
         <span style={{ flex: 1 }} />
@@ -771,34 +771,34 @@ export function ScheduleOverviewSummary({
           <button
             type="button"
             onClick={onViewSchedule}
-            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: '#fff', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
+            style={{ fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid #d0d5dd', background: 'var(--fo-bg-card)', cursor: 'pointer', color: '#1565c0', fontWeight: 600 }}
           >
             View schedule
           </button>
         )}
       </div>
       {empty ? (
-        <div style={{ fontSize: 13, color: '#888' }}>No milestones yet. Manage them on the Schedule tab.</div>
+        <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>No milestones yet. Manage them on the Schedule tab.</div>
       ) : (
         <>
           {summary!.overdue.length > 0 && (
             <div style={{ marginBottom: 8 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: '#b91c1c', marginBottom: 4 }}>Overdue</div>
               {summary!.overdue.map((row) => (
-                <div key={row.id} style={{ fontSize: 12, color: '#374151', lineHeight: 1.5 }}>
+                <div key={row.id} style={{ fontSize: 12, color: 'var(--fo-text-primary)', lineHeight: 1.5 }}>
                   <strong style={{ color: '#b91c1c' }}>
                     {row.workPackageName ? `${row.workPackageName} · ` : ''}{row.name}
                   </strong>
-                  <span style={{ color: '#6b7280' }}> — {row.daysOverdue}d overdue</span>
+                  <span style={{ color: 'var(--fo-text-secondary)' }}> — {row.daysOverdue}d overdue</span>
                 </div>
               ))}
             </div>
           )}
           {summary!.upcoming.length > 0 && (
             <div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#6b7280', marginBottom: 4 }}>Upcoming</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--fo-text-secondary)', marginBottom: 4 }}>Upcoming</div>
               {summary!.upcoming.map((row) => (
-                <div key={row.id} style={{ fontSize: 12, color: '#374151', lineHeight: 1.5 }}>
+                <div key={row.id} style={{ fontSize: 12, color: 'var(--fo-text-primary)', lineHeight: 1.5 }}>
                   <strong>{formatOverviewDate(`${row.plannedDate}T00:00:00.000Z`)}</strong>
                   {' · '}
                   {row.workPackageName ? `${row.workPackageName} · ` : ''}
@@ -808,7 +808,7 @@ export function ScheduleOverviewSummary({
             </div>
           )}
           {summary!.undatedOpenCount > 0 && summary!.upcoming.length === 0 && summary!.overdue.length === 0 && (
-            <div style={{ fontSize: 13, color: '#888' }}>
+            <div style={{ fontSize: 13, color: 'var(--fo-text-muted)' }}>
               {summary!.undatedOpenCount} open milestone{summary!.undatedOpenCount === 1 ? '' : 's'} without a date.
             </div>
           )}

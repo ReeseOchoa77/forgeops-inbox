@@ -144,9 +144,9 @@ export function JobFabricationScope({
   )
 
   return (
-    <section style={{ marginTop: 20, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 8, padding: isPhone ? 12 : 16 }}>
+    <section style={{ marginTop: 20, background: "var(--fo-bg-card)", border: "1px solid #e5e7eb", borderRadius: 8, padding: isPhone ? 12 : 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#374151" }}>FABRICATION SCOPE</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "var(--fo-text-primary)" }}>FABRICATION SCOPE</div>
         {canEdit && !adding && (
           <button type="button" onClick={() => { setAdding(true); setError(null) }} style={addButton}>
             + Add Item
@@ -155,7 +155,7 @@ export function JobFabricationScope({
       </div>
 
       {items.length === 0 && !adding && (
-        <div style={{ fontSize: 13, color: "#6b7280" }}>
+        <div style={{ fontSize: 13, color: "var(--fo-text-secondary)" }}>
           No fabrication items have been added.
           {canEdit && (
             <button type="button" onClick={() => setAdding(true)} style={{ ...addButton, marginLeft: 8 }}>
@@ -188,7 +188,7 @@ export function JobFabricationScope({
               ) : (
                 <>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>{item.name}</div>
-                  <div style={{ fontSize: 12, color: "#4b5563", marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: "var(--fo-text-secondary)", marginTop: 4 }}>
                     Qty {formatQuantity(item.quantity)} · {formatHoursNumber(item.estimatedHoursPerPiece)} hrs/piece · {formatHoursNumber(item.totalHours)} total hrs
                   </div>
                   {canEdit && (
@@ -208,7 +208,7 @@ export function JobFabricationScope({
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 640 }}>
             <thead>
-              <tr style={{ borderBottom: "1px solid #e5e7eb", textAlign: "left", color: "#6b7280" }}>
+              <tr style={{ borderBottom: "1px solid #e5e7eb", textAlign: "left", color: "var(--fo-text-secondary)" }}>
                 <th style={th}>Item</th>
                 <th style={{ ...th, textAlign: "right" }}>Qty</th>
                 <th style={{ ...th, textAlign: "right" }}>Hrs / Piece</th>
@@ -292,7 +292,7 @@ const quietButton: CSSProperties = {
   padding: "6px 8px",
   border: "none",
   background: "none",
-  color: "#4b5563",
+  color: "var(--fo-text-secondary)",
   fontSize: 12,
   cursor: "pointer",
 }
