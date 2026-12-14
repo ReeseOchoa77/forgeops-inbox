@@ -278,6 +278,8 @@ export function ComposeEditor({
   const rootRef = useRef<HTMLDivElement | null>(null)
   const persistTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const hydratedHtml = useRef(false)
+  /** When true, unmount must not re-write unfinished session (send / save draft / discard). */
+  const skipUnfinishedFlushRef = useRef(false)
 
   useEffect(() => {
     setIncludedExistingIds((prev) => {
@@ -425,17 +427,25 @@ export function ComposeEditor({
     subject, businessTypeKey, savedDraftId,
   ])
 
+  const flushUnfinishedRef = useRef<() => void>(() => {})
+  flushUnfinishedRef.current = () => {
+    if (skipUnfinishedFlushRef.current) return
+    if (!persistUnfinished || !userId || !workspaceId) return
+    const snap = buildSessionSnapshot()
+    // Local File blobs are not durable across refresh; still keep session metadata.
+    if (composeSessionHasMeaningfulContent(snap) || files.length > 0) {
+      saveComposeSession({ workspaceId, userId, data: snap })
+    } else {
+      clearComposeSession({ workspaceId, userId })
+    }
+  }
+
   // Persist unfinished composition (debounced). Never creates a saved draft.
   useEffect(() => {
     if (!persistUnfinished || !userId || !workspaceId) return
     if (persistTimer.current) clearTimeout(persistTimer.current)
     persistTimer.current = setTimeout(() => {
-      const snap = buildSessionSnapshot()
-      if (composeSessionHasMeaningfulContent(snap) || files.length > 0) {
-        saveComposeSession({ workspaceId, userId, data: snap })
-      } else {
-        clearComposeSession({ workspaceId, userId })
-      }
+      flushUnfinishedRef.current()
     }, 400)
     return () => {
       if (persistTimer.current) clearTimeout(persistTimer.current)
@@ -451,17 +461,23 @@ export function ComposeEditor({
     const onUpdate = () => {
       if (persistTimer.current) clearTimeout(persistTimer.current)
       persistTimer.current = setTimeout(() => {
-        const snap = buildSessionSnapshot()
-        if (composeSessionHasMeaningfulContent(snap) || files.length > 0) {
-          saveComposeSession({ workspaceId, userId, data: snap })
-        }
+        flushUnfinishedRef.current()
       }, 400)
     }
     editor.on('update', onUpdate)
     return () => {
       editor.off('update', onUpdate)
     }
-  }, [editor, persistUnfinished, userId, workspaceId, buildSessionSnapshot, files.length])
+  }, [editor, persistUnfinished, userId, workspaceId])
+
+  // Flush immediately on unmount (close / minimize hide) so reopen restores latest text.
+  useEffect(() => {
+    if (!persistUnfinished) return
+    return () => {
+      if (persistTimer.current) clearTimeout(persistTimer.current)
+      flushUnfinishedRef.current()
+    }
+  }, [persistUnfinished])
 
   const noMailbox = !mailboxesLoading && sendableMailboxes.length === 0 && !hideFrom
   const selectedMailbox = sendableMailboxes.find((m) => m.id === fromId) ?? null
@@ -513,6 +529,7 @@ export function ComposeEditor({
         businessTypeKey,
         savedDraftId,
       })
+      skipUnfinishedFlushRef.current = true
       if (persistUnfinished && userId) {
         clearComposeSession({ workspaceId, userId })
       }
@@ -545,6 +562,8 @@ export function ComposeEditor({
         keepDraftAttachmentIds: [...keptDraftAttachmentIds],
         businessTypeKey,
       })
+      // Parent remounts a blank composer; do not flush this content back on unmount.
+      skipUnfinishedFlushRef.current = true
       if (persistUnfinished && userId) {
         clearComposeSession({ workspaceId, userId })
       }
@@ -557,6 +576,7 @@ export function ComposeEditor({
   const closePreserving = onClose ?? onCancel
 
   const performDiscard = () => {
+    skipUnfinishedFlushRef.current = true
     if (persistUnfinished && userId) {
       clearComposeSession({ workspaceId, userId })
     }

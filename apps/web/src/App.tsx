@@ -131,6 +131,7 @@ export default function App() {
   const [composeDraftError, setComposeDraftError] = useState<string | null>(null)
   const [composeBootstrap, setComposeBootstrap] = useState<Partial<ComposeSessionState> | null>(null)
   const [composeDraftAttachments, setComposeDraftAttachments] = useState<ComposeExistingAttachment[]>([])
+  const [composeEditorKey, setComposeEditorKey] = useState(0)
   const [composeNotice, setComposeNotice] = useState<string | null>(null)
   const [draftsRefreshKey, setDraftsRefreshKey] = useState(0)
   const [sendableMailboxes, setSendableMailboxes] = useState<Array<{
@@ -720,15 +721,18 @@ export default function App() {
         keepDraftAttachmentIds: payload.keepDraftAttachmentIds,
         files: payload.files,
       })
+      // Formal draft is saved. Clear unfinished session and reset to a blank composer
+      // so the user can immediately write a new email (composer stays open).
       if (session?.user?.id) {
         clearComposeSession({ workspaceId, userId: session.user.id })
       }
       setComposeBootstrap(null)
       setComposeDraftAttachments([])
-      setShowCompose(false)
+      setComposeEditorKey((k) => k + 1)
       setComposeMinimized(false)
+      setShowCompose(true)
       setDraftsRefreshKey((k) => k + 1)
-      setComposeNotice('Draft saved')
+      setComposeNotice('Draft saved — composer cleared for a new email')
     } catch (e) {
       setComposeDraftError(e instanceof Error ? e.message : 'Failed to save draft')
     } finally {
@@ -1375,7 +1379,7 @@ export default function App() {
             </div>
             <div style={{ padding: '10px 14px 12px', overflow: 'hidden', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
               <ComposeEditor
-                key={composeBootstrap?.savedDraftId ?? composeBootstrap?.updatedAt ?? 'new'}
+                key={`compose-${composeEditorKey}-${composeBootstrap?.savedDraftId ?? 'session'}-${composeBootstrap?.updatedAt ?? 0}`}
                 workspaceId={workspaceId}
                 userId={session.user?.id}
                 sendableMailboxes={sendableMailboxes}

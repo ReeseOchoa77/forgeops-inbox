@@ -35,8 +35,8 @@ Authorization: workspace membership (non-VIEWER) + send-capable From mailbox. Dr
 
 ## Close / save / discard / send
 
-- **Close (X)** — hide composer; keep unfinished session; no draft row
+- **Close (X)** — hide composer; keep unfinished session (not a Drafts-folder draft); reopening Compose restores it
 - **Minimize** — collapse to resume bar; keep state
 - **Discard** — confirm if meaningful content; clear unfinished session; close
-- **Save as Draft** — upsert server draft; clear unfinished; close; refresh Drafts count
-- **Send** — send via existing provider path; on success clear unfinished + delete linked draft
+- **Save as Draft** — upsert server draft (appears in Drafts); clear unfinished + blank the composer so a new email can be written; composer stays open; refresh Drafts count
+- **Send** — send via existing provider path; on success clear unfinished + delete linked draft; close composer
