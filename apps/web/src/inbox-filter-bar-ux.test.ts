@@ -25,7 +25,7 @@ function toolbarRows(src: string): { primary: string; secondary: string } {
 }
 
 describe('Inbox filter bar compaction', () => {
-  it('A) primary row: Business, Sent, Personal, Active Bid/Quote, Trash — Unclassified hidden', () => {
+  it('A) primary row: Business, Sent, Personal, Active Bid/Quote, Drafts, Trash — Unclassified hidden', () => {
     const src = view()
     const { primary, secondary } = toolbarRows(src)
     expect(src).toContain('data-testid="inbox-filter-row-primary"')
@@ -55,11 +55,13 @@ describe('Inbox filter bar compaction', () => {
       'inbox-primary-personal',
       'inbox-active-bid-filter',
       'inbox-quote-filter',
+      'inbox-primary-drafts',
       'inbox-primary-trash',
     ])
     expect(secondary).toContain('data-testid="inbox-pinned-filter"')
     expect(secondary).toContain('data-testid="inbox-unread-filter"')
     expect(secondary).not.toContain('data-testid="inbox-primary-trash"')
+    expect(secondary).not.toContain('data-testid="inbox-primary-drafts"')
   })
 
   it('B) All Jobs / All Dates labels removed from Inbox filter bar', () => {

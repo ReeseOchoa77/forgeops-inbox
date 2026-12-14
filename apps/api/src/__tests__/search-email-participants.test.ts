@@ -34,7 +34,7 @@ describe("searchEmailParticipants", () => {
     expect(out[0]?.name).toBe("Reese Ochoa");
   });
 
-  it("uses recipient To/Cc/Bcc on SENT messages when role is recipient", async () => {
+  it("uses recipient To/Cc/Bcc on sent mail (direction SENT or legacy monitored sender)", async () => {
     const findMany = vi.fn(async () => [
       {
         toAddresses: [{ email: "gc@builder.com", name: "GC" }],
@@ -44,23 +44,35 @@ describe("searchEmailParticipants", () => {
     ]);
     const out = await searchEmailParticipants(
       { emailMessage: { findMany } } as never,
-      { workspaceId: "ws-9", q: "neruanet", role: "recipient" }
+      {
+        workspaceId: "ws-9",
+        q: "neruanet",
+        role: "recipient",
+        monitoredEmails: ["ops@neruanet.ai"],
+      }
     );
-    expect(findMany).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: expect.objectContaining({
-          workspaceId: "ws-9",
-          direction: "SENT",
-        }),
-      })
-    );
+    expect(findMany).toHaveBeenCalled();
     const payload = JSON.stringify(findMany.mock.calls[0]);
+    expect(payload).toContain('"workspaceId":"ws-9"');
+    expect(payload).toContain('"direction":"SENT"');
+    expect(payload).toContain("ops@neruanet.ai");
     expect(payload).toContain("toAddresses");
     expect(payload).toContain("ccAddresses");
     expect(payload).toContain("bccAddresses");
     expect(out).toEqual([
       { email: "reese.ochoa@neruanet.ai", name: "Reese Ochoa" },
     ]);
+  });
+
+  it("returns no recipient suggestions when no monitored mailboxes are available", async () => {
+    const findMany = vi.fn(async () => []);
+    await searchEmailParticipants(
+      { emailMessage: { findMany } } as never,
+      { workspaceId: "ws-9", q: "neruanet", role: "recipient", monitoredEmails: [] }
+    );
+    expect(findMany).toHaveBeenCalled();
+    const payload = JSON.stringify(findMany.mock.calls[0]);
+    expect(payload).toContain("__no_monitored_inboxes__");
   });
 
   it("hides unmatched text such as stairway", async () => {

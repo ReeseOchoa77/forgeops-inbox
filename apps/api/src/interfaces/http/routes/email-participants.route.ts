@@ -37,12 +37,34 @@ export const registerEmailParticipantRoutes = async (
         return reply.code(403).send({ message: "Workspace access denied" });
       }
 
-      const participants = await searchEmailParticipants(app.services.prisma, {
+      // Same monitored-mailbox set the Sent list uses for legacy null-direction rows.
+      const participantArgs: {
+        workspaceId: string;
+        q: string;
+        role: "sender" | "recipient";
+        limit: number;
+        monitoredEmails?: string[];
+      } = {
         workspaceId: params.workspaceId,
         q: query.q,
         role: query.role,
         limit: query.limit,
-      });
+      };
+      if (query.role === "recipient") {
+        const connections = await app.services.prisma.inboxConnection.findMany({
+          where: {
+            workspaceId: params.workspaceId,
+            status: { in: ["ACTIVE", "REQUIRES_REAUTH", "ERROR"] },
+          },
+          select: { email: true },
+        });
+        participantArgs.monitoredEmails = connections.map((c) => c.email);
+      }
+
+      const participants = await searchEmailParticipants(
+        app.services.prisma,
+        participantArgs
+      );
 
       return reply.send({ participants });
     }

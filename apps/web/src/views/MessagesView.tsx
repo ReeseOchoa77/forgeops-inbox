@@ -1794,17 +1794,6 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             >
               Sent
             </button>
-            {!isViewer && (
-              <button
-                type="button"
-                data-testid="inbox-primary-drafts"
-                aria-pressed={isDraftsView}
-                onClick={() => selectDirectionFilter(isDraftsView ? '' : 'drafts')}
-                className={`inbox-chip${isDraftsView ? ' is-active' : ''}`}
-              >
-                Drafts{draftCount > 0 ? ` (${draftCount})` : ''}
-              </button>
-            )}
             {!(isAllMailboxes && !canSeeAllPersonal) &&
               !(!isAllMailboxes && !canSeeAllPersonal && !isOwnInbox) && (
                 <button
@@ -1847,6 +1836,17 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             )}
           </div>
           <div className="inbox-filter-group inbox-filter-group-trash">
+            {!isViewer && (
+              <button
+                type="button"
+                data-testid="inbox-primary-drafts"
+                aria-pressed={isDraftsView}
+                onClick={() => selectDirectionFilter(isDraftsView ? '' : 'drafts')}
+                className={`inbox-chip${isDraftsView ? ' is-active' : ''}`}
+              >
+                Drafts{draftCount > 0 ? ` (${draftCount})` : ''}
+              </button>
+            )}
             <button
               type="button"
               data-testid="inbox-primary-trash"
