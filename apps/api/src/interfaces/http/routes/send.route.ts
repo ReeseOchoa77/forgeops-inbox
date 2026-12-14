@@ -11,6 +11,10 @@ import {
   validateOutboundUpload,
   type OutboundAttachment,
 } from "../../../application/services/outbound-attachments.js";
+import {
+  deleteComposeDraft,
+  loadDraftOutboundAttachments,
+} from "../../../application/services/compose-drafts.js";
 import { getSessionFromRequest } from "../authentication.js";
 
 const paramsSchema = z.object({
@@ -38,6 +42,8 @@ const sendBodySchema = z.object({
    * Persisted as USER_EXPLICIT classification. Defaults to GENERAL.
    */
   businessTypeKey: z.string().min(1).max(50).optional().default("GENERAL"),
+  /** ForgeOps saved draft — merge staged draft files, then delete after successful send. */
+  composeDraftId: z.string().min(1).optional(),
 });
 
 interface ParsedAttachment {
@@ -672,6 +678,45 @@ export const registerSendRoutes = async (
         }
       }
 
+      if (body.composeDraftId) {
+        try {
+          const draftFiles = await loadDraftOutboundAttachments({
+            prisma: app.services.prisma,
+            storage: app.services.attachmentStorage,
+            workspaceId: params.workspaceId,
+            userId: session.userId,
+            draftId: body.composeDraftId,
+          });
+          for (const att of draftFiles) {
+            const validated = validateOutboundUpload({
+              filename: att.filename,
+              sizeBytes: att.data.length,
+              maxBytes: maxUploadBytes,
+            });
+            if (!validated.ok) {
+              return reply.code(400).send({ message: validated.message });
+            }
+            attachments.push({
+              filename: validated.filename,
+              mimeType: att.mimeType,
+              data: att.data,
+              source: "UPLOAD",
+            });
+          }
+        } catch (e) {
+          const statusCode =
+            e && typeof e === "object" && "statusCode" in e
+              ? Number((e as { statusCode: number }).statusCode)
+              : 500;
+          return reply
+            .code(statusCode >= 400 && statusCode < 600 ? statusCode : 500)
+            .send({
+              message:
+                e instanceof Error ? e.message : "Failed to load draft attachments",
+            });
+        }
+      }
+
       if (attachments.length > 10) {
         return reply.code(400).send({ message: "Maximum 10 attachments per message" });
       }
@@ -805,9 +850,27 @@ export const registerSendRoutes = async (
             bodyFormat: body.bodyFormat,
             existingAttachmentCount: body.existingAttachmentIds.length,
             persistedMessageId,
+            composeDraftId: body.composeDraftId ?? null,
           },
           request
         });
+
+        if (body.composeDraftId) {
+          try {
+            await deleteComposeDraft({
+              prisma: app.services.prisma,
+              storage: app.services.attachmentStorage,
+              workspaceId: params.workspaceId,
+              userId: session.userId,
+              draftId: body.composeDraftId,
+            });
+          } catch {
+            request.log.warn({
+              event: "compose_draft_delete_after_send_failed",
+              draftId: body.composeDraftId,
+            });
+          }
+        }
 
         return reply.send({
           status: "sent",

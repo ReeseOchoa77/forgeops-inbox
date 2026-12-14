@@ -25,6 +25,7 @@ import {
   InboxJobTag,
 } from '../components/JobAssignPicker'
 import { EmailJobAssignmentDialog } from '../components/EmailJobAssignmentDialog'
+import { ComposeDraftsPanel } from '../components/ComposeDraftsPanel'
 import { InboxSmartSearch } from '../components/InboxSmartSearch'
 import type { InboxParticipant } from '@forgeops/shared/inbox-participant-match'
 import {
@@ -287,6 +288,8 @@ interface Props {
   /** When set (detail open from Inbox), mark that row read locally without refetch. */
   openedMessageId?: string | null
   onCompose?: () => void
+  onOpenComposeDraft?: (draftId: string) => void
+  draftsRefreshKey?: number
 }
 
 const PAGE_SIZE = 30
@@ -306,10 +309,10 @@ const INBOX_TABS: Array<{ key: InboxTab; label: string }> = [
   { key: 'TRASH', label: 'Trash' },
 ]
 
-type ReadFilter = '' | 'unread' | 'read' | 'sent'
+type ReadFilter = '' | 'unread' | 'read' | 'sent' | 'drafts'
 type PriorityKey = 'LOW' | 'NORMAL' | 'HIGH'
 
-export function MessagesView({ workspaceId, connectionId, onSelectMessage, userRole, userEmail, userId, connections, breakpoint = 'desktop', openedMessageId = null, onCompose }: Props) {
+export function MessagesView({ workspaceId, connectionId, onSelectMessage, userRole, userEmail, userId, connections, breakpoint = 'desktop', openedMessageId = null, onCompose, onOpenComposeDraft, draftsRefreshKey = 0 }: Props) {
   const isViewer = userRole === 'VIEWER'
   const isAllMailboxes = isAllMailboxesConnectionId(connectionId)
   const canSeeAllPersonal = userRole === 'ADMIN' || userRole === 'OWNER'
@@ -327,9 +330,13 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
     typeof Intl !== 'undefined'
       ? Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
       : 'UTC'
+  const initialDirectionFilter =
+    initialPersisted.readFilter === 'drafts'
+      ? ''
+      : (initialPersisted.readFilter as '' | 'unread' | 'read' | 'sent')
   const initialFilters = buildInboxMessageListFilters({
     inboxTab: initialPersisted.inboxTab as InboxTab,
-    readFilter: initialPersisted.readFilter as ReadFilter,
+    readFilter: initialDirectionFilter,
     dateRange: initialPersisted.dateRange as '' | 'TODAY' | 'WEEK' | 'MONTH',
     timezone: initialTimezone,
     jobFilter: initialPersisted.jobFilter,
@@ -435,6 +442,28 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   const isUnclassified = inboxTab === 'UNCLASSIFIED'
   const isBusiness = inboxTab !== 'PERSONAL' && inboxTab !== 'TRASH' && !isUnclassified
   const isSentView = readFilter === 'sent'
+  const isDraftsView = readFilter === 'drafts'
+  const [draftCount, setDraftCount] = useState(0)
+
+  useEffect(() => {
+    if (!workspaceId || isViewer) {
+      setDraftCount(0)
+      return
+    }
+    const mailboxFilter = isAllMailboxes ? undefined : connectionId
+    let cancelled = false
+    api
+      .listComposeDrafts(workspaceId, mailboxFilter)
+      .then((r) => {
+        if (!cancelled) setDraftCount(r.total)
+      })
+      .catch(() => {
+        if (!cancelled) setDraftCount(0)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [workspaceId, connectionId, isAllMailboxes, isViewer, draftsRefreshKey, isDraftsView])
   /** Business subtype chrome (priority/job/type columns) — not on Personal, Trash, Unclassified. */
   const showBusinessChrome = isBusiness
   /** Compact status chrome for the Unclassified tab. */
@@ -492,9 +521,16 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   const participantKey = participantEmailsCacheKey(participantTokens.map((t) => t.email))
 
   const buildFilters = useCallback(() => {
+    const direction: '' | 'unread' | 'read' | 'sent' =
+      readFilter === 'drafts' || readFilter === 'read' || readFilter === ''
+        ? (readFilter === 'drafts' ? '' : readFilter)
+        : readFilter === 'unread' || readFilter === 'sent'
+          ? readFilter
+          : ''
     return buildInboxMessageListFilters({
       inboxTab,
-      readFilter,
+      // Drafts is a separate ForgeOps list — never send as message direction.
+      readFilter: direction,
       dateRange,
       timezone: browserTimeZone,
       jobFilter,
@@ -728,9 +764,13 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
     )
     setDateRange(restored.dateRange as '' | 'TODAY' | 'WEEK' | 'MONTH')
 
+    const restoredDirection =
+      restored.readFilter === 'drafts'
+        ? ''
+        : (restored.readFilter as '' | 'unread' | 'read' | 'sent')
     const filters = buildInboxMessageListFilters({
       inboxTab: restored.inboxTab as InboxTab,
-      readFilter: restored.readFilter as ReadFilter,
+      readFilter: restoredDirection,
       dateRange: restored.dateRange as '' | 'TODAY' | 'WEEK' | 'MONTH',
       timezone: browserTimeZone,
       jobFilter: restored.jobFilter,
@@ -807,6 +847,10 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   useEffect(() => {
     if (connectionResetRef.current) {
       connectionResetRef.current = false
+      return
+    }
+    if (readFilter === 'drafts') {
+      setLoading(false)
       return
     }
     const filters = buildFilters()
@@ -1604,6 +1648,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             role={participantRoleForInbox(isSentView)}
             text={search}
             tokens={participantTokens}
+            placeholder={
+              isSentView
+                ? 'Search emails, recipients, subjects…'
+                : 'Search emails, senders, subjects…'
+            }
             onTextChange={(value, opts) => {
               setSearch(value)
               if (opts?.immediate) setActiveSearch(value)
@@ -1710,6 +1759,17 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             >
               Sent
             </button>
+            {!isViewer && (
+              <button
+                type="button"
+                data-testid="inbox-primary-drafts"
+                aria-pressed={isDraftsView}
+                onClick={() => selectDirectionFilter(isDraftsView ? '' : 'drafts')}
+                className={`inbox-chip${isDraftsView ? ' is-active' : ''}`}
+              >
+                Drafts{draftCount > 0 ? ` (${draftCount})` : ''}
+              </button>
+            )}
             {!(isAllMailboxes && !canSeeAllPersonal) &&
               !(!isAllMailboxes && !canSeeAllPersonal && !isOwnInbox) && (
                 <button
@@ -1826,7 +1886,21 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         </div>
       </div>
 
+      {/* Drafts folder (ForgeOps-managed — not provider sync) */}
+      {isDraftsView && onOpenComposeDraft && (
+        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          <ComposeDraftsPanel
+            workspaceId={workspaceId}
+            connectionId={connectionId}
+            onOpenDraft={onOpenComposeDraft}
+            onComposeNew={() => onCompose?.()}
+            refreshKey={draftsRefreshKey}
+          />
+        </div>
+      )}
+
       {/* Message list */}
+      {!isDraftsView && (
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {loading && messages.length === 0 ? (
           <div className="inbox-skeleton" aria-busy="true" aria-label="Loading inbox">
@@ -1890,6 +1964,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
           </div>
         )}
       </div>
+      )}
       {assignmentTarget && (
         <EmailJobAssignmentDialog
           workspaceId={workspaceId}

@@ -18,6 +18,8 @@ type Props = {
   tokens: InboxParticipant[]
   onTextChange: (value: string, opts?: { immediate?: boolean }) => void
   onTokensChange: (tokens: InboxParticipant[]) => void
+  /** Context-aware placeholder (Business vs Sent). */
+  placeholder?: string
 }
 
 export function InboxSmartSearch({
@@ -27,6 +29,7 @@ export function InboxSmartSearch({
   tokens,
   onTextChange,
   onTokensChange,
+  placeholder = 'Search emails…',
 }: Props) {
   const listboxId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -201,7 +204,7 @@ export function InboxSmartSearch({
               ? `${listboxId}-opt-${activeIndex}`
               : undefined
           }
-          placeholder={tokens.length === 0 ? 'Search emails…' : ''}
+          placeholder={tokens.length === 0 ? placeholder : ''}
           value={text}
           onChange={(e) => {
             setHighlightedEmail(null)

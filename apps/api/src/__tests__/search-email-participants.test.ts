@@ -34,11 +34,12 @@ describe("searchEmailParticipants", () => {
     expect(out[0]?.name).toBe("Reese Ochoa");
   });
 
-  it("uses recipient To/Cc fields when role is recipient", async () => {
+  it("uses recipient To/Cc/Bcc on SENT messages when role is recipient", async () => {
     const findMany = vi.fn(async () => [
       {
         toAddresses: [{ email: "gc@builder.com", name: "GC" }],
         ccAddresses: [{ email: "reese.ochoa@neruanet.ai", name: "Reese Ochoa" }],
+        bccAddresses: [],
       },
     ]);
     const out = await searchEmailParticipants(
@@ -47,12 +48,16 @@ describe("searchEmailParticipants", () => {
     );
     expect(findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: expect.objectContaining({ workspaceId: "ws-9" }),
+        where: expect.objectContaining({
+          workspaceId: "ws-9",
+          direction: "SENT",
+        }),
       })
     );
     const payload = JSON.stringify(findMany.mock.calls[0]);
     expect(payload).toContain("toAddresses");
     expect(payload).toContain("ccAddresses");
+    expect(payload).toContain("bccAddresses");
     expect(out).toEqual([
       { email: "reese.ochoa@neruanet.ai", name: "Reese Ochoa" },
     ]);

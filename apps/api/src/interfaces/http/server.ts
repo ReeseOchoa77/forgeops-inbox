@@ -67,6 +67,7 @@ import { registerInboxActionsRoutes } from "./routes/inbox-actions.route.js";
 import { registerImportRoutes } from "./routes/import.route.js";
 import { registerAiImportRoutes } from "./routes/ai-import.route.js";
 import { registerSendRoutes } from "./routes/send.route.js";
+import { registerComposeDraftRoutes } from "./routes/compose-drafts.route.js";
 import { registerEmailContactRoutes } from "./routes/email-contacts.route.js";
 import { registerEmailParticipantRoutes } from "./routes/email-participants.route.js";
 import { registerAttachmentRoutes } from "./routes/attachment.route.js";
@@ -460,6 +461,7 @@ export const buildServer = async () => {
 
   await registerAiImportRoutes(app);
   await registerSendRoutes(app);
+  await registerComposeDraftRoutes(app);
   await registerEmailContactRoutes(app);
   await registerEmailParticipantRoutes(app);
   await registerAttachmentRoutes(app);

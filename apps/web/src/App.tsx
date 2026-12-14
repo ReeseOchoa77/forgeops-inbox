@@ -1,6 +1,17 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { api, type SessionResponse, type ConnectionSummary, type JobSummary } from './api'
-import { ComposeEditor, type ComposeSendPayload } from './components/ComposeEditor'
+import {
+  ComposeEditor,
+  type ComposeDraftSavePayload,
+  type ComposeExistingAttachment,
+  type ComposeSendPayload,
+} from './components/ComposeEditor'
+import {
+  clearComposeSession,
+  composeSessionHasMeaningfulContent,
+  loadComposeSession,
+  type ComposeSessionState,
+} from './compose-session'
 import { useBreakpoint } from './hooks/useBreakpoint'
 import { uiPx } from './ui-scale'
 
@@ -41,6 +52,7 @@ import {
   type RestorablePage,
 } from './workspace-state'
 import { ThemeProvider } from './theme'
+import { AttachmentClipboardIndicator } from './components/AttachmentClipboardPanel'
 
 const SHOW_DEV_INDICATOR = shouldShowDevelopmentIndicator(import.meta.env)
 
@@ -111,8 +123,16 @@ export default function App() {
   const [accessDenied, setAccessDenied] = useState(false)
   const [connectionNotice, setConnectionNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null)
   const [showCompose, setShowCompose] = useState(false)
+  const [composeMinimized, setComposeMinimized] = useState(false)
+  const [composeExpanded, setComposeExpanded] = useState(false)
   const [composeSending, setComposeSending] = useState(false)
+  const [composeSavingDraft, setComposeSavingDraft] = useState(false)
   const [composeError, setComposeError] = useState<string | null>(null)
+  const [composeDraftError, setComposeDraftError] = useState<string | null>(null)
+  const [composeBootstrap, setComposeBootstrap] = useState<Partial<ComposeSessionState> | null>(null)
+  const [composeDraftAttachments, setComposeDraftAttachments] = useState<ComposeExistingAttachment[]>([])
+  const [composeNotice, setComposeNotice] = useState<string | null>(null)
+  const [draftsRefreshKey, setDraftsRefreshKey] = useState(0)
   const [sendableMailboxes, setSendableMailboxes] = useState<Array<{
     id: string
     email: string
@@ -554,15 +574,100 @@ export default function App() {
     setPage('job-detail')
   }
 
-  const openCompose = () => {
-    setComposeError(null)
-    setShowCompose(true)
+  const ensureSendableMailboxes = () => {
     if (!workspaceId) return
     setSendableLoading(true)
     api.getSendableMailboxes(workspaceId)
       .then((r) => setSendableMailboxes(r.mailboxes))
       .catch(() => setSendableMailboxes([]))
       .finally(() => setSendableLoading(false))
+  }
+
+  const openCompose = (opts?: { forceNew?: boolean }) => {
+    setComposeError(null)
+    setComposeDraftError(null)
+    setComposeMinimized(false)
+    setComposeExpanded(false)
+    const userId = session?.user?.id
+    if (!opts?.forceNew && workspaceId && userId) {
+      const existing = loadComposeSession({ workspaceId, userId })
+      setComposeBootstrap(existing)
+      setComposeDraftAttachments(existing?.existingAttachments?.map((a) => ({
+        id: a.id,
+        filename: a.filename,
+        sizeBytes: a.sizeBytes,
+        mimeType: a.mimeType,
+        fromDraft: Boolean(existing.savedDraftId),
+      })) ?? [])
+    } else if (opts?.forceNew && workspaceId && userId) {
+      clearComposeSession({ workspaceId, userId })
+      setComposeBootstrap(null)
+      setComposeDraftAttachments([])
+    } else {
+      setComposeBootstrap(null)
+      setComposeDraftAttachments([])
+    }
+    setShowCompose(true)
+    ensureSendableMailboxes()
+  }
+
+  const openComposeDraft = async (draftId: string) => {
+    const userId = session?.user?.id
+    if (!workspaceId || !userId) return
+    const unfinished = loadComposeSession({ workspaceId, userId })
+    if (unfinished && composeSessionHasMeaningfulContent(unfinished) && unfinished.savedDraftId !== draftId) {
+      const proceed = window.confirm(
+        'You have an unfinished email. Opening this draft will replace that unfinished composition in the composer. Continue?'
+      )
+      if (!proceed) return
+    }
+    setComposeError(null)
+    setComposeDraftError(null)
+    try {
+      const { draft } = await api.getComposeDraft(workspaceId, draftId)
+      const boot: Partial<ComposeSessionState> = {
+        inboxConnectionId: draft.inboxConnectionId,
+        to: draft.to,
+        cc: draft.cc,
+        bcc: draft.bcc,
+        subject: draft.subject,
+        bodyHtml: draft.bodyHtml,
+        businessTypeKey: draft.businessTypeKey,
+        existingAttachmentIds: draft.existingAttachmentIds,
+        existingAttachments: draft.existingAttachments,
+        savedDraftId: draft.id,
+        updatedAt: Date.now(),
+      }
+      setComposeBootstrap(boot)
+      setComposeDraftAttachments(
+        draft.draftAttachments.map((a) => ({
+          id: a.id,
+          filename: a.filename,
+          sizeBytes: a.sizeBytes,
+          mimeType: a.mimeType,
+          fromDraft: true,
+        }))
+      )
+      setComposeMinimized(false)
+      setComposeExpanded(false)
+      setShowCompose(true)
+      ensureSendableMailboxes()
+    } catch (e) {
+      setComposeNotice(e instanceof Error ? e.message : 'Failed to open draft')
+    }
+  }
+
+  const closeComposePreserving = () => {
+    setShowCompose(false)
+    setComposeMinimized(false)
+    setComposeExpanded(false)
+  }
+
+  const handleComposeDiscarded = () => {
+    setComposeBootstrap(null)
+    setComposeDraftAttachments([])
+    setShowCompose(false)
+    setComposeMinimized(false)
   }
 
   const handleNewComposeSend = async (payload: ComposeSendPayload) => {
@@ -580,12 +685,54 @@ export default function App() {
         files: payload.files,
         existingAttachmentIds: payload.existingAttachmentIds,
         businessTypeKey: payload.businessTypeKey,
+        composeDraftId: payload.savedDraftId ?? undefined,
       })
+      if (session?.user?.id) {
+        clearComposeSession({ workspaceId, userId: session.user.id })
+      }
+      setComposeBootstrap(null)
+      setComposeDraftAttachments([])
       setShowCompose(false)
+      setComposeMinimized(false)
+      setDraftsRefreshKey((k) => k + 1)
+      setComposeNotice('Email sent')
     } catch (e) {
       setComposeError(e instanceof Error ? e.message : 'Failed to send')
     } finally {
       setComposeSending(false)
+    }
+  }
+
+  const handleSaveComposeDraft = async (payload: ComposeDraftSavePayload) => {
+    setComposeSavingDraft(true)
+    setComposeDraftError(null)
+    try {
+      await api.saveComposeDraft(workspaceId, {
+        draftId: payload.draftId,
+        inboxConnectionId: payload.inboxConnectionId,
+        to: payload.to,
+        cc: payload.cc,
+        bcc: payload.bcc,
+        subject: payload.subject,
+        bodyHtml: payload.html,
+        businessTypeKey: payload.businessTypeKey,
+        existingAttachmentIds: payload.existingAttachmentIds,
+        keepDraftAttachmentIds: payload.keepDraftAttachmentIds,
+        files: payload.files,
+      })
+      if (session?.user?.id) {
+        clearComposeSession({ workspaceId, userId: session.user.id })
+      }
+      setComposeBootstrap(null)
+      setComposeDraftAttachments([])
+      setShowCompose(false)
+      setComposeMinimized(false)
+      setDraftsRefreshKey((k) => k + 1)
+      setComposeNotice('Draft saved')
+    } catch (e) {
+      setComposeDraftError(e instanceof Error ? e.message : 'Failed to save draft')
+    } finally {
+      setComposeSavingDraft(false)
     }
   }
 
@@ -809,6 +956,13 @@ export default function App() {
             <span style={{ flex: 1, fontWeight: 600, fontSize: 15, textAlign: 'center', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {PAGE_TITLES[page]}
             </span>
+            {workspaceId && session.user?.id && (
+              <AttachmentClipboardIndicator
+                workspaceId={workspaceId}
+                userId={session.user.id}
+                onCompose={connections.length > 0 ? openCompose : undefined}
+              />
+            )}
             <span style={{
               width: 32, height: 32, borderRadius: '50%', background: 'var(--fo-accent-soft)', color: 'var(--fo-accent)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -824,6 +978,14 @@ export default function App() {
             </span>
 
             <div style={{ flex: 1 }} />
+
+            {workspaceId && session.user?.id && (
+              <AttachmentClipboardIndicator
+                workspaceId={workspaceId}
+                userId={session.user.id}
+                onCompose={connections.length > 0 ? openCompose : undefined}
+              />
+            )}
 
             {connections.length > 0 && ['inbox', 'tasks', 'review', 'message-detail'].includes(page) && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -938,7 +1100,9 @@ export default function App() {
                     ? selectedMessageId
                     : null
                 }
-                onCompose={connections.length > 0 ? openCompose : undefined}
+                onCompose={connections.length > 0 ? () => openCompose() : undefined}
+                onOpenComposeDraft={connections.length > 0 ? openComposeDraft : undefined}
+                draftsRefreshKey={draftsRefreshKey}
               />
             </div>
           )}
@@ -1106,36 +1270,128 @@ export default function App() {
         </div>
       </div>
 
+      {composeNotice && (
+        <div
+          role="status"
+          style={{
+            position: 'fixed', bottom: 24, right: 24, zIndex: 1100,
+            padding: '10px 14px', borderRadius: 8, fontSize: 13,
+            background: 'var(--fo-bg-elevated)', color: 'var(--fo-text-primary)',
+            border: '1px solid var(--fo-border)', boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+          }}
+        >
+          {composeNotice}
+          <button
+            type="button"
+            onClick={() => setComposeNotice(null)}
+            style={{ marginLeft: 10, background: 'none', border: 'none', cursor: 'pointer', color: 'var(--fo-text-muted)' }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* Minimized compose bar */}
+      {showCompose && composeMinimized && (
+        <button
+          type="button"
+          data-testid="compose-minimized-bar"
+          onClick={() => setComposeMinimized(false)}
+          style={{
+            position: 'fixed', right: 16, bottom: 16, zIndex: 1000,
+            padding: '10px 16px', borderRadius: 8, cursor: 'pointer',
+            background: 'var(--fo-btn-primary-bg)', color: 'var(--fo-btn-primary-text)',
+            border: 'none', boxShadow: '0 8px 24px rgba(0,0,0,0.2)', fontSize: 13, fontWeight: 600,
+          }}
+        >
+          Resume compose
+        </button>
+      )}
+
       {/* Compose modal — centered */}
-      {showCompose && (
+      {showCompose && !composeMinimized && (
         <div style={{
           position: 'fixed', inset: 0, background: 'var(--fo-bg-overlay)', zIndex: 1000,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: isPhone ? 0 : 24
+          display: 'flex', alignItems: isPhone ? 'stretch' : 'flex-end', justifyContent: isPhone ? 'center' : 'flex-end',
+          padding: isPhone ? 0 : 16,
         }}>
           <div style={{
-            width: isPhone ? '100%' : 'min(920px, 96vw)', maxHeight: isPhone ? '100vh' : '90vh',
-            height: isPhone ? '100%' : undefined,
+            width: isPhone ? '100%' : composeExpanded ? 'min(1100px, 96vw)' : 'min(720px, 96vw)',
+            maxHeight: isPhone ? '100vh' : composeExpanded ? '94vh' : '85vh',
+            height: isPhone ? '100%' : composeExpanded ? '94vh' : 'min(720px, 85vh)',
             background: 'var(--fo-bg-card)', borderRadius: isPhone ? 0 : 12,
-            boxShadow: '0 16px 48px rgba(0,0,0,0.22)', display: 'flex', flexDirection: 'column', overflow: 'hidden'
+            boxShadow: '0 16px 48px rgba(0,0,0,0.22)', display: 'flex', flexDirection: 'column', overflow: 'hidden',
           }}>
             <div style={{
-              padding: '14px 18px', borderBottom: '1px solid var(--fo-border)',
-              display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0
+              padding: '8px 12px', borderBottom: '1px solid var(--fo-border)',
+              display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0,
             }}>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--fo-text-primary)' }}>Compose Email</h3>
-              <button onClick={() => setShowCompose(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: 'var(--fo-text-muted)', minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>&times;</button>
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: 'var(--fo-text-primary)' }}>Compose Email</h3>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                {!isPhone && (
+                  <>
+                    <button
+                      type="button"
+                      title="Minimize"
+                      aria-label="Minimize"
+                      onClick={() => setComposeMinimized(true)}
+                      style={{
+                        background: 'none', border: 'none', cursor: 'pointer', fontSize: 16,
+                        color: 'var(--fo-text-muted)', minWidth: 40, minHeight: 40,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      }}
+                    >
+                      –
+                    </button>
+                    <button
+                      type="button"
+                      title={composeExpanded ? 'Restore size' : 'Expand'}
+                      aria-label={composeExpanded ? 'Restore size' : 'Expand'}
+                      onClick={() => setComposeExpanded((v) => !v)}
+                      style={{
+                        background: 'none', border: 'none', cursor: 'pointer', fontSize: 14,
+                        color: 'var(--fo-text-muted)', minWidth: 40, minHeight: 40,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      }}
+                    >
+                      {composeExpanded ? '⧉' : '▢'}
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  title="Close (keeps unfinished email)"
+                  aria-label="Close"
+                  onClick={closeComposePreserving}
+                  style={{
+                    background: 'none', border: 'none', cursor: 'pointer', fontSize: 18,
+                    color: 'var(--fo-text-muted)', minWidth: 40, minHeight: 40,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  }}
+                >
+                  &times;
+                </button>
+              </div>
             </div>
-            <div style={{ padding: 18, overflow: 'auto', flex: 1, minHeight: 0 }}>
+            <div style={{ padding: '10px 14px 12px', overflow: 'hidden', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
               <ComposeEditor
+                key={composeBootstrap?.savedDraftId ?? composeBootstrap?.updatedAt ?? 'new'}
                 workspaceId={workspaceId}
+                userId={session.user?.id}
                 sendableMailboxes={sendableMailboxes}
                 mailboxesLoading={sendableLoading}
                 onSend={handleNewComposeSend}
                 sending={composeSending}
                 sendError={composeError}
                 sendLabel="Send"
-                onCancel={() => setShowCompose(false)}
+                onClose={closeComposePreserving}
+                onDiscarded={handleComposeDiscarded}
+                onSaveDraft={handleSaveComposeDraft}
+                savingDraft={composeSavingDraft}
+                draftError={composeDraftError}
+                persistUnfinished
+                bootstrap={composeBootstrap}
+                draftAttachments={composeDraftAttachments}
               />
             </div>
           </div>

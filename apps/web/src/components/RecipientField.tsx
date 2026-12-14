@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, type EmailContactSuggestion } from '../api'
 import { isValidEmail, normalizeRecipientEmail } from '../recipient-utils'
 
@@ -13,6 +13,10 @@ interface Props {
   onChange: (emails: string[]) => void
   disabled?: boolean
   placeholder?: string
+  /** Label and input on one horizontal row (compact composer). */
+  compact?: boolean
+  /** Optional trailing controls (e.g. Cc/Bcc toggles on the To row). */
+  trailing?: ReactNode
 }
 
 export function RecipientField({
@@ -22,6 +26,8 @@ export function RecipientField({
   onChange,
   disabled,
   placeholder,
+  compact = false,
+  trailing,
 }: Props) {
   const [draft, setDraft] = useState('')
   const [suggestions, setSuggestions] = useState<EmailContactSuggestion[]>([])
@@ -124,72 +130,98 @@ export function RecipientField({
     }
   }
 
+  const inputBox = (
+    <div style={{
+      display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center',
+      border: '1px solid var(--fo-border)', borderRadius: 6,
+      padding: compact ? '3px 6px' : '6px 8px',
+      background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
+      position: 'relative', minHeight: compact ? 30 : 38, flex: 1, minWidth: 0,
+    }}>
+      {emails.map((email, i) => (
+        <span key={`${email}-${i}`} style={{
+          display: 'inline-flex', alignItems: 'center', gap: 4,
+          background: 'var(--fo-accent-soft)', color: 'var(--fo-text-secondary)', borderRadius: 999,
+          padding: compact ? '2px 6px' : '3px 8px', fontSize: 12, fontWeight: 500,
+        }}>
+          {email}
+          {!disabled && (
+            <button
+              type="button"
+              onClick={() => removeAt(i)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--fo-text-muted)', padding: 0, lineHeight: 1, fontSize: 14 }}
+              aria-label={`Remove ${email}`}
+            >&times;</button>
+          )}
+        </span>
+      ))}
+      <input
+        type="text"
+        value={draft}
+        disabled={disabled}
+        placeholder={emails.length === 0 ? (placeholder ?? 'name@company.com') : ''}
+        onChange={(e) => { setDraft(e.target.value); setError('') }}
+        onKeyDown={onKeyDown}
+        onBlur={() => {
+          if (draft.trim()) commitEmail(draft)
+        }}
+        style={{
+          flex: 1, minWidth: 100, border: 'none', outline: 'none',
+          fontSize: 13, background: 'transparent', padding: '2px 0',
+          color: 'var(--fo-text-primary)',
+        }}
+      />
+      {open && suggestions.length > 0 && (
+        <div style={{
+          position: 'absolute', left: 0, right: 0, top: '100%', marginTop: 4, zIndex: 20,
+          background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8,
+          boxShadow: '0 8px 24px rgba(0,0,0,0.12)', maxHeight: 220, overflowY: 'auto',
+        }}>
+          {suggestions.map((s, i) => (
+            <button
+              key={s.email}
+              type="button"
+              onMouseDown={(e) => { e.preventDefault(); commitEmail(s.email) }}
+              style={{
+                display: 'block', width: '100%', textAlign: 'left',
+                padding: '8px 12px', border: 'none', cursor: 'pointer',
+                background: i === activeIndex ? 'var(--fo-accent-soft)' : 'var(--fo-bg-card)', fontSize: 13,
+                color: 'var(--fo-text-primary)',
+              }}
+            >
+              <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{s.name || s.email}</div>
+              <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>
+                {s.email}{s.organization ? ` · ${s.organization}` : ''}
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+
+  if (compact) {
+    return (
+      <div style={{ marginBottom: 4 }} ref={wrapRef}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+          <label style={{
+            fontSize: 12, color: 'var(--fo-text-muted)', fontWeight: 600,
+            width: 36, flexShrink: 0, paddingTop: 6, textAlign: 'right',
+          }}>
+            {label}
+          </label>
+          {inputBox}
+          {trailing}
+        </div>
+        {error && <div style={{ color: 'var(--fo-danger)', fontSize: 11, marginTop: 2, marginLeft: 44 }}>{error}</div>}
+      </div>
+    )
+  }
+
   return (
     <div style={{ marginBottom: 10 }} ref={wrapRef}>
       <label style={{ fontSize: 12, color: 'var(--fo-text-muted)', display: 'block', marginBottom: 4 }}>{label}</label>
-      <div style={{
-        display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center',
-        border: '1px solid var(--fo-border)', borderRadius: 6, padding: '6px 8px', background: disabled ? 'var(--fo-bg-subtle)' : 'var(--fo-bg-card)',
-        position: 'relative', minHeight: 38,
-      }}>
-        {emails.map((email, i) => (
-          <span key={`${email}-${i}`} style={{
-            display: 'inline-flex', alignItems: 'center', gap: 4,
-            background: 'var(--fo-accent-soft)', color: 'var(--fo-text-secondary)', borderRadius: 999,
-            padding: '3px 8px', fontSize: 12, fontWeight: 500,
-          }}>
-            {email}
-            {!disabled && (
-              <button
-                type="button"
-                onClick={() => removeAt(i)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--fo-text-muted)', padding: 0, lineHeight: 1, fontSize: 14 }}
-                aria-label={`Remove ${email}`}
-              >&times;</button>
-            )}
-          </span>
-        ))}
-        <input
-          type="text"
-          value={draft}
-          disabled={disabled}
-          placeholder={emails.length === 0 ? (placeholder ?? 'name@company.com') : ''}
-          onChange={(e) => { setDraft(e.target.value); setError('') }}
-          onKeyDown={onKeyDown}
-          onBlur={() => {
-            if (draft.trim()) commitEmail(draft)
-          }}
-          style={{
-            flex: 1, minWidth: 140, border: 'none', outline: 'none',
-            fontSize: 13, background: 'transparent', padding: '2px 0',
-          }}
-        />
-        {open && suggestions.length > 0 && (
-          <div style={{
-            position: 'absolute', left: 0, right: 0, top: '100%', marginTop: 4, zIndex: 20,
-            background: 'var(--fo-bg-card)', border: '1px solid var(--fo-border)', borderRadius: 8,
-            boxShadow: '0 8px 24px rgba(0,0,0,0.12)', maxHeight: 220, overflowY: 'auto',
-          }}>
-            {suggestions.map((s, i) => (
-              <button
-                key={s.email}
-                type="button"
-                onMouseDown={(e) => { e.preventDefault(); commitEmail(s.email) }}
-                style={{
-                  display: 'block', width: '100%', textAlign: 'left',
-                  padding: '8px 12px', border: 'none', cursor: 'pointer',
-                  background: i === activeIndex ? 'var(--fo-accent-soft)' : 'var(--fo-bg-card)', fontSize: 13,
-                }}
-              >
-                <div style={{ fontWeight: 600, color: 'var(--fo-text-primary)' }}>{s.name || s.email}</div>
-                <div style={{ fontSize: 12, color: 'var(--fo-text-muted)' }}>
-                  {s.email}{s.organization ? ` · ${s.organization}` : ''}
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      {inputBox}
       {error && <div style={{ color: 'var(--fo-danger)', fontSize: 11, marginTop: 4 }}>{error}</div>}
     </div>
   )

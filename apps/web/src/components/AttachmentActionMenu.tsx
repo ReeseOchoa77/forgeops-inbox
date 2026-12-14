@@ -2,27 +2,54 @@ import { useState, type MouseEvent } from 'react'
 import { type StoredAttachment } from '../api'
 import {
   appendCopiedAttachments,
-  copyAttachmentToClipboard,
+  describeClipboardAddResult,
+  type CopiedAttachmentRef,
 } from '../attachment-clipboard'
+
+export type CopyAttachmentMeta = {
+  userId?: string
+  sourceSubject?: string | null
+  sourceJobLabel?: string | null
+}
 
 type Props = {
   workspaceId: string
   attachment: Pick<
     StoredAttachment,
     'id' | 'filename' | 'mimeType' | 'sizeBytes' | 'uploadStatus'
-  > & { sourceEmailMessageId?: string }
+  > & { sourceEmailMessageId?: string; isInline?: boolean }
   sourceEmailMessageId: string
-  /** When true, Copy appends instead of replacing the clipboard. */
+  /** @deprecated Copy is always additive; kept for call-site compatibility. */
   appendOnCopy?: boolean
-  onCopied?: (filename: string) => void
+  meta?: CopyAttachmentMeta
+  onCopied?: (message: string) => void
 }
 
-/** Direct Copy control — places attachment ref on the ForgeOps internal clipboard. */
+function toRef(
+  workspaceId: string,
+  sourceEmailMessageId: string,
+  attachment: Props['attachment'],
+  meta?: CopyAttachmentMeta
+): CopiedAttachmentRef {
+  return {
+    attachmentId: attachment.id,
+    filename: attachment.filename,
+    mimeType: attachment.mimeType,
+    sizeBytes: attachment.sizeBytes,
+    sourceEmailMessageId,
+    workspaceId,
+    userId: meta?.userId,
+    sourceSubject: meta?.sourceSubject ?? null,
+    sourceJobLabel: meta?.sourceJobLabel ?? null,
+  }
+}
+
+/** Direct Copy control — adds attachment ref to the ForgeOps Attachment Clipboard (additive). */
 export function AttachmentActionMenu({
   workspaceId,
   attachment,
   sourceEmailMessageId,
-  appendOnCopy = false,
+  meta,
   onCopied,
 }: Props) {
   const [flash, setFlash] = useState<string | null>(null)
@@ -32,19 +59,13 @@ export function AttachmentActionMenu({
     e.preventDefault()
     e.stopPropagation()
     if (!canCopy) return
-    const ref = {
-      attachmentId: attachment.id,
-      filename: attachment.filename,
-      mimeType: attachment.mimeType,
-      sizeBytes: attachment.sizeBytes,
-      sourceEmailMessageId,
-      workspaceId,
-    }
-    if (appendOnCopy) appendCopiedAttachments([ref])
-    else copyAttachmentToClipboard(ref)
-    setFlash(`Copied ${attachment.filename}`)
-    onCopied?.(attachment.filename)
-    window.setTimeout(() => setFlash(null), 2200)
+    const result = appendCopiedAttachments([
+      toRef(workspaceId, sourceEmailMessageId, attachment, meta),
+    ])
+    const message = describeClipboardAddResult(result)
+    setFlash(message)
+    onCopied?.(message)
+    window.setTimeout(() => setFlash(null), 2400)
   }
 
   return (
@@ -52,10 +73,10 @@ export function AttachmentActionMenu({
       <button
         type="button"
         disabled={!canCopy}
-        aria-label="Copy attachment"
+        aria-label="Copy attachment to clipboard"
         title={
           canCopy
-            ? 'Copy attachment to paste into Compose / Reply / Forward'
+            ? 'Add to Attachment Clipboard (does not replace existing items)'
             : 'Attachment is not available in storage yet'
         }
         onClick={handleCopy}
@@ -84,6 +105,9 @@ export function AttachmentActionMenu({
             marginTop: 4,
             zIndex: 60,
             whiteSpace: 'nowrap',
+            maxWidth: 280,
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
             padding: '4px 8px',
             fontSize: 11,
             background: 'var(--fo-btn-primary-bg)',
@@ -99,36 +123,43 @@ export function AttachmentActionMenu({
   )
 }
 
+/** Eligible for Copy All: uploaded and not decorative inline images. */
+export function isCopyAllEligible(
+  a: Pick<StoredAttachment, 'uploadStatus' | 'mimeType'> & { isInline?: boolean }
+): boolean {
+  if (a.uploadStatus !== 'UPLOADED') return false
+  if (a.isInline && (a.mimeType ?? '').toLowerCase().startsWith('image/')) return false
+  return true
+}
+
 export function CopyAllAttachmentsButton({
   workspaceId,
   sourceEmailMessageId,
   attachments,
+  meta,
   onCopied,
 }: {
   workspaceId: string
   sourceEmailMessageId: string
   attachments: Array<
-    Pick<StoredAttachment, 'id' | 'filename' | 'mimeType' | 'sizeBytes' | 'uploadStatus'>
+    Pick<StoredAttachment, 'id' | 'filename' | 'mimeType' | 'sizeBytes' | 'uploadStatus'> & {
+      isInline?: boolean
+    }
   >
-  onCopied?: (count: number) => void
+  meta?: CopyAttachmentMeta
+  onCopied?: (message: string) => void
 }) {
-  const uploaded = attachments.filter((a) => a.uploadStatus === 'UPLOADED')
-  if (uploaded.length < 2) return null
+  const eligible = attachments.filter(isCopyAllEligible)
+  if (eligible.length < 2) return null
   return (
     <button
       type="button"
       onClick={() => {
-        appendCopiedAttachments(
-          uploaded.map((a) => ({
-            attachmentId: a.id,
-            filename: a.filename,
-            mimeType: a.mimeType,
-            sizeBytes: a.sizeBytes,
-            sourceEmailMessageId,
-            workspaceId,
-          }))
+        const result = appendCopiedAttachments(
+          eligible.map((a) => toRef(workspaceId, sourceEmailMessageId, a, meta))
         )
-        onCopied?.(uploaded.length)
+        const message = describeClipboardAddResult(result, { allAttempted: eligible.length })
+        onCopied?.(message)
       }}
       style={{
         background: 'none',
@@ -140,7 +171,7 @@ export function CopyAllAttachmentsButton({
         fontFamily: 'inherit',
       }}
     >
-      Copy all attachments ({uploaded.length})
+      Copy all attachments ({eligible.length})
     </button>
   )
 }

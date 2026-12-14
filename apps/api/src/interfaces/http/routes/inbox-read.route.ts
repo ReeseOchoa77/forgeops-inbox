@@ -1138,7 +1138,12 @@ export const buildMessagesWhere = (input: {
     const term = input.search.trim();
     // Unified search: participant OR content. searchIn=sender is ignored/deprecated.
     // searchIn=id is handled above with an early return.
-    andConditions.push(buildUnifiedInboxSearchOr(term));
+    // Sent → recipient-focused (To/Cc/Bcc + content); else sender + recipients + content.
+    andConditions.push(
+      buildUnifiedInboxSearchOr(term, {
+        participantMode: input.sentOnly ? "recipient" : "all",
+      })
+    );
   }
 
   const fromWhere = buildSenderEmailsWhere(input.fromEmails ?? []);

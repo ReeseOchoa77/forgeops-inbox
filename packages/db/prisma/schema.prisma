@@ -571,6 +571,8 @@ model Workspace {
   jobIntelligenceLabRuns      JobIntelligenceLabRun[]
   intelligenceConfig          WorkspaceIntelligenceConfig?
   aiControlConfig             WorkspaceAiControlConfig?
+  emailComposeDrafts          EmailComposeDraft[]
+  emailComposeDraftAttachments EmailComposeDraftAttachment[]
 }
 
 model User {
@@ -608,6 +610,7 @@ model User {
   jobMatcherEvalExclusions  JobMatcherEvalExclusion[] @relation("JobMatcherEvalExclusionActor")
   jobMatcherEvalGtCorrectionsVerified JobMatcherEvalGroundTruthCorrection[] @relation("JobMatcherEvalGtCorrectionVerifier")
   jobMatcherEvalGtCorrectionsReversed JobMatcherEvalGroundTruthCorrection[] @relation("JobMatcherEvalGtCorrectionReverser")
+  emailComposeDrafts          EmailComposeDraft[]
 }
 
 model ApprovedAccess {
@@ -704,6 +707,7 @@ model InboxConnection {
   workspaceMailboxes WorkspaceMailbox[]
   historicalImports MailboxHistoricalImport[]
   pinnedByMemberships Membership[] @relation("MembershipPinnedMailbox")
+  emailComposeDrafts  EmailComposeDraft[]
 
   @@unique([workspaceId, id])
   @@unique([workspaceId, provider, email])
@@ -714,6 +718,52 @@ model InboxConnection {
   @@index([workspaceId, status])
   @@index([provider, email, ingestionSource])
   @@index([workspaceId, nativeListeningEnabled])
+}
+
+/// ForgeOps-managed compose draft (NOT synced to Gmail/Outlook draft folders).
+/// Distinct from unfinished client composition sessions and from EmailMessage.direction.
+model EmailComposeDraft {
+  id                    String   @id @default(cuid())
+  workspaceId           String
+  userId                String
+  inboxConnectionId     String
+  toAddresses           Json     @default("[]")
+  ccAddresses           Json     @default("[]")
+  bccAddresses          Json     @default("[]")
+  subject               String   @default("")
+  bodyHtml              String   @default("")
+  businessTypeKey       String   @default("GENERAL")
+  /// EmailAttachment IDs reused from inbox/clipboard (validated on read/send).
+  existingAttachmentIds String[] @default([])
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  workspace             Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user                  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inboxConnection       InboxConnection @relation(fields: [inboxConnectionId], references: [id], onDelete: Cascade)
+  attachments           EmailComposeDraftAttachment[]
+
+  @@index([workspaceId, userId, updatedAt])
+  @@index([workspaceId, inboxConnectionId, updatedAt])
+  @@index([userId, updatedAt])
+}
+
+/// Bytes staged for a saved draft (separate from EmailAttachment which requires EmailMessage).
+model EmailComposeDraftAttachment {
+  id          String   @id @default(cuid())
+  draftId     String
+  workspaceId String
+  filename    String
+  mimeType    String
+  sizeBytes   Int
+  storageKey  String
+  checksum    String?
+  createdAt   DateTime @default(now())
+  draft       EmailComposeDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  workspace   Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, storageKey])
+  @@index([draftId])
+  @@index([workspaceId, draftId])
 }
 
 model MailboxHistoricalImport {

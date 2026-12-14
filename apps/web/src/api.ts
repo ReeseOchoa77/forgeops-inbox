@@ -77,6 +77,41 @@ export interface SessionResponse {
   }>;
 }
 
+/** ForgeOps-managed compose draft (not Gmail/Outlook synced). */
+export interface ComposeDraftSummary {
+  id: string
+  inboxConnectionId: string
+  fromEmail: string
+  fromDisplayName: string | null
+  to: string[]
+  cc: string[]
+  bcc: string[]
+  subject: string
+  snippet: string
+  businessTypeKey: string
+  hasAttachments: boolean
+  attachmentCount: number
+  updatedAt: string
+  createdAt: string
+}
+
+export interface ComposeDraftDetail extends ComposeDraftSummary {
+  bodyHtml: string
+  existingAttachmentIds: string[]
+  existingAttachments: Array<{
+    id: string
+    filename: string
+    sizeBytes: number
+    mimeType: string
+  }>
+  draftAttachments: Array<{
+    id: string
+    filename: string
+    sizeBytes: number
+    mimeType: string
+  }>
+}
+
 export type AiControlSubsystemState = {
   enabled: boolean
   productionModelId: string
@@ -1788,11 +1823,14 @@ export const api = {
       existingAttachmentIds?: string[];
       /** Compose Email Type — canonical subtype (USER_EXPLICIT). */
       businessTypeKey?: string;
+      /** ForgeOps saved draft to attach + delete after send. */
+      composeDraftId?: string;
     }
   ) => {
     const files = payload.files ?? [];
     const existingIds = payload.existingAttachmentIds ?? [];
-    const useMultipart = files.length > 0 || existingIds.length > 0;
+    const useMultipart =
+      files.length > 0 || existingIds.length > 0 || Boolean(payload.composeDraftId);
 
     if (!useMultipart) {
       return request<{
@@ -1813,6 +1851,7 @@ export const api = {
           body: payload.body,
           bodyFormat: payload.bodyFormat ?? 'html',
           businessTypeKey: payload.businessTypeKey ?? 'GENERAL',
+          composeDraftId: payload.composeDraftId,
         }),
       });
     }
@@ -1829,6 +1868,9 @@ export const api = {
     form.append('body', payload.body);
     form.append('bodyFormat', payload.bodyFormat ?? 'html');
     form.append('businessTypeKey', payload.businessTypeKey ?? 'GENERAL');
+    if (payload.composeDraftId) {
+      form.append('composeDraftId', payload.composeDraftId);
+    }
     if (existingIds.length > 0) {
       form.append('existingAttachmentIds', JSON.stringify(existingIds));
     }
@@ -1862,6 +1904,99 @@ export const api = {
         provider: string;
       }>;
     }>(`/workspaces/${workspaceId}/sendable-mailboxes`),
+
+  listComposeDrafts: (workspaceId: string, inboxConnectionId?: string) => {
+    const q = inboxConnectionId
+      ? `?inboxConnectionId=${encodeURIComponent(inboxConnectionId)}`
+      : '';
+    return request<{
+      drafts: ComposeDraftSummary[];
+      total: number;
+    }>(`/workspaces/${workspaceId}/compose-drafts${q}`);
+  },
+
+  getComposeDraft: (workspaceId: string, draftId: string) =>
+    request<{ draft: ComposeDraftDetail }>(
+      `/workspaces/${workspaceId}/compose-drafts/${encodeURIComponent(draftId)}`
+    ),
+
+  saveComposeDraft: async (
+    workspaceId: string,
+    payload: {
+      draftId?: string | null;
+      inboxConnectionId: string;
+      to: string[];
+      cc?: string[];
+      bcc?: string[];
+      subject: string;
+      bodyHtml: string;
+      businessTypeKey?: string;
+      existingAttachmentIds?: string[];
+      keepDraftAttachmentIds?: string[];
+      files?: File[];
+    }
+  ) => {
+    const files = payload.files ?? [];
+    const useMultipart = files.length > 0;
+    if (!useMultipart) {
+      return request<{ draft: ComposeDraftDetail }>(
+        `/workspaces/${workspaceId}/compose-drafts`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            draftId: payload.draftId ?? null,
+            inboxConnectionId: payload.inboxConnectionId,
+            to: payload.to,
+            cc: payload.cc ?? [],
+            bcc: payload.bcc ?? [],
+            subject: payload.subject,
+            bodyHtml: payload.bodyHtml,
+            businessTypeKey: payload.businessTypeKey ?? 'GENERAL',
+            existingAttachmentIds: payload.existingAttachmentIds ?? [],
+            keepDraftAttachmentIds: payload.keepDraftAttachmentIds ?? null,
+          }),
+        }
+      );
+    }
+    const form = new FormData();
+    if (payload.draftId) form.append('draftId', payload.draftId);
+    form.append('inboxConnectionId', payload.inboxConnectionId);
+    form.append('to', JSON.stringify(payload.to));
+    form.append('cc', JSON.stringify(payload.cc ?? []));
+    form.append('bcc', JSON.stringify(payload.bcc ?? []));
+    form.append('subject', payload.subject);
+    form.append('bodyHtml', payload.bodyHtml);
+    form.append('businessTypeKey', payload.businessTypeKey ?? 'GENERAL');
+    form.append(
+      'existingAttachmentIds',
+      JSON.stringify(payload.existingAttachmentIds ?? [])
+    );
+    if (payload.keepDraftAttachmentIds) {
+      form.append(
+        'keepDraftAttachmentIds',
+        JSON.stringify(payload.keepDraftAttachmentIds)
+      );
+    }
+    for (const file of files) {
+      form.append('file', file, file.name);
+    }
+    const res = await fetch(`${BASE}/workspaces/${workspaceId}/compose-drafts`, {
+      method: 'POST',
+      credentials: 'include',
+      body: form,
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ message: res.statusText }));
+      throw new Error(err.message ?? `Save draft failed: ${res.status}`);
+    }
+    return res.json() as Promise<{ draft: ComposeDraftDetail }>;
+  },
+
+  deleteComposeDraft: (workspaceId: string, draftId: string) =>
+    request<{ status: string }>(
+      `/workspaces/${workspaceId}/compose-drafts/${encodeURIComponent(draftId)}`,
+      { method: 'DELETE' }
+    ),
 
   searchEmailContacts: (workspaceId: string, q: string, limit = 10) =>
     request<{

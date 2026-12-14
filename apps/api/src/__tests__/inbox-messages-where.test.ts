@@ -477,7 +477,7 @@ describe("buildMessagesWhere — Sent AND composition", () => {
     ).toBe(true);
   });
 
-  it("Sent + unified search ANDs participant/content OR with direction", () => {
+  it("Sent + unified search ANDs recipient/content OR with direction (no sender)", () => {
     const where = baseWhere({
       sentOnly: true,
       businessCategory: "BUSINESS",
@@ -485,19 +485,21 @@ describe("buildMessagesWhere — Sent AND composition", () => {
     });
     const and = where.AND as Array<Record<string, unknown>>;
     expect(JSON.stringify(where)).toContain('"direction":"SENT"');
+    const searchOr = and.find(
+      (c) =>
+        c &&
+        "OR" in c &&
+        Array.isArray(c.OR) &&
+        (c.OR as object[]).some((o) => o && "bodyText" in o)
+    ) as { OR: object[] } | undefined;
+    expect(searchOr).toBeDefined();
     expect(
-      and.some(
-        (c) =>
-          c &&
-          "OR" in c &&
-          Array.isArray(c.OR) &&
-          (c.OR as object[]).some(
-            (o) => o && "senderEmail" in o && JSON.stringify(o).includes("mortenson")
-          ) &&
-          (c.OR as object[]).some((o) => o && "toAddresses" in o) &&
-          (c.OR as object[]).some((o) => o && "bodyText" in o)
-      )
+      (searchOr!.OR as object[]).some((o) => o && "toAddresses" in o)
     ).toBe(true);
+    expect(
+      (searchOr!.OR as object[]).some((o) => o && "senderEmail" in o)
+    ).toBe(false);
+    expect(JSON.stringify(searchOr)).toContain("mortenson");
   });
 
   it("non-Sent Business still excludes monitored senders (no regression)", () => {

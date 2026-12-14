@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { normalizeEmail } from "@forgeops/shared";
+import { buildRecipientEmailEqualsOr } from "./recipient-json-search.js";
 
 const MAX_PARTICIPANT_EMAILS = 25;
 
@@ -34,16 +35,12 @@ export function buildSenderEmailsWhere(
   };
 }
 
-/** To/Cc JSON contains any of the emails — OR across tokens. */
+/** To/Cc/Bcc JSON contains any of the emails — OR across tokens. */
 export function buildRecipientEmailsWhere(
   emails: string[]
 ): Prisma.EmailMessageWhereInput | null {
   const list = normalizeParticipantEmails(emails);
   if (list.length === 0) return null;
-  const or: Prisma.EmailMessageWhereInput[] = [];
-  for (const email of list) {
-    or.push({ toAddresses: { string_contains: email } });
-    or.push({ ccAddresses: { string_contains: email } });
-  }
+  const or = buildRecipientEmailEqualsOr(list);
   return { OR: or };
 }

@@ -8,12 +8,13 @@ import { inboxListQueryKey } from './inbox-list-query'
 const here = dirname(fileURLToPath(import.meta.url))
 
 describe('Inbox unified search UI', () => {
-  it('removes sender/content/id selector; one Search emails input', () => {
+  it('removes sender/content/id selector; context-aware search placeholders', () => {
     const src = readFileSync(join(here, 'views/MessagesView.tsx'), 'utf8')
     const search = readFileSync(join(here, 'components/InboxSmartSearch.tsx'), 'utf8')
     expect(src).toContain('InboxSmartSearch')
     expect(search).toContain('data-testid="inbox-unified-search"')
-    expect(search).toContain('Search emails…')
+    expect(src).toContain('Search emails, senders, subjects…')
+    expect(src).toContain('Search emails, recipients, subjects…')
     expect(src).not.toContain("option value=\"sender\"")
     expect(src).not.toContain("option value=\"all\"")
     expect(src).not.toContain("Filter by sender name or email")

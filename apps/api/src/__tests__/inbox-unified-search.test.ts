@@ -30,7 +30,7 @@ function searchOrFromWhere(where: ReturnType<typeof buildMessagesWhere>) {
 }
 
 describe("unified Inbox search", () => {
-  it("OR includes sender, To/Cc JSON, subject, snippet, body, normalized body", () => {
+  it("OR includes sender, To/Cc/Bcc JSON, subject, snippet, body, normalized body", () => {
     const pred = buildUnifiedInboxSearchOr("Anchor Bolts");
     const serialized = JSON.stringify(pred);
     expect(serialized).toContain('"senderEmail"');
@@ -40,14 +40,29 @@ describe("unified Inbox search", () => {
     expect(serialized).toContain('"bodyText"');
     expect(serialized).toContain('"toAddresses"');
     expect(serialized).toContain('"ccAddresses"');
+    expect(serialized).toContain('"bccAddresses"');
     expect(serialized).toContain('"string_contains"');
     expect(serialized).toContain('"cleanTextBody"');
     expect(serialized).toContain("Anchor Bolts");
     expect(serialized).toContain("anchor bolts");
+    expect(serialized).toContain("Anchor bolts"); // capitalized fold
     // Must be a single OR — not AND of sender+content.
     expect(pred.OR).toBeDefined();
     expect(Array.isArray(pred.OR)).toBe(true);
     expect((pred.OR as object[]).length).toBeGreaterThan(5);
+  });
+
+  it("Sent/recipient mode omits sender fields but keeps recipient JSON + content", () => {
+    const pred = buildUnifiedInboxSearchOr("Connor", { participantMode: "recipient" });
+    const serialized = JSON.stringify(pred);
+    expect(serialized).not.toContain('"senderEmail"');
+    expect(serialized).not.toContain('"senderName"');
+    expect(serialized).toContain('"toAddresses"');
+    expect(serialized).toContain('"ccAddresses"');
+    expect(serialized).toContain('"bccAddresses"');
+    expect(serialized).toContain("Connor");
+    expect(serialized).toContain("connor");
+    expect(serialized).toContain('"bodyText"');
   });
 
   it("critical: email address search does not require body match (OR not AND)", () => {
@@ -81,7 +96,7 @@ describe("unified Inbox search", () => {
     expect(serialized).toContain("senderEmail");
   });
 
-  it("Sent + search ANDs direction with unified OR", () => {
+  it("Sent + search ANDs direction with recipient-focused unified OR", () => {
     const where = baseWhere({
       sentOnly: true,
       businessCategory: "BUSINESS",
@@ -93,6 +108,9 @@ describe("unified Inbox search", () => {
     expect(serialized).toContain("john@customer.com");
     const searchOr = searchOrFromWhere(where);
     expect(searchOr).toBeDefined();
+    const searchSerialized = JSON.stringify(searchOr);
+    expect(searchSerialized).not.toContain('"senderEmail"');
+    expect(searchSerialized).toContain("toAddresses");
   });
 
   it("Active Bid + search compose with AND", () => {

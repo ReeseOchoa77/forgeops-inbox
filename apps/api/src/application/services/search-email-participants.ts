@@ -4,12 +4,13 @@ import {
   rankInboxParticipants,
   type InboxParticipant,
 } from "@forgeops/shared/inbox-participant-match";
+import { buildRecipientJsonContainsOr } from "./recipient-json-search.js";
 
 export type InboxParticipantRole = "sender" | "recipient";
 
 /**
  * Workspace-scoped EmailMessage participant autocomplete.
- * Incoming → distinct senders. Sent → To/Cc recipients.
+ * Incoming → distinct senders. Sent → To/Cc/Bcc recipients on SENT messages.
  */
 export async function searchEmailParticipants(
   prisma: PrismaClient,
@@ -23,21 +24,16 @@ export async function searchEmailParticipants(
   const q = input.q.trim();
   if (q.length < 1) return [];
   const limit = Math.min(Math.max(input.limit ?? 8, 1), 10);
-  const qLower = q.toLowerCase();
 
   if (input.role === "recipient") {
     const rows = await prisma.emailMessage.findMany({
       where: {
         workspaceId: input.workspaceId,
         isArchived: false,
-        OR: [
-          { toAddresses: { string_contains: q } },
-          { toAddresses: { string_contains: qLower } },
-          { ccAddresses: { string_contains: q } },
-          { ccAddresses: { string_contains: qLower } },
-        ],
+        direction: "SENT",
+        OR: buildRecipientJsonContainsOr(q),
       },
-      select: { toAddresses: true, ccAddresses: true },
+      select: { toAddresses: true, ccAddresses: true, bccAddresses: true },
       orderBy: { sentAt: "desc" },
       take: 60,
     });
@@ -45,7 +41,8 @@ export async function searchEmailParticipants(
     for (const row of rows) {
       candidates.push(
         ...extractAddressRecords(row.toAddresses),
-        ...extractAddressRecords(row.ccAddresses)
+        ...extractAddressRecords(row.ccAddresses),
+        ...extractAddressRecords(row.bccAddresses)
       );
     }
     return rankInboxParticipants(q, candidates, limit);

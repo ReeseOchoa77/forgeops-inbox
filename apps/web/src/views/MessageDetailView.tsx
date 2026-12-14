@@ -633,12 +633,14 @@ function SelectedAttachmentsPanel({
   emailId,
   threadOtherIds,
   compact,
+  copyMeta,
 }: {
   workspaceId: string
   emailId: string
   /** Other thread message ids that have attachments — loaded only on demand. */
   threadOtherIds: string[]
   compact?: boolean
+  copyMeta?: { userId?: string; sourceSubject?: string | null; sourceJobLabel?: string | null }
 }) {
   const [attachments, setAttachments] = useState<StoredAttachment[]>([])
   const [loading, setLoading] = useState(true)
@@ -723,7 +725,8 @@ function SelectedAttachmentsPanel({
             workspaceId={workspaceId}
             sourceEmailMessageId={emailId}
             attachments={downloadable}
-            onCopied={(n) => flashCopy(`Copied ${n} attachments`)}
+            meta={copyMeta}
+            onCopied={(msg) => flashCopy(msg)}
           />
         )}
         {copyNotice && (
@@ -777,7 +780,8 @@ function SelectedAttachmentsPanel({
                 workspaceId={workspaceId}
                 attachment={att}
                 sourceEmailMessageId={emailId}
-                onCopied={(name) => flashCopy(`Copied ${name}`)}
+                meta={copyMeta}
+                onCopied={(msg) => flashCopy(msg)}
               />
             </div>
           ))}
@@ -845,7 +849,8 @@ function SelectedAttachmentsPanel({
                       workspaceId={workspaceId}
                       attachment={att}
                       sourceEmailMessageId={att.sourceEmailMessageId}
-                      onCopied={(name) => flashCopy(`Copied ${name}`)}
+                      meta={copyMeta}
+                      onCopied={(msg) => flashCopy(msg)}
                     />
                   </div>
                 ))}
@@ -1228,6 +1233,15 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
     </div>
   )
 
+  const attachmentCopyMeta = {
+    sourceSubject: subject,
+    sourceJobLabel: readingMessage.job
+      ? formatJobPrimaryLabel(readingMessage.job, 40)
+      : clickedMessage?.job
+        ? formatJobPrimaryLabel(clickedMessage.job, 40)
+        : null,
+  }
+
   const attachmentsBlock = anyAttachments ? (
     <div style={{
       borderTop: showThreadNav ? '1px solid var(--fo-border)' : undefined,
@@ -1244,6 +1258,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
         emailId={readingMessage.id}
         threadOtherIds={otherAttachmentIds}
         compact
+        copyMeta={attachmentCopyMeta}
       />
     </div>
   ) : null
@@ -1479,6 +1494,7 @@ export function MessageDetailView({ workspaceId, connectionId, messageId, onBack
             emailId={readingMessage.id}
             threadOtherIds={otherAttachmentIds}
             compact
+            copyMeta={attachmentCopyMeta}
           />
         </div>
       )}

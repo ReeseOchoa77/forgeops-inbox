@@ -36,7 +36,7 @@ const INBOX_TABS = new Set([
   // UNCLASSIFIED intentionally excluded — hidden chrome must not silently restore.
 ])
 
-const READ_FILTERS = new Set(['', 'unread', 'read', 'sent'])
+const READ_FILTERS = new Set(['', 'unread', 'read', 'sent', 'drafts'])
 const DATE_RANGES = new Set(['', 'TODAY', 'WEEK', 'MONTH'])
 const PRIORITIES = new Set(['LOW', 'NORMAL', 'HIGH'])
 
