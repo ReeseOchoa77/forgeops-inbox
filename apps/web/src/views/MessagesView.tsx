@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback, type ReactNode } from 'react'
+import { useEffect, useState, useRef, useCallback, type CSSProperties, type ReactNode } from 'react'
 import { api, type MessageSummary, type ConnectionSummary, type StoredAttachment } from '../api'
 import { buildInboxMessageListFilters } from '../inbox-message-list-filters'
 import {
@@ -26,6 +26,12 @@ import {
 } from '../components/JobAssignPicker'
 import { EmailJobAssignmentDialog } from '../components/EmailJobAssignmentDialog'
 import { ComposeDraftsPanel } from '../components/ComposeDraftsPanel'
+import { InboxDensityControl } from '../components/InboxDensityControl'
+import {
+  readInboxDensity,
+  resolveInboxDensityCssVars,
+  writeInboxDensity,
+} from '../inbox-density'
 import { InboxSmartSearch } from '../components/InboxSmartSearch'
 import type { InboxParticipant } from '@forgeops/shared/inbox-participant-match'
 import {
@@ -444,6 +450,20 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
   const isSentView = readFilter === 'sent'
   const isDraftsView = readFilter === 'drafts'
   const [draftCount, setDraftCount] = useState(0)
+  const [inboxDensity, setInboxDensity] = useState(() =>
+    readInboxDensity(userId)
+  )
+
+  useEffect(() => {
+    setInboxDensity(readInboxDensity(userId))
+  }, [userId])
+
+  const handleInboxDensityChange = (next: number) => {
+    setInboxDensity(next)
+    writeInboxDensity(next, userId)
+  }
+
+  const inboxDensityStyle = resolveInboxDensityCssVars(inboxDensity) as CSSProperties
 
   useEffect(() => {
     if (!workspaceId || isViewer) {
@@ -1171,17 +1191,16 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         onPointerDown={() => handleMessagePrefetch(m.id)}
         onMouseEnter={() => handleMessagePrefetch(m.id)}
         title={massDeleteMode ? 'Click to move to Trash' : undefined}
+        className="inbox-row-card"
         style={{
-          padding: '12px 16px',
           borderBottom: '1px solid var(--fo-bg-muted)',
           background: cardBg,
           borderLeft: massDeleteMode ? '3px solid var(--fo-danger)' : m.isPinned ? '3px solid var(--fo-warning)' : 'none',
           cursor: 'pointer',
-          minHeight: 44,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, flex: 1, minWidth: 0 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 'var(--fo-inbox-row-gap, 4px)' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--fo-inbox-row-gap, 6px)', flex: 1, minWidth: 0 }}>
             {!isViewer && (
               <button
                 title={m.isPinned ? 'Unpin' : 'Pin'}
@@ -1195,7 +1214,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             )}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: 14 }}>{m.senderName ?? m.senderEmail}</div>
-              {m.senderName && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{m.senderEmail}</div>}
+              {m.senderName && (
+                <div className="inbox-row-sender-email" style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
+                  {m.senderEmail}
+                </div>
+              )}
               {isAllMailboxes && mailboxEmailFor(m) && (
                 <div style={{ fontSize: 10, color: 'var(--fo-warning)', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
               )}
@@ -1206,7 +1229,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
           </div>
         </div>
 
-        <div style={{ marginTop: 4, fontWeight: m.isRead ? 400 : 600, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+        <div style={{ marginTop: 'var(--fo-inbox-row-gap, 4px)', fontWeight: m.isRead ? 400 : 600, fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <span>{m.subject ?? '(no subject)'}</span>
           <EmailOriginTag origin={m.emailOrigin} />
           {m.hasAttachments && (
@@ -1222,12 +1245,15 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         </div>
 
         {m.snippet && (
-          <div style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div
+            className="inbox-row-snippet"
+            style={{ fontSize: 12, color: 'var(--fo-text-muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+          >
             {m.snippet.slice(0, 60)}
           </div>
         )}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 'var(--fo-inbox-row-gap, 6px)', flexWrap: 'wrap' }}>
           {showBusinessChrome && (
             <InboxJobTag
               job={m.job}
@@ -1367,7 +1393,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
       }}
       onMouseOver={e => (e.currentTarget.style.background = hoverBg)}
       onMouseOut={e => (e.currentTarget.style.background = rowBg)}>
-      <td style={{ padding: '7px 4px', textAlign: 'center', width: 28 }} onClick={e => e.stopPropagation()}>
+      <td className="inbox-row-cell-pin" style={{ textAlign: 'center', width: 28 }} onClick={e => e.stopPropagation()}>
         {!isViewer && (
           <button
             title={m.isPinned ? 'Unpin' : 'Pin'}
@@ -1381,18 +1407,22 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         )}
       </td>
       {showBusinessChrome && (
-        <td style={{ padding: '7px 6px', textAlign: 'center', fontSize: 14 }}>
+        <td className="inbox-row-cell" style={{ textAlign: 'center', fontSize: 14, paddingLeft: 6, paddingRight: 6 }}>
           {m.isImportant && <span title="Important" style={{ color: 'var(--fo-warning)' }}>{'\u2605'}</span>}
         </td>
       )}
-      <td style={{ padding: '7px 12px' }}>
+      <td className="inbox-row-cell">
         <div style={{ fontWeight: m.isRead ? 500 : 700, fontSize: 13 }}>{m.senderName ?? m.senderEmail}</div>
-        {m.senderName && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>{m.senderEmail}</div>}
+        {m.senderName && (
+          <div className="inbox-row-sender-email" style={{ fontSize: 11, color: 'var(--fo-text-muted)' }}>
+            {m.senderEmail}
+          </div>
+        )}
         {isAllMailboxes && mailboxEmailFor(m) && (
           <div style={{ fontSize: 10, color: 'var(--fo-warning)', marginTop: 2 }}>{mailboxEmailFor(m)}</div>
         )}
       </td>
-      <td style={{ padding: '7px 12px' }}>
+      <td className="inbox-row-cell">
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <span style={{ fontWeight: m.isRead ? 400 : 600 }}>{m.subject ?? '(no subject)'}</span>
           <EmailOriginTag origin={m.emailOrigin} />
@@ -1407,7 +1437,11 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
             />
           )}
         </div>
-        {m.snippet && <div style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 1 }}>{m.snippet.slice(0, 60)}</div>}
+        {m.snippet && (
+          <div className="inbox-row-snippet" style={{ fontSize: 11, color: 'var(--fo-text-muted)', marginTop: 1 }}>
+            {m.snippet.slice(0, 60)}
+          </div>
+        )}
         {SHOW_INBOX_SUGGESTED_RESPONSE && showBusinessChrome && m.classification?.priority === 'LOW' && (() => {
           const status = autoResponseStatus[m.id] ?? 'idle'
           if (status === 'sent') return (
@@ -1429,7 +1463,8 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
       </td>
       {showBusinessChrome && !isTablet && (
         <td
-          style={{ padding: '7px 12px', maxWidth: 280, minWidth: 140 }}
+          className="inbox-row-cell"
+          style={{ maxWidth: 280, minWidth: 140 }}
           onClick={(e) => e.stopPropagation()}
         >
           <InboxJobTag
@@ -1446,7 +1481,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         </td>
       )}
       {showBusinessChrome && !isTablet && (
-        <td style={{ padding: '7px 12px' }}>
+        <td className="inbox-row-cell">
           {m.classification ? (
             <TypeBadge
               type={m.classification.emailType}
@@ -1472,7 +1507,7 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         </td>
       )}
       {showUnclassifiedChrome && !isTablet && (
-        <td style={{ padding: '7px 12px' }}>
+        <td className="inbox-row-cell">
           {(() => {
             const badge = unclassifiedStatusBadge(m)
             return (
@@ -1495,16 +1530,16 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
         </td>
       )}
       {showBusinessChrome && (
-        <td style={{ padding: '7px 12px' }}>
+        <td className="inbox-row-cell">
           {m.classification && !isSentEmail(m)
             ? <PriorityBadge priority={m.classification.priority} />
             : <span style={{ color: 'var(--fo-border)', fontSize: 12 }}>—</span>}
         </td>
       )}
-      <td style={inboxDateCellStyle}>{formatDate(m.receivedAt ?? m.sentAt)}</td>
+      <td className="inbox-row-cell-date" style={inboxDateCellStyle}>{formatDate(m.receivedAt ?? m.sentAt)}</td>
       <td
+        className="inbox-row-cell-pin"
         style={{
-          padding: '7px 4px',
           textAlign: 'right',
           width: showUnclassifiedChrome ? undefined : uiPx(INBOX_ACTIONS_COLUMN_WIDTH_PX),
           whiteSpace: 'nowrap',
@@ -1883,25 +1918,52 @@ export function MessagesView({ workspaceId, connectionId, onSelectMessage, userR
               />
             </div>
           )}
+          <div className="inbox-filter-group" style={{ marginLeft: 'auto' }}>
+            <InboxDensityControl
+              value={inboxDensity}
+              onChange={handleInboxDensityChange}
+            />
+          </div>
         </div>
       </div>
 
       {/* Drafts folder (ForgeOps-managed — not provider sync) */}
       {isDraftsView && onOpenComposeDraft && (
-        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div
+          className="inbox-email-list"
+          style={{
+            ...inboxDensityStyle,
+            flex: 1,
+            minHeight: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}
+        >
           <ComposeDraftsPanel
             workspaceId={workspaceId}
             connectionId={connectionId}
             onOpenDraft={onOpenComposeDraft}
             onComposeNew={() => onCompose?.()}
             refreshKey={draftsRefreshKey}
+            onDraftCountChange={setDraftCount}
           />
         </div>
       )}
 
       {/* Message list */}
       {!isDraftsView && (
-      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div
+        className="inbox-email-list"
+        style={{
+          ...inboxDensityStyle,
+          flex: 1,
+          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        }}
+      >
         {loading && messages.length === 0 ? (
           <div className="inbox-skeleton" aria-busy="true" aria-label="Loading inbox">
             {Array.from({ length: 8 }).map((_, i) => (

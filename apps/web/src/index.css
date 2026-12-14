@@ -227,6 +227,51 @@ html[data-theme='dark'] [data-theme='light'] select:-webkit-autofill {
 .empty-state h3 { margin: 0 0 4px; font-size: 15px; color: var(--fo-text-primary); }
 .empty-state p { margin: 0 0 12px; font-size: 13px; color: var(--fo-text-muted); max-width: 340px; margin-left: auto; margin-right: auto; }
 
+/* Inbox email-list density tokens (set inline from resolveInboxDensityCssVars). */
+.inbox-email-list {
+  --fo-inbox-row-pad-y: 7px;
+  --fo-inbox-row-pad-x: 12px;
+  --fo-inbox-row-pad-pin-x: 4px;
+  --fo-inbox-row-pad-date-x: 14px;
+  --fo-inbox-row-pad-y-phone: 12px;
+  --fo-inbox-row-pad-x-phone: 16px;
+  --fo-inbox-row-min-height: 52px;
+  --fo-inbox-row-gap: 4px;
+  --fo-inbox-snippet-display: block;
+  --fo-inbox-sender-email-display: block;
+  --fo-inbox-draft-row-pad-y: 10px;
+  --fo-inbox-draft-row-pad-x: 12px;
+}
+
+.inbox-email-list .inbox-row-cell {
+  padding: var(--fo-inbox-row-pad-y) var(--fo-inbox-row-pad-x);
+}
+
+.inbox-email-list .inbox-row-cell-pin {
+  padding: var(--fo-inbox-row-pad-y) var(--fo-inbox-row-pad-pin-x);
+}
+
+.inbox-email-list .inbox-row-cell-date {
+  padding: var(--fo-inbox-row-pad-y) var(--fo-inbox-row-pad-date-x) var(--fo-inbox-row-pad-y) var(--fo-inbox-row-pad-x);
+}
+
+.inbox-email-list .inbox-row-card {
+  padding: var(--fo-inbox-row-pad-y-phone) var(--fo-inbox-row-pad-x-phone);
+  min-height: var(--fo-inbox-row-min-height);
+}
+
+.inbox-email-list .inbox-row-snippet {
+  display: var(--fo-inbox-snippet-display);
+}
+
+.inbox-email-list .inbox-row-sender-email {
+  display: var(--fo-inbox-sender-email-display);
+}
+
+.inbox-email-list .inbox-draft-row-cell {
+  padding: var(--fo-inbox-draft-row-pad-y) var(--fo-inbox-draft-row-pad-x);
+}
+
 .inbox-skeleton {
   border: 1px solid var(--fo-border);
   border-radius: 6px;
@@ -238,7 +283,7 @@ html[data-theme='dark'] [data-theme='light'] select:-webkit-autofill {
   display: flex;
   gap: 12px;
   align-items: center;
-  padding: 14px 12px;
+  padding: var(--fo-inbox-row-pad-y, 14px) var(--fo-inbox-row-pad-x, 12px);
   border-bottom: 1px solid var(--fo-border-subtle);
 }
 

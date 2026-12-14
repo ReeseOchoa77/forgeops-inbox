@@ -84,7 +84,8 @@ export function MailboxCategoryDot({
 export const INBOX_ACTIONS_COLUMN_WIDTH_PX = 40
 
 export const inboxDateCellStyle: CSSProperties = {
-  padding: '7px 14px 7px 12px',
+  padding:
+    'var(--fo-inbox-row-pad-y, 7px) var(--fo-inbox-row-pad-date-x, 14px) var(--fo-inbox-row-pad-y, 7px) var(--fo-inbox-row-pad-x, 12px)',
   fontSize: 12,
   whiteSpace: 'nowrap',
   color: 'var(--fo-text-muted)',
